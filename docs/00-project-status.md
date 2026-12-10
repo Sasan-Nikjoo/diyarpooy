@@ -8,7 +8,8 @@ Owner: project owner | Repository: local Git repository with `origin` configured
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
 - The repository is a pnpm monorepo with a working M1 catalog vertical slice: NestJS API, Next.js fa/en pages, Prisma schema/migrations, fixture seed, PostgreSQL integration tests and Playwright E2E tests.
 - Local gates pass: lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, production builds and 3 E2E tests.
-- The remote CI workflow exists but has not been executed. No deployment, paid resource, domain purchase or public release has been performed.
+- GitHub Actions passed on PR #1 and on `main` (run #4, commit `3c1d211`, 2m 50s). The `main-protection` ruleset requires a pull request and both CI checks before merge.
+- The remote CI workflow is active. No deployment, paid resource, domain purchase or public release has been performed.
 - Validation register and RTM statuses remain NOT RUN / PLANNED; M1 evidence is recorded in [m1-report.md](09-delivery/m1-report.md).
 
 ## Authority when documents differ
@@ -63,9 +64,8 @@ diyarpooy/
 ## Next actions
 
 1. Review the [M1 report](09-delivery/m1-report.md) and backlog status.
-2. Run the CI workflow remotely after an authorized push.
-3. Decide whether to run M0 POC-04 (auth/mail) before M2 or continue directly with M2 auth/admin work.
-4. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
+2. Start M2 auth/admin work on a feature branch.
+3. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
 
 ## Reporting rule
 

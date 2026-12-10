@@ -1,6 +1,6 @@
 # M1 implementation report
 
-Date: 2026-12-10 | Project: TDP-001 | Status: local vertical slice complete; remote CI not run.
+Date: 2026-12-10 | Project: TDP-001 | Status: local vertical slice complete; remote CI green; no deployment.
 
 ## Scope completed
 
@@ -68,6 +68,8 @@ Docker 29.8.2 / Compose 5.6.0, PostgreSQL 16 container.
 | Integration tests | PASS | 9 tests against real PostgreSQL |
 | Production build | PASS | API `nest build`; Next build with dynamic catalog routes |
 | E2E | PASS | 3 Playwright tests; local browser uses installed Chrome channel |
+| GitHub Actions PR #1 | PASS | both checks: `Lint, typecheck, test and build`, `Playwright fixture E2E` |
+| GitHub Actions main | PASS | run #4, commit `3c1d211`, 2m 50s |
 | Migration apply | PASS | Two migrations applied to dev and test databases |
 | Seed | PASS | 7 published fixture records + 1 draft-only record |
 
@@ -92,13 +94,12 @@ NOT RUN.
   no map, no authentication, no admin publication flow and no trip planner yet.
 - Docker image tags for MinIO and Mailpit currently use `latest`; pin digests or
   exact release tags before release.
-- The CI workflow has not been executed on a remote runner.
+- The CI workflow passed remotely on PR #1 and on `main` after the Prisma
+  generation fix (`c258add` / merge `3c1d211`).
 
 ## Next tasks
 
 1. Review the M1 report and backlog status.
-2. Run the CI workflow remotely when the owner authorizes a remote push.
-3. Decide whether to run M0 POC-04 (auth/mail) before M2 or continue directly
-   with M2 auth/admin work.
-4. Keep fixture content out of production seed and do not publish it as reviewed
+2. Start M2 auth/admin work on a feature branch.
+3. Keep fixture content out of production seed and do not publish it as reviewed
    travel content.
