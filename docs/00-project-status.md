@@ -1,14 +1,15 @@
 # Diyarpooy — repository status
 
 Status date: 2026-12-10 | Project: TDP-001 | Target: v1.0 MVP
-Owner: project owner | Repository: local Git repository, no remote configured
+Owner: project owner | Repository: local Git repository with `origin` configured; no deployment
 
 ## Current state
 
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
-- The repository is initialized as a pnpm monorepo. No application code, dependency lockfile, database migration or deployment exists yet.
-- No test has been executed. All validation and RTM test statuses remain NOT RUN / PLANNED.
-- No paid resource, domain, account, remote repository, push or public deployment has been created.
+- The repository is a pnpm monorepo with a working M1 catalog vertical slice: NestJS API, Next.js fa/en pages, Prisma schema/migrations, fixture seed, PostgreSQL integration tests and Playwright E2E tests.
+- Local gates pass: lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, production builds and 3 E2E tests.
+- The remote CI workflow exists but has not been executed. No deployment, paid resource, domain purchase or public release has been performed.
+- Validation register and RTM statuses remain NOT RUN / PLANNED; M1 evidence is recorded in [m1-report.md](09-delivery/m1-report.md).
 
 ## Authority when documents differ
 
@@ -29,17 +30,17 @@ diyarpooy/
   docs/
   reference/
   apps/
-    web/                 # Next.js App Router (planned)
-    api/                 # NestJS modular monolith (planned)
+    web/                 # Next.js App Router public fa/en slice
+    api/                 # NestJS modular monolith and Prisma catalog slice
   packages/
-    contracts/           # OpenAPI-generated types and shared constants (planned)
-    config/              # shared TypeScript/ESLint configuration (planned)
+    contracts/           # shared locale/catalog types and constants
+    config/              # shared TypeScript configuration
   infra/
-    compose/             # local and production Compose manifests (planned)
-    proxy/               # reverse proxy configuration (planned)
-  scripts/               # seed, import, bootstrap, backup/restore, smoke (planned)
-  tests/e2e/             # Playwright fixtures and tests (planned)
-  .github/workflows/     # CI and gated release workflows (planned)
+    compose/             # local Compose stack
+    proxy/               # Caddy same-origin proxy
+  scripts/               # seed/import/bootstrap/backup/smoke (planned)
+  tests/e2e/             # Playwright fixtures and tests
+  .github/workflows/     # CI workflow; remote execution pending
   package.json pnpm-workspace.yaml .env.example
 ```
 
@@ -48,7 +49,7 @@ diyarpooy/
 - Required Node major: 22 LTS (`.nvmrc`).
 - Required pnpm major: 10 (`packageManager`: pnpm 10.34.9).
 - `.npmrc` sets `use-node-version=22.24.0`, so pnpm downloads and uses Node 22.24.0 **for this project only**. Project scripts and `pnpm exec` run under Node 22; the system-wide `node` command remains untouched.
-- Docker Compose will provide PostgreSQL, private S3-compatible storage, Mailpit and the reverse proxy.
+- Docker Compose provides PostgreSQL 16, private S3-compatible storage, Mailpit and the reverse proxy for local development.
 - Local infrastructure is running: PostgreSQL 16, MinIO, Mailpit and Caddy. Docker Hub is blocked on the current network, so `.env` uses `docker.arvancloud.ir` and `docker.iranserver.com` mirrors; use `docker.io` in CI or on unrestricted networks.
 - Current machine: system Node 25.9 (not used by project commands), pnpm 10.34.9, Docker 29.8.2 and Compose 5.6.0. The Docker daemon has been started and verified.
 
@@ -61,9 +62,10 @@ diyarpooy/
 
 ## Next actions
 
-1. Review `docs/09-delivery/backlog.md` and confirm milestone order.
-2. Execute M0 spikes and start the M1 thin vertical slice.
-3. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists.
+1. Review the [M1 report](09-delivery/m1-report.md) and backlog status.
+2. Run the CI workflow remotely after an authorized push.
+3. Decide whether to run M0 POC-04 (auth/mail) before M2 or continue directly with M2 auth/admin work.
+4. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
 
 ## Reporting rule
 

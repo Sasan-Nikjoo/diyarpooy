@@ -5,11 +5,13 @@ This package contains a proposed implementation-level design plus all v0.5 sourc
 
 ## Repository status (2026-12-10)
 
-The handoff has been moved into a pnpm monorepo at the repository root. Only
-documentation, root configuration and directory placeholders exist; there is no
-application code, migration, test result or deployment yet. Project commands use
-pnpm's managed Node 22.24.0 via `.npmrc`, leaving the system-wide Node untouched.
-See [project status](docs/00-project-status.md),
+The handoff has been moved into a pnpm monorepo at the repository root. M1 now
+provides a local catalog vertical slice: NestJS API, fa/en Next.js pages,
+PostgreSQL/Prisma migrations, fixture seed, integration tests and Playwright
+E2E. There is no deployment and the remote CI workflow has not run yet. Project
+commands use pnpm's managed Node 22.24.0 via `.npmrc`, leaving the system-wide
+Node untouched. See [project status](docs/00-project-status.md),
+[M1 report](docs/09-delivery/m1-report.md),
 [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) and the
 [dependency-ordered backlog](docs/09-delivery/backlog.md).
 

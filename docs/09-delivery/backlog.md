@@ -1,8 +1,8 @@
-# Diyarpooy — implementation backlog
+# Diyarpooy â€” implementation backlog
 
 Status: working backlog v0.1 | Date: 2026-12-10 | Project: TDP-001
 Owner: project owner | WIP limit: 1 active implementation task
-Scope: Must requirements only (FR-01–14, NFR-01–10); FR-15 and PR-12 deferred.
+Scope: Must requirements only (FR-01â€“14, NFR-01â€“10); FR-15 and PR-12 deferred.
 
 This is a repository backlog, not a tracker export. No GitHub issues, remote
 repository or sprint commitment has been created. Sizes are provisional
@@ -13,13 +13,13 @@ validation plan.
 
 ```text
 M0  Baseline, environment, spikes, content sample
- └─> M1  Monorepo, database, health, locale shell, public fixture slice, CI
-      └─> M2  Auth foundation, admin, draft/publish, media
-           ├─> M3  Public catalog, search, map, SEO
-           ├─> M4  Favorites, profile, deletion
-           └─> M5  Trips and planner
-                └─> M6  Hardening, full content, E2E, recovery
-                     └─> M7  Staging and production release (owner-gated)
+ â””â”€> M1  Monorepo, database, health, locale shell, public fixture slice, CI
+      â””â”€> M2  Auth foundation, admin, draft/publish, media
+           â”œâ”€> M3  Public catalog, search, map, SEO
+           â”œâ”€> M4  Favorites, profile, deletion
+           â””â”€> M5  Trips and planner
+                â””â”€> M6  Hardening, full content, E2E, recovery
+                     â””â”€> M7  Staging and production release (owner-gated)
 ```
 
 M3, M4 and M5 may overlap only after M2's publication contract is stable.
@@ -29,27 +29,27 @@ No optional feature may start before all M6 Must gates are passing.
 
 | Milestone | Outcome | Exit evidence | Provisional size |
 |---|---|---|---|
-| M0 | Working baseline, environment, POC-01/POC-02, five content samples | Spike records, environment commands, content review notes | 20–28h |
-| M1 | Thin vertical slice: monorepo, PostgreSQL, health, fa/en shell, fixture catalog | Migration, integration test, E2E smoke, CI run | 16–24h |
-| M2 | Auth foundation, admin bootstrap, draft/publish, media, five reviewed records | Auth/ownership/publication/media tests | 24–32h |
-| M3 | Public discovery: destinations, places, search, map, locale/SEO | TC-FR-01/02/03/04, TC-NFR-07/10 | 32–45h |
-| M4 | Favorites, settings, verified deletion | TC-FR-06/12/14, TC-NFR-06/09 | 20–28h |
-| M5 | Trips, day/item ordering, safe date changes, planner UI | TC-FR-07/08/09/13, concurrency tests | 30–38h |
-| M6 | Full catalog, security/a11y/performance, recovery, full E2E | All Must RTM rows + release gates | 30–40h |
+| M0 | Working baseline, environment, POC-01/POC-02, five content samples | Spike records, environment commands, content review notes | 20â€“28h |
+| M1 | Thin vertical slice: monorepo, PostgreSQL, health, fa/en shell, fixture catalog | Migration, integration test, E2E smoke, CI run | 16â€“24h |
+| M2 | Auth foundation, admin bootstrap, draft/publish, media, five reviewed records | Auth/ownership/publication/media tests | 24â€“32h |
+| M3 | Public discovery: destinations, places, search, map, locale/SEO | TC-FR-01/02/03/04, TC-NFR-07/10 | 32â€“45h |
+| M4 | Favorites, settings, verified deletion | TC-FR-06/12/14, TC-NFR-06/09 | 20â€“28h |
+| M5 | Trips, day/item ordering, safe date changes, planner UI | TC-FR-07/08/09/13, concurrency tests | 30â€“38h |
+| M6 | Full catalog, security/a11y/performance, recovery, full E2E | All Must RTM rows + release gates | 30â€“40h |
 | M7 | Staging and production release only after owner approval | Deployment, rollback and restore evidence | Owner-gated |
 
 Sizes exclude external waiting, content rights review and user sessions.
 Re-estimate after M0; do not treat the total as approved effort.
 
-## M0 — Baseline and validation
+## M0 â€” Baseline and validation
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
-| TDP-101 | Initialize monorepo, root docs, env contract and Git repository | — | NFR-08 | Repository/CI smoke | S | Done |
+| TDP-101 | Initialize monorepo, root docs, env contract and Git repository | â€” | NFR-08 | Repository/CI smoke | S | Done |
 | TDP-102 | Record working-baseline ADR, project status and this backlog | TDP-101 | NFR-08 | Document review | S | In review |
 | TDP-103 | Configure project-local Node 22 and pnpm 10; start Docker daemon | TDP-101 | NFR-08 | Version commands | S | Done |
 | TDP-104 | Execute POC-01 locale/map spike and record actual evidence | TDP-103 | FR-03, FR-04, NFR-03, NFR-10 | TC-FR-03, TC-FR-04, TC-NFR-03, TC-NFR-10 | M | Open |
-| TDP-105 | Execute POC-02 trip/date/order spike with real PostgreSQL | TDP-103 | FR-07, FR-08, FR-09, BR-05–08 | TC-FR-07, TC-FR-08, TC-FR-09 | M | Open |
+| TDP-105 | Execute POC-02 trip/date/order spike with real PostgreSQL | TDP-103 | FR-07, FR-08, FR-09, BR-05â€“08 | TC-FR-07, TC-FR-08, TC-FR-09 | M | Open |
 | TDP-106 | Prepare five fully sourced bilingual content records | TDP-102 | BR-02, VAL-02 | Content review checklist | M | Open |
 | TDP-107 | Verify local PostgreSQL, private object storage, Mailpit and proxy | TDP-103 | NFR-08 | Infrastructure smoke | S | Done |
 
@@ -60,29 +60,30 @@ TDP-103 uses pnpm's `use-node-version=22.24.0` setting. Node 22 is downloaded
 and used only for this project's pnpm commands; the system-wide `node` version
 is intentionally left unchanged.
 
-## M1 — Thin vertical slice
+## M1 â€” Thin vertical slice
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
-| TDP-110 | Create pnpm workspace packages and shared TS/ESLint config | TDP-101 | NFR-08 | Install/lint/typecheck | M | Open |
+| TDP-110 | Create pnpm workspace packages and shared TS/ESLint config | TDP-101 | NFR-08 | Install/lint/typecheck | M | Done |
 | TDP-111 | Add local Docker Compose: PostgreSQL, MinIO, Mailpit, Caddy | TDP-103 | NFR-06, NFR-08 | Compose health/smoke | M | Done |
-| TDP-112 | Add initial Prisma schema and reviewed SQL migration | TDP-111 | Data model, NFR-06 | Fresh migration on test DB | M | Open |
-| TDP-113 | Add Nest platform module, config validation, request ID, health, errors | TDP-110, TDP-112 | NFR-01, NFR-08 | TC-NFR-01, health integration | M | Open |
-| TDP-114 | Add Next locale shell with `/fa` and `/en`, RTL/LTR and messages | TDP-110 | FR-04, BR-15 | TC-FR-04 smoke | M | Open |
-| TDP-115 | Add public destination/place read API over fixture data | TDP-112, TDP-113 | FR-01, BR-01 | TC-FR-01-01 | M | Open |
-| TDP-116 | Add public list/detail pages over the fixture slice | TDP-114, TDP-115 | FR-01, FR-04 | TC-FR-01-02 | M | Open |
-| TDP-117 | Add CI: frozen install, lint, typecheck, unit, DB integration, build | TDP-110 | NFR-08 | Pipeline exercise | M | Open |
-| TDP-118 | Add Playwright fixture smoke for fa/en list/detail | TDP-116, TDP-117 | FR-01, FR-04, NFR-03 | TC-FR-01, TC-FR-04 | S | Open |
+| TDP-112 | Add initial Prisma schema and reviewed SQL migration | TDP-111 | Data model, NFR-06 | Fresh migration on test DB | M | Done |
+| TDP-113 | Add Nest platform module, config validation, request ID, health, errors | TDP-110, TDP-112 | NFR-01, NFR-08 | TC-NFR-01, health integration | M | Done |
+| TDP-114 | Add Next locale shell with `/fa` and `/en`, RTL/LTR and messages | TDP-110 | FR-04, BR-15 | TC-FR-04 smoke | M | Done |
+| TDP-115 | Add public destination/place read API over fixture data | TDP-112, TDP-113 | FR-01, BR-01 | TC-FR-01-01 | M | Done |
+| TDP-116 | Add public list/detail pages over the fixture slice | TDP-114, TDP-115 | FR-01, FR-04 | TC-FR-01-02 | M | Done |
+| TDP-117 | Add CI: frozen install, lint, typecheck, unit, DB integration, build | TDP-110 | NFR-08 | Pipeline exercise | M | In review |
+| TDP-118 | Add Playwright fixture smoke for fa/en list/detail | TDP-116, TDP-117 | FR-01, FR-04, NFR-03 | TC-FR-01, TC-FR-04 | S | Done |
 
 M1 exit is a demonstrable local slice, not a release. Fixtures must be clearly
-labeled and excluded from production seed.
+labeled and excluded from production seed. The local M1 slice was completed on
+2026-12-10; see [m1-report.md](m1-report.md). Remote CI execution remains pending.
 
 Local Compose uses registry mirrors where Docker Hub is blocked
 (`DOCKER_REGISTRY`, `MINIO_REGISTRY` in `.env`). Mailpit's host SMTP port is
 `3525` because ports `1025`/`1026` are occupied by ASUS software on the current
 machine; the container still listens on `1025`.
 
-## M2 — Auth, admin content and publication
+## M2 â€” Auth, admin content and publication
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
@@ -94,7 +95,7 @@ machine; the container still listens on `1025`.
 | TDP-125 | Build admin content list/editor with fa/en required fields and preview | TDP-123, TDP-124 | FR-10, FR-11, NFR-02 | Admin E2E | L | Open |
 | TDP-126 | Import/review five bilingual records and publish through the real flow | TDP-106, TDP-125 | BR-02, VAL-02 | Content/publication review | M | Open |
 
-## M3 — Public discovery
+## M3 â€” Public discovery
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
@@ -104,7 +105,7 @@ machine; the container still listens on `1025`.
 | TDP-133 | Implement locale switch, metadata, canonical/hreflang, sitemap, robots | TDP-130 | FR-04, BR-15, NFR-07 | TC-FR-04, TC-NFR-07 | M | Open |
 | TDP-134 | Add About, Privacy and Credits pages with published-only attribution | TDP-130 | FR-12, NFR-09 | Content/link checks | S | Open |
 
-## M4 — Accounts, favorites and deletion
+## M4 â€” Accounts, favorites and deletion
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
@@ -112,7 +113,7 @@ machine; the container still listens on `1025`.
 | TDP-141 | Implement profile display name and locale preference | TDP-121 | FR-14, BR-15 | TC-FR-14-01/02 | S | Open |
 | TDP-142 | Implement verified account deletion, session revoke and deletion ledger | TDP-121 | FR-12, BR-11, NFR-06/09 | TC-FR-12-02, restore suppression | L | Open |
 
-## M5 — Trips and planner
+## M5 â€” Trips and planner
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
@@ -121,19 +122,19 @@ machine; the container still listens on `1025`.
 | TDP-152 | Implement safe date changes with occupied-day rejection and overlap retention | TDP-151 | FR-09, BR-06/08 | TC-FR-09-01/02 | M | Open |
 | TDP-153 | Build accessible planner UI, move controls and map/list fallback | TDP-151 | FR-03, FR-08, NFR-02/03/10 | Planner E2E/accessibility | L | Open |
 
-## M6 — Hardening and release readiness
+## M6 â€” Hardening and release readiness
 
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
 | TDP-160 | Complete the reviewed catalog target or owner-approved reduced target | TDP-126, TDP-130 | BR-02, VAL-02 | Content review | L | Open |
-| TDP-161 | Security hardening and negative tests | TDP-120–TDP-153 | NFR-01 | TC-NFR-01 | L | Open |
-| TDP-162 | Accessibility audit and fixes in both locales | TDP-130–TDP-153 | NFR-02 | TC-NFR-02 | M | Open |
-| TDP-163 | Performance and load measurement | TDP-130–TDP-153 | NFR-04, NFR-05 | TC-NFR-04/05 | M | Open |
+| TDP-161 | Security hardening and negative tests | TDP-120â€“TDP-153 | NFR-01 | TC-NFR-01 | L | Open |
+| TDP-162 | Accessibility audit and fixes in both locales | TDP-130â€“TDP-153 | NFR-02 | TC-NFR-02 | M | Open |
+| TDP-163 | Performance and load measurement | TDP-130â€“TDP-153 | NFR-04, NFR-05 | TC-NFR-04/05 | M | Open |
 | TDP-164 | Backup, restore, deletion-ledger replay and retention evidence | TDP-142 | NFR-06, NFR-09 | TC-NFR-06/09 | L | Open |
-| TDP-165 | Full Must E2E matrix in fa/en and responsive widths | TDP-130–TDP-153 | All Must FR/NFR | RTM Must rows | L | Open |
+| TDP-165 | Full Must E2E matrix in fa/en and responsive widths | TDP-130â€“TDP-153 | All Must FR/NFR | RTM Must rows | L | Open |
 | TDP-166 | Release documentation, smoke script and known-limitations report | TDP-165 | NFR-08 | Release checklist | M | Open |
 
-## M7 — Release (owner-gated)
+## M7 â€” Release (owner-gated)
 
 | ID | Issue | Depends | Requirements | Exit evidence | Status |
 |---|---|---|---|---|---|
