@@ -71,7 +71,7 @@ is intentionally left unchanged.
 | TDP-114 | Add Next locale shell with `/fa` and `/en`, RTL/LTR and messages | TDP-110 | FR-04, BR-15 | TC-FR-04 smoke | M | Done |
 | TDP-115 | Add public destination/place read API over fixture data | TDP-112, TDP-113 | FR-01, BR-01 | TC-FR-01-01 | M | Done |
 | TDP-116 | Add public list/detail pages over the fixture slice | TDP-114, TDP-115 | FR-01, FR-04 | TC-FR-01-02 | M | Done |
-| TDP-117 | Add CI: frozen install, lint, typecheck, unit, DB integration, build | TDP-110 | NFR-08 | Pipeline exercise | M | In review |
+| TDP-117 | Add CI: frozen install, lint, typecheck, unit, DB integration, build | TDP-110 | NFR-08 | Pipeline exercise | M | Done |
 | TDP-118 | Add Playwright fixture smoke for fa/en list/detail | TDP-116, TDP-117 | FR-01, FR-04, NFR-03 | TC-FR-01, TC-FR-04 | S | Done |
 
 M1 exit is a demonstrable local slice, not a release. Fixtures must be clearly

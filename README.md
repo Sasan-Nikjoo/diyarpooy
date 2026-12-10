@@ -1,85 +1,600 @@
-# Diyarpooy | دیارپوی — Agent Engineering Handoff v1.0
-Project TDP-001 | 2026-12-08 | Target product v1.0 MVP
+# Diyarpooy | دیارپوی
 
-This package contains a proposed implementation-level design plus all v0.5 source documentation and the standalone POC-01 archive. It is not a production app, formally approved baseline, or proof of successful execution. Start with [AGENTS.md](AGENTS.md). Local implementation can proceed on working defaults; external services, spending, material changes and public launch require owner approval. Do not treat the documentation version as application release version.
+Bilingual Iran travel discovery and private itinerary planning platform.
 
-## Repository status (2026-12-10)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.0.0** (not released)
 
-The handoff has been moved into a pnpm monorepo at the repository root. M1 now
-provides a local catalog vertical slice: NestJS API, fa/en Next.js pages,
-PostgreSQL/Prisma migrations, fixture seed, integration tests and Playwright
-E2E. There is no deployment and the remote CI workflow has not run yet. Project
-commands use pnpm's managed Node 22.24.0 via `.npmrc`, leaving the system-wide
-Node untouched. See [project status](docs/00-project-status.md),
-[M1 report](docs/09-delivery/m1-report.md),
-[ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) and the
-[dependency-ordered backlog](docs/09-delivery/backlog.md).
+Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
+reviewed places in Iran, paired with a private personal trip planner and a
+curated admin workflow. It is **not** a booking, payment, advertising or public
+review platform.
 
-## Start here (authoritative for implementation)
+> The documentation version and the application release version are different.
+> The application has not been deployed or released.
+
+---
+
+## Current status — M1 complete, CI green
+
+| Item | Status |
+|---|---|
+| M1 public catalog vertical slice | ✅ Local implementation complete |
+| M1 local gates | ✅ lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, build, 3 E2E tests |
+| GitHub Actions on PR | ✅ Both checks passed on PR #1 |
+| GitHub Actions on `main` | ✅ Run #4 succeeded (`3c1d211`, 2m 50s) |
+| `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
+| Public deployment | ❌ Not performed |
+| M2 | Next: auth, sessions, admin, publication, media |
+
+M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
+Repository status: [docs/00-project-status.md](docs/00-project-status.md)
+Backlog: [docs/09-delivery/backlog.md](docs/09-delivery/backlog.md)
+
+No paid resource, domain purchase, account creation or public deployment has
+been performed. Content currently in the database is **demo fixture data** and
+must not be published as reviewed travel content.
+
+---
+
+## What works today
+
+- Public catalog read API backed by PostgreSQL and Prisma.
+- Persian and English public pages with RTL/LTR layout.
+- Home, destinations list, destination detail, explore/search, place detail.
+- Basic search, destination/category filters and pagination.
+- Published-only queries; a draft-only record is excluded from public results.
+- Health endpoints for process and database readiness.
+- Local PostgreSQL, MinIO, Mailpit and Caddy services via Docker Compose.
+- PostgreSQL integration tests and Playwright E2E tests.
+- GitHub Actions quality and E2E workflows.
+
+### Implemented API routes
+
+```text
+GET /api/v1/health/live
+GET /api/v1/health/ready
+GET /api/v1/destinations
+GET /api/v1/destinations/:slug
+GET /api/v1/places
+GET /api/v1/places/:slug
+GET /api/v1/categories
+```
+
+### Implemented web routes
+
+```text
+/fa
+/en
+/fa/explore
+/en/explore
+/fa/destinations
+/en/destinations
+/fa/destinations/:slug
+/en/destinations/:slug
+/fa/places/:slug
+/en/places/:slug
+```
+
+---
+
+## Quick start
+
+### Prerequisites
+
+- **Node.js**: not required system-wide at the exact version. `.npmrc` sets
+  `use-node-version=22.24.0`, so pnpm downloads and uses Node 22.24.0 for this
+  project only. System Node may remain 25.x for other projects.
+- **pnpm 10.34.9**: `packageManager` pins it. Use Corepack or install it
+  globally if your shell does not switch automatically.
+- **Docker Desktop** with Compose (Windows: WSL2 enabled).
+- **Git**.
+- Local E2E optionally uses installed Google Chrome. CI uses Playwright
+  Chromium.
+
+### Setup
+
+```powershell
+git clone https://github.com/Sasan-Nikjoo/diyarpooy.git
+cd diyarpooy
+
+Copy-Item .env.example .env
+
+docker compose up -d postgres minio minio-init mailpit caddy
+pnpm install
+pnpm db:generate
+pnpm db:migrate
+pnpm db:seed:demo
+
+pnpm dev
+```
+
+Open:
+
+```text
+http://localhost:3000/fa
+http://localhost:3000/en
+```
+
+Useful local endpoints:
+
+| Service | URL |
+|---|---|
+| Caddy public origin | `http://localhost:3000` |
+| Next.js dev server | `http://localhost:3002` |
+| NestJS API | `http://localhost:3001` |
+| API health | `http://localhost:3001/api/v1/health/ready` |
+| Mailpit UI | `http://localhost:8025` |
+| Mailpit SMTP | `localhost:3525` |
+| MinIO API | `http://localhost:9000` |
+| MinIO console | `http://localhost:9001` |
+| PostgreSQL | `localhost:5432` |
+
+`pnpm dev` runs Next.js on `3002` and NestJS on `3001`; Caddy on `3000` provides
+the same-origin browser entry point. You can also open `http://localhost:3002/fa`
+directly; Next rewrites `/api/v1/*` to the API for local development.
+
+### Stop
+
+```powershell
+docker compose down
+```
+
+`docker compose down -v` also deletes the local database and object-store
+volumes. That is destructive local data loss; use it only intentionally.
+
+---
+
+## Repository layout
+
+```text
+diyarpooy/
+  AGENTS.md README.md CHANGELOG.md HANDOFF-VERIFICATION.md
+  apps/
+    api/                    # NestJS API, Prisma schema/migrations, seed, tests
+    web/                    # Next.js App Router fa/en public catalog
+  packages/
+    contracts/              # shared locale/catalog types and search normalization
+    config/                 # shared TypeScript base configuration
+  infra/
+    compose/                # local PostgreSQL + MinIO + Mailpit + Caddy
+    proxy/                  # Caddy same-origin proxy
+  scripts/                  # operational scripts (seed/import/backup/smoke planned)
+  tests/e2e/                # Playwright tests
+  docs/                     # requirements, architecture, UX, delivery and evidence
+  reference/                # POC-01 archive, disposable spike only
+  .github/workflows/        # CI
+  compose.yaml
+  package.json
+  pnpm-workspace.yaml
+  pnpm-lock.yaml
+  .env.example
+```
+
+`apps/web/AGENTS.md` is generated by Next.js 16's agent guidance feature and is
+committed to keep the working tree clean.
+
+---
+
+## Technology stack
+
+### Runtime and tooling
+
+| Tool | Version | Role |
+|---|---|---|
+| Node.js | 22.24.0 | Project-local runtime managed by pnpm |
+| pnpm | 10.34.9 | Package manager and workspace runner |
+| TypeScript | 5.9.3 | Language for web, API and tooling |
+| ESLint | 9.39.5 | Linting |
+| `@eslint/js` | 9.39.5 | ESLint recommended config |
+| `typescript-eslint` | 8.75.0 | TypeScript ESLint rules |
+| Prettier | 3.10.2 | Formatting configuration |
+| `dotenv-cli` | 11.1.0 | Load root `.env` for Prisma/seed scripts |
+| `globals` | 16.5.0 | ESLint environment globals |
+| `@types/node` | 22.20.7 | Node types |
+| `@playwright/test` | 1.65.2 | Browser E2E tests |
+
+### Web application (`apps/web`)
+
+| Package | Version | Role |
+|---|---|---|
+| `next` | 16.5.1 | App Router, `proxy.ts` locale routing, Turbopack |
+| `react` | 19.3.1 | UI runtime |
+| `react-dom` | 19.3.1 | DOM renderer |
+| `next-intl` | 4.17.1 | fa/en routing, messages, locale context |
+| `tailwindcss` | 4.3.5 | CSS utility framework |
+| `@tailwindcss/postcss` | 4.3.5 | Tailwind 4 PostCSS integration |
+| `postcss` | 8.5.34 | CSS pipeline |
+| `@diyarpooy/contracts` | workspace | Shared locale/catalog types |
+| `@types/react` | 19.3.3 | React types |
+| `@types/react-dom` | 19.3.0 | React DOM types |
+
+The public pages use Server Components and `cache: 'no-store'` for mutable
+catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
+`API_INTERNAL_URL`.
+
+### API application (`apps/api`)
+
+| Package | Version | Role |
+|---|---|---|
+| `@nestjs/core` | 11.2.12 | Nest application core |
+| `@nestjs/common` | 11.2.12 | Controllers, guards, filters, DI |
+| `@nestjs/platform-express` | 11.2.12 | Express HTTP adapter |
+| `@nestjs/config` | 4.0.4 | Environment validation/loading |
+| `@prisma/client` | 6.19.3 | Generated database client |
+| `prisma` | 6.19.3 | Schema, migrations and client generation |
+| `zod` | 4.6.7 | Environment/content validation |
+| `helmet` | 8.3.1 | HTTP security headers |
+| `reflect-metadata` | 0.2.2 | Decorator metadata runtime |
+| `rxjs` | 7.8.2 | Nest observable support |
+| `@nestjs/cli` | 11.0.24 | Build/dev CLI |
+| `@nestjs/testing` | 11.2.12 | Integration test application factory |
+| `vitest` | 3.2.7 | Unit/integration test runner |
+| `supertest` | 7.3.2 | HTTP integration assertions |
+| `@types/supertest` | 6.0.3 | Supertest types |
+| `@types/express` | 5.0.6 | Express types |
+| `tsx` | 4.23.15 | Seed/test script execution |
+
+### Data and infrastructure
+
+| Component | Version / image | Role |
+|---|---|---|
+| PostgreSQL | `postgres:16-alpine` | Primary relational database |
+| Prisma migrations | 2 applied migrations | Catalog schema + SQL constraints |
+| MinIO | `minio/minio:latest` | Local S3-compatible private object storage |
+| MinIO Client | `minio/mc:latest` | Bucket initialization |
+| Mailpit | `axllent/mailpit:latest` | Local SMTP catcher and UI |
+| Caddy | `caddy:2-alpine` | Same-origin reverse proxy |
+| Docker Compose | 5.6.0 local | Local service orchestration |
+
+MinIO and Mailpit use `latest` tags during M1. Pin exact release tags or digests
+before release.
+
+### CI
+
+GitHub Actions workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
+
+- `actions/checkout@v4`
+- `pnpm/action-setup@v4`
+- `actions/setup-node@v4` with Node 22
+- PostgreSQL 16 service container
+- Prisma client generation, migrations and fixture seed
+- Playwright Chromium on the runner
+
+The action versions currently emit a Node.js 20 deprecation warning; this is a
+tooling warning, not a project failure. Upgrade them separately.
+
+### Planned, not installed yet
+
+- M2: Argon2id password hashing, Nodemailer SMTP delivery, cookie parsing,
+  opaque session/CSRF implementation.
+- M2: admin draft/publish and media upload/transcode.
+- M3: Leaflet map adapter and graceful tile fallback.
+- Later: TanStack Query for private interactive queries, backup/restore scripts,
+  monitoring and release automation.
+
+No paid provider, map tile service, domain or cloud resource is configured.
+
+---
+
+## Architecture
+
+```text
+Browser
+  │
+  ▼
+Caddy :3000  (same origin)
+  ├── /api/v1/* ───────────────► NestJS API :3001
+  └── everything else ─────────► Next.js web :3002
+                                      │
+                                      └── server-side fetch ──► NestJS API
+
+NestJS API ──► PostgreSQL 16
+           ──► MinIO (private media; M2)
+           ──► Mailpit / SMTP (auth mail; M2)
+```
+
+- Browser sees one origin; cookies and future CSRF stay same-origin.
+- Next.js never accesses PostgreSQL directly.
+- API is the sole write authority.
+- Public catalog reads only published versions; draft-only records are excluded.
+- Mutable public data is fetched dynamically (`no-store`); caching will be
+  measured before it is introduced.
+- The public shell is server-rendered; interactive auth/admin UI will be client
+  components using same-origin API calls.
+
+The full design is in
+[docs/06-architecture/system-architecture.md](docs/06-architecture/system-architecture.md).
+
+---
+
+## Data model (M1 slice)
+
+Implemented tables:
+
+- `catalog` — typed identity (`destination`, `category`, `place`), stable slug,
+  parent/category references, draft and published version pointers, revision.
+- `catalog_versions` — immutable JSONB content versions.
+
+SQL constraints include:
+
+- kind-specific destination/category requirements for places,
+- ASCII kebab-case slug format,
+- positive revision,
+- JSON object content.
+
+Seed data:
+
+- 1 destination: Isfahan,
+- 1 category: History & Culture,
+- 5 published places: Naqsh-e Jahan, Ali Qapu, Chehel Sotoun, Si-o-se-pol,
+  Vank Cathedral,
+- 1 draft-only place that must never appear publicly.
+
+All records are labeled fixture/demo data. They are not reviewed production
+content. The full intended schema (users, sessions, trips, favorites, media,
+rate limits) is in [docs/06-architecture/data-model.md](docs/06-architecture/data-model.md).
+
+---
+
+## Scripts
+
+| Command | Purpose |
+|---|---|
+| `pnpm dev` | Run API and web dev servers in parallel |
+| `pnpm build` | Build API and web |
+| `pnpm lint` | ESLint across the repo |
+| `pnpm typecheck` | TypeScript checks; web runs `next typegen` first |
+| `pnpm test:unit` | API unit tests |
+| `pnpm test:integration` | Real PostgreSQL integration tests |
+| `pnpm test:e2e` | Playwright browser tests |
+| `pnpm db:generate` | Generate Prisma Client from the schema |
+| `pnpm db:migrate` | Apply existing Prisma migrations |
+| `pnpm db:migrate:dev` | Create/apply a development migration |
+| `pnpm db:seed:demo` | Reset and seed demo fixture catalog data |
+| `pnpm --filter @diyarpooy/api run db:generate` | CI-friendly Prisma generation |
+
+`pnpm smoke` is reserved for a future smoke script; it is not yet implemented.
+
+---
+
+## Testing and evidence
+
+Local commands that passed:
+
+```text
+pnpm typecheck          PASS
+pnpm lint               PASS
+pnpm test:unit          PASS — 2 tests
+pnpm test:integration   PASS — 9 tests against PostgreSQL
+pnpm build              PASS — Nest build + Next production build
+pnpm test:e2e           PASS — 3 tests
+```
+
+GitHub Actions:
+
+```text
+PR #1  Lint, typecheck, test and build   PASS
+PR #1  Playwright fixture E2E            PASS
+main   CI run #4                         PASS — 2m 50s
+```
+
+Implemented coverage is limited to the M1 catalog slice. These are not full
+release acceptance results:
+
+- **NOT RUN**: authentication, CSRF, admin publication, media, trips, favorites,
+  account deletion, backup/restore, accessibility audit, performance/load,
+  security review, real map connectivity, user research and legal/privacy
+  review.
+- RTM and validation register statuses remain planned/not run until evidence is
+  recorded.
+
+The E2E suite runs against local Chrome on this Windows machine because the
+Playwright Chromium download from Google storage was blocked by the network.
+CI installs and uses Playwright Chromium normally.
+
+---
+
+## Environment variables
+
+Copy `.env.example` to `.env`; `.env` is ignored and must never be committed.
+The important groups are:
+
+| Variable | Purpose |
+|---|---|
+| `NODE_ENV` | Runtime mode |
+| `WEB_PORT` / `WEB_DEV_PORT` / `API_PORT` | Caddy, Next.js and API ports |
+| `PUBLIC_ORIGIN` | Trusted browser origin for URLs and future CSRF |
+| `API_INTERNAL_URL` | Server-side Next.js → API origin |
+| `DATABASE_URL` | PostgreSQL connection string |
+| `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | Local PostgreSQL container |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` / `MAIL_FROM` | Local Mailpit / future SMTP |
+| `MAILPIT_UI_PORT` | Mailpit web UI port |
+| `S3_ENDPOINT` / `S3_REGION` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Private media storage |
+| `DELETION_LEDGER_*` | Separate deletion-ledger store (future) |
+| `NEXT_PUBLIC_TILE_MODE` / `NEXT_PUBLIC_TILE_URL` / `NEXT_PUBLIC_TILE_ATTRIBUTION` | Browser-safe map config |
+| `DOCKER_REGISTRY` / `MINIO_REGISTRY` | Local Docker image registry mirrors |
+| `LOG_LEVEL` / `LOG_RETENTION_DAYS` | Logging policy |
+| `BACKUP_TARGET` / `BACKUP_ENCRYPTION_KEY` | Future backup job |
+
+Local defaults contain development-only credentials. No production secrets are
+in the repository. Production configuration must fail closed on missing
+mandatory secrets or unsafe cookie/origin settings.
+
+### Docker registry mirror note
+
+Docker Hub is blocked on the current local network. `.env` selects:
+
+```ini
+DOCKER_REGISTRY=docker.arvancloud.ir
+MINIO_REGISTRY=docker.iranserver.com
+```
+
+Use `docker.io` in CI or on unrestricted networks. The mirror choices are local
+environment configuration, not application architecture.
+
+---
+
+## Security and privacy baseline
+
+- No secrets, tokens or private trip content in git.
+- Helmet security headers on the API.
+- Parameterized Prisma queries; no raw SQL in application code.
+- Request IDs and a non-leaking error envelope.
+- Public queries are published-only; draft-only records are excluded.
+- No analytics tracker in MVP.
+- Future auth will use Argon2id, opaque DB-backed sessions, rotation/revocation,
+  CSRF synchronizer tokens, strict Origin checks and rate limits.
+- Future account deletion will use an independent deletion ledger and restore
+  suppression.
+- Privacy notice, legal review, retention approval and real provider checks are
+  still pending.
+
+See [docs/06-architecture/security-privacy.md](docs/06-architecture/security-privacy.md).
+
+---
+
+## Branch and release workflow
+
+`main` is protected by the `main-protection` ruleset:
+
+- pull request required before merge,
+- required checks: `Lint, typecheck, test and build` and `Playwright fixture E2E`,
+- branch must be up to date,
+- force pushes blocked,
+- branch deletion restricted.
+
+Recommended flow:
+
+```powershell
+git switch main
+git pull
+git switch -c feat/m2-auth
+
+# implement and test
+git add .
+git commit -m "feat(api): add auth foundation"
+git push -u origin feat/m2-auth
+```
+
+Open a pull request, wait for both checks, then merge. Use conventional commit
+prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
+
+---
+
+## Documentation map
+
+### Authoritative for implementation
+
 | Document | Purpose |
 |---|---|
-| [Agent instructions](AGENTS.md) | Scope, authority, workflow and stop conditions |
-| [Implementation baseline](docs/06-architecture/implementation-baseline.md) | Q-01–10 working defaults and conflict precedence |
-| [System architecture and ADRs](docs/06-architecture/system-architecture.md) | Boundaries, flows, technology choices |
-| [Data model and ERD](docs/06-architecture/data-model.md) | Domain entities, constraints, transactions |
-| [SQL reference](docs/06-architecture/schema-reference.sql) | Logical schema, not applied migrations |
+| [AGENTS.md](AGENTS.md) | Scope, authority, workflow and stop conditions |
+| [Implementation baseline](docs/06-architecture/implementation-baseline.md) | Working defaults and conflict precedence |
+| [System architecture](docs/06-architecture/system-architecture.md) | Boundaries, flows and ADRs |
+| [Data model](docs/06-architecture/data-model.md) | Entities, constraints and transactions |
 | [API contract](docs/06-architecture/api-contract.md) | Endpoint and behavior conventions |
-| [OpenAPI JSON](docs/06-architecture/openapi.json) | Machine-readable routes and data shapes |
-| [Security and privacy](docs/06-architecture/security-privacy.md) | Threat model, session, deletion, security rules |
-| [UI/UX](docs/07-ux/ui-ux-specification.md) | Sitemap, screen behavior and textual wireframes |
-| [Design system](docs/07-ux/design-system.md) | Tokens, responsive patterns, component inventory |
-| [Execution guide](docs/08-delivery/execution-guide.md) | Repo structure, milestones, issue workflow, CI |
+| [OpenAPI JSON](docs/06-architecture/openapi.json) | Machine-readable routes and shapes |
+| [Security and privacy](docs/06-architecture/security-privacy.md) | Threat model, session and deletion rules |
+| [UI/UX specification](docs/07-ux/ui-ux-specification.md) | Sitemap and screen behavior |
+| [Design system](docs/07-ux/design-system.md) | Tokens and component inventory |
+| [Execution guide](docs/08-delivery/execution-guide.md) | Repo structure, milestones, CI |
 | [Quality and release](docs/08-delivery/quality-release.md) | Test strategy and release gates |
-| [Deployment runbook](docs/08-delivery/deployment-runbook.md) | Infrastructure, env, monitoring, recovery |
-| [Content seeding](docs/08-delivery/content-seeding.md) | Catalog inventory, sourcing, translation and publishing |
-| [POC-01 reference](reference/README.md) | Existing unexecuted spike source archive |
+| [Deployment runbook](docs/08-delivery/deployment-runbook.md) | Infrastructure, environment and recovery |
+| [Content seeding](docs/08-delivery/content-seeding.md) | Sourcing, translation and publication |
+| [Project status](docs/00-project-status.md) | Current repository state |
+| [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
+| [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
+| [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
+| [POC-01 reference](reference/README.md) | Disposable localization/map spike |
 
-## What the agent must still do
-Create tasks/estimates, initialize repo, implement, pin versions, generate migrations and code, curate/translate actual content, run validation and tests, configure authorized services, and record evidence. Do not claim domain, provider, email, user research, legal/privacy review, accessibility or performance success until verified. No paid resources without approval. External blockers do not prevent local work. No need to redesign product from scratch.
-
-## Historical requirements and analysis (preserved from v0.5)
-These documents remain useful for requirements IDs, acceptance criteria, history and validation. Where a proposal differs from the implementation baseline, use the new baseline for local development and record material issues. Their historical statuses are not silently changed.
-
-## Document index
+### Historical requirements and analysis
 
 | Document | Status |
 |---|---|
 | [Product definition](docs/01-discovery/product-definition.md) | Direction confirmed; baseline proposed |
 | [Discovery and feasibility](docs/01-discovery/discovery-feasibility.md) | Draft; validation pending |
 | [Project charter](docs/02-product/project-charter.md) | Draft for review |
-| [Product identity](docs/02-product/product-identity.md) | Name confirmed; design and clearance pending |
-| [Brand guidelines](docs/02-product/brand-guidelines.md) | Proposed visual and verbal identity |
-| [Product requirements (PRD)](docs/03-requirements/prd.md) | Draft |
-| [Software requirements (SRS)](docs/03-requirements/srs.md) | Draft; not an architecture specification |
-| [Content and localization policy](docs/03-requirements/content-localization.md) | Draft |
-| [Delivery roadmap and initial backlog](docs/04-planning/roadmap-backlog.md) | Proposed |
-| [Decision and risk register](docs/04-planning/decisions-risks.md) | Living register |
-| [Stakeholder analysis](docs/03-requirements/stakeholder-analysis.md) | Draft for review |
-| [Proto-personas](docs/03-requirements/user-personas.md) | Draft for review |
-| [User journeys](docs/03-requirements/user-journeys.md) | Draft for review |
-| [Use case diagram](docs/03-requirements/use-case-diagram.md) | Draft for review |
-| [Use case specifications](docs/03-requirements/use-case-specifications.md) | Draft for review |
+| [Product identity](docs/02-product/product-identity.md) | Name confirmed; design/clearance pending |
+| [Brand guidelines](docs/02-product/brand-guidelines.md) | Proposed visual/verbal identity |
+| [PRD](docs/03-requirements/prd.md) | Draft |
+| [SRS](docs/03-requirements/srs.md) | Draft |
 | [Functional requirements](docs/03-requirements/functional-requirements.md) | Draft for review |
 | [Non-functional requirements](docs/03-requirements/non-functional-requirements.md) | Draft for review |
 | [Business rules](docs/03-requirements/business-rules.md) | Draft for review |
-| [User stories & acceptance](docs/03-requirements/user-stories-acceptance.md) | Draft for review |
+| [User stories and acceptance](docs/03-requirements/user-stories-acceptance.md) | Draft for review |
 | [Requirements traceability](docs/03-requirements/requirements-traceability-matrix.md) | Draft for review |
-| [Validation & baseline gate](docs/03-requirements/requirements-validation.md) | Draft for review |
-| [Validation workbench v0.4](docs/05-validation/README.md) | Proposed, experiments not run |
-| [Changelog](CHANGELOG.md) | Revision history |
+| [Use cases](docs/03-requirements/use-case-specifications.md) | Draft for review |
+| [Validation plan](docs/05-validation/validation-plan.md) | Planned; no results |
+| [Decision review](docs/05-validation/decision-review.md) | Q-01–10 open |
+| [Changelog](CHANGELOG.md) | Documentation revision history |
 
-## Workflow
+Where older documents conflict with the implementation baseline, the baseline
+is the local implementation source of truth. Confirmed product scope still wins.
+Material changes require an ADR and owner review.
 
-Review the definition and charter, verify brand/domain clearance, run discovery validation tasks, revise PRD/SRS, then baseline requirements and start system design. Domain purchase is not required for local development. Keep the documents with the source repository under version control once it exists. Update requirement IDs and decision records rather than silently changing accepted scope. The canonical documentation language is proposed to be English; product UI/content must support Persian and English.
+---
 
-## v0.3 review status
+## Known limitations
 
-Expanded requirements are prepared, not approved. Review the [validation gate](docs/03-requirements/requirements-validation.md), then complete discovery validation and baseline approval before system design. The CSV RTM and editable diagram sources are included. No code, repository, tests or cloud resources have been created.
+- No authentication, admin publication, media, favorites, trips or deletion yet.
+- No map; detail pages show coordinates and text fallback only.
+- No reviewed production catalog; fixture data only.
+- No accessibility audit, performance measurement, load test, backup/restore
+  rehearsal or security audit.
+- No domain, provider, email, map or cloud account selected.
+- No public deployment.
+- Docker image tags for MinIO/Mailpit are not pinned yet.
+- GitHub Actions actions emit a Node.js 20 deprecation warning; upgrade later.
 
-## v0.4 review status
+---
 
-Q-01–10 are analyzed; VAL-01–08 and five technical spikes are planned. Canonical requirement IDs and RTM remain unchanged. Review [validation workbench](docs/05-validation/README.md) before approving a baseline. No execution or owner approval.
+## Troubleshooting
 
-## v0.5 review status
+### `node -v` shows 25.x but the project needs 22
 
-[POC-01 execution record](docs/05-validation/poc-01-execution-record.md): standalone source and automated test specifications prepared; syntax-only check passed, dependency installation and runtime validation pending. Q-03/Q-05 remain open; VAL-03 not run. No production repository, cloud purchase or baseline approval.
+That is expected. Run project commands through pnpm:
+
+```powershell
+pnpm exec node -v
+# v22.24.0
+```
+
+`use-node-version=22.24.0` in `.npmrc` scopes Node 22 to this project.
+
+### Docker pull fails with 403 / connection reset
+
+Docker Hub is blocked on the current network. Keep the mirror values in `.env`,
+or switch to `docker.io` on an unrestricted network.
+
+### Mailpit port 1025 is already in use
+
+ASUS software on this machine listens on 1025/1026. Mailpit host SMTP is mapped
+to `3525`; the container still listens on 1025.
+
+### Caddy returns 502
+
+Make sure `pnpm dev` is running (Next on 3002, API on 3001) and Caddy is up:
+
+```powershell
+docker compose ps
+pnpm dev
+```
+
+### Playwright cannot download Chromium
+
+Local E2E uses installed Google Chrome when `CI` is not set. CI installs
+Chromium with `playwright install --with-deps chromium`.
+
+### `pnpm db:migrate` says `.env` is missing
+
+Copy the environment contract first:
+
+```powershell
+Copy-Item .env.example .env
+```
+
+---
+
+## License
+
+A project code license has not been selected yet. Do not assume reuse rights.
+Content, media and source licensing require separate review before publication.
