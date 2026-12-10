@@ -1,0 +1,28 @@
+digraph UseCases {
+ graph [rankdir=LR, bgcolor="white", fontname="DejaVu Sans", labelloc=t, label="Diyarpooy | TDP-001 — Use cases (MVP draft)", fontsize=18, pad=0.25, nodesep=0.22, ranksep=0.65];
+ node [fontname="DejaVu Sans",fontsize=11]; edge [color="#718078", arrowhead=none];
+ guest [shape=box,style="rounded,filled",fillcolor="#E8DEC7",label="Guest\n(public access)"]; user [shape=box,style="rounded,filled",fillcolor="#E8DEC7",label="User\n(authenticated traveler)"]; admin [shape=box,style="rounded,filled",fillcolor="#E8DEC7",label="Admin\n(content curator)"];
+ map [shape=box,style="rounded,filled",fillcolor="#F0F3F1",label="Map / tile provider"]; email [shape=box,style="rounded,filled",fillcolor="#F0F3F1",label="Recovery channel\n(provider TBD)"];
+ subgraph cluster_system { label="Diyarpooy system boundary"; color="#377D71"; style=rounded; node [shape=ellipse,style=filled,fillcolor="#F8F7F2",color="#377D71"];
+ u1 [label="UC-01\nBrowse published catalog"];
+ u2 [label="UC-02\nSearch and filter places"];
+ u3 [label="UC-03\nView places on a map"];
+ u4 [label="UC-04\nSwitch language"];
+ u5 [label="UC-05\nRegister, authenticate and recover account"];
+ u6 [label="UC-06\nSave and remove places"];
+ u7 [label="UC-07\nCreate a private trip"];
+ u8 [label="UC-08\nEdit daily itinerary"];
+ u9 [label="UC-09\nChange trip dates safely"];
+ u10 [label="UC-10\nCreate and publish bilingual content"];
+ u11 [label="UC-11\nUnpublish content"];
+ u12 [label="UC-12\nUse recoverable localized UI and request account deletion"];
+ u13 [label="UC-13\nList, rename and delete owned trips"];
+ u14 [label="UC-14\nManage basic profile settings"];
+ u15 [label="UC-15\nUse enhanced planner controls\n(optional)",style="filled,dashed"];
+}
+ guest -> {u1 u2 u3 u4 u5 u12};
+ user -> {u1 u2 u3 u4 u5 u6 u7 u8 u9 u12 u13 u14 u15};
+ admin -> {u4 u10 u11};
+ u3 -> map; u5 -> email;
+ {rank=same; guest; user; admin;}
+}

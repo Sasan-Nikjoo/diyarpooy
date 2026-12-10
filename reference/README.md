@@ -1,0 +1,2 @@
+# Reference artifacts
+POC-01 source archive from v0.5 is included unchanged. It is an isolated spike, not app source. Dependency installation/build/browser test and actual provider connectivity were not run in authoring environment. Follow its README and record evidence; do not mark validation passed without tests. Other spikes are specified in docs/05-validation and implemented by agent as needed.

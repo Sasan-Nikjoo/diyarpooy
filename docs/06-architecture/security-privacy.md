@@ -1,0 +1,25 @@
+# Security, privacy and threat model
+Status: proposed implementation baseline. No security audit or legal certification.
+
+## Assets and trust boundaries
+Assets: password hashes, session tokens, verification/reset tokens, private trip/favorites, unpublished content, media credentials, DB backups and independent deletion ledger. Browser/edge/API/DB/storage/mail/map provider boundaries; external tile vendor receives ordinary browser tile requests (IP/viewport), not private IDs. Do not send user email or itinerary to third-party maps/analytics. No analytics tracker in MVP. Admin permissions limited to content/media, not impersonation or private plan access.
+
+| Threat | Control | Verification |
+|---|---|---|
+| IDOR / privilege escalation | auth + ownership for every private read/write; admin guard; server DTO allowlist; nonowner 404 | TC-FR-06/08/13, TC-NFR-01 |
+| Credential stuffing / enumeration | Argon2id (at least OWASP baseline 19 MiB, t=2,p=1; calibrate), generic auth responses, dummy hash on unknown login, account + IP throttle, no permanent lock | TC-FR-05 |
+| Session theft/replay | 256-bit CSPRNG opaque token, hash in DB; host-only HttpOnly Secure SameSite=Lax path=/, rotate at login, revoke on logout/reset/deletion; idle 24h absolute 7d, admin 30m/8h | TC-FR-05, TC-NFR-01 |
+| CSRF | synchronizer token per session; signed short-lived double-submit token for anonymous requests; constant-time check; strict Origin allowlist for unsafe methods; no permissive CORS; no GET writes | TC-NFR-01 |
+| XSS / SQL injection | plain-text content, escaping, parameterized DB queries, CSP tailored to approved map/asset origins, no arbitrary HTML, no unsafe raw SQL | TC-NFR-01 |
+| Upload abuse | 5 MiB limit, JPEG/PNG/WebP input decode and re-encode JPEG/WebP, 20MP pixel cap, reject SVG/HTML and invalid bytes, strip EXIF, random keys, private bucket | integration + TC-NFR-01 |
+| Resource exhaustion | body 1 MiB, pagination bounds, quota, timeout, edge and app rate limits, DB pool bounds | TC-NFR-05 |
+| Accidental public leakage | published-only DB queries and media checks, no cache of mutable/private records, noindex for private; no secrets in logs | TC-FR-11, TC-NFR-07/09 |
+| Backup resurrection | independent durable deletion ledger, replay in isolated restore before service, expire with recoverable backups | TC-NFR-06/09 |
+
+## Auth details
+Normalize email trim/lowercase consistently, no provider-specific alias stripping. Password length 12–128 Unicode characters, no composition rules, no trim. Use random verification/reset tokens (32 bytes, base64url), SHA-256 digest in DB, expiry 24h/15m, consume atomically under user lock; reset revokes all sessions and outstanding reset tokens. Resend verification generic response, revoke old unconsumed verification token; rate limit; email failure logged without addresses/tokens and recoverable by resend. Only verified users can log in. Admin bootstrapped by explicit local CLI with password via stdin or secure interactive prompt; no default credential or public role mutation. Rate limits working defaults login 5 failures/15m per normalized account + 30/15m per IP, recovery/resend 3/h per account + 20/h per IP, register 5/h per IP, public reads 120/min/IP, authenticated writes 60/min/user. Store keyed hashes and TTL in DB; edge adds coarse limit. Tune after load and UX test. HTTPS production; local HTTP cookie exception strictly dev. Validate safe redirect paths, never use arbitrary user-supplied URLs in email links. Log no email, tokens, cookies, request bodies, raw search strings, private locations or travel dates. Rate-limit logs use opaque pseudonymous keys only where necessary.
+
+## Account deletion and privacy
+Authenticated owner confirms and re-enters password; verify session/CSRF, write durable independent deletion intent/marker, then transaction deletes account (cascade private data, sessions, tokens). Return success only when committed; failed step recorded as pending retry and deny access while deletion intent active. Do not permit a restored deleted account to become active: apply ledger by UUID before opening network; use fresh registration with new UUID. Backup max 30d target, marker retention until no recoverable copies remain; verify provider policy. Logs 14d operational/30d security target. Encryption in transit and at rest where provider supports; restrict access, record backup locations. Privacy notice in fa/en explains email/display name, saved places, trips, cookies, maps, retention, deletion and owner contact; external/legal review before launch, do not claim compliance. No location tracking, passport, phone, payments. Do not expose real personal data in demo.
+
+Release blockers: unresolved high/critical vulnerabilities, auth/ownership/CSRF failures, private content leakage, unverifiable backup/deletion controls, or unlicensed content. Owner must approve external provider use and applicable legal obligations. Reference: https://cheatsheetseries.owasp.org/cheatsheets/Password_Storage_Cheat_Sheet.html ; https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html
