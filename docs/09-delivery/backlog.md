@@ -47,7 +47,7 @@ Re-estimate after M0; do not treat the total as approved effort.
 |---|---|---|---|---|---|---|
 | TDP-101 | Initialize monorepo, root docs, env contract and Git repository | — | NFR-08 | Repository/CI smoke | S | Done |
 | TDP-102 | Record working-baseline ADR, project status and this backlog | TDP-101 | NFR-08 | Document review | S | In review |
-| TDP-103 | Install/select Node 22 LTS and pnpm 10; start Docker daemon | TDP-101 | NFR-08 | Version commands | S | Open |
+| TDP-103 | Configure project-local Node 22 and pnpm 10; start Docker daemon | TDP-101 | NFR-08 | Version commands | S | Done |
 | TDP-104 | Execute POC-01 locale/map spike and record actual evidence | TDP-103 | FR-03, FR-04, NFR-03, NFR-10 | TC-FR-03, TC-FR-04, TC-NFR-03, TC-NFR-10 | M | Open |
 | TDP-105 | Execute POC-02 trip/date/order spike with real PostgreSQL | TDP-103 | FR-07, FR-08, FR-09, BR-05–08 | TC-FR-07, TC-FR-08, TC-FR-09 | M | Open |
 | TDP-106 | Prepare five fully sourced bilingual content records | TDP-102 | BR-02, VAL-02 | Content review checklist | M | Open |
@@ -55,6 +55,10 @@ Re-estimate after M0; do not treat the total as approved effort.
 
 M0 does not block reversible M1 scaffolding. External provider checks remain
 BLOCKED/NOT RUN rather than being silently marked passed.
+
+TDP-103 uses pnpm's `use-node-version=22.24.0` setting. Node 22 is downloaded
+and used only for this project's pnpm commands; the system-wide `node` version
+is intentionally left unchanged.
 
 ## M1 — Thin vertical slice
 

@@ -47,8 +47,9 @@ diyarpooy/
 
 - Required Node major: 22 LTS (`.nvmrc`).
 - Required pnpm major: 10 (`packageManager`: pnpm 10.34.9).
+- `.npmrc` sets `use-node-version=22.24.0`, so pnpm downloads and uses Node 22.24.0 **for this project only**. Project scripts and `pnpm exec` run under Node 22; the system-wide `node` command remains untouched.
 - Docker Compose will provide PostgreSQL, private S3-compatible storage, Mailpit and the reverse proxy.
-- The current Windows machine has Node 25.9 and pnpm 11.24 installed; Docker Desktop is installed but its daemon is not running. Switch to Node 22 and start Docker before M1.
+- Current machine: system Node 25.9 (not used by project commands), pnpm 10.34.9, Docker 29.8.2 and Compose 5.6.0. The Docker daemon has been started and verified.
 
 ## Open decisions and gates
 
@@ -60,9 +61,8 @@ diyarpooy/
 ## Next actions
 
 1. Review `docs/09-delivery/backlog.md` and confirm milestone order.
-2. Prepare the local environment (Node 22, pnpm 10, Docker daemon).
-3. Execute M0 spikes and start the M1 thin vertical slice.
-4. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists.
+2. Execute M0 spikes and start the M1 thin vertical slice.
+3. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists.
 
 ## Reporting rule
 

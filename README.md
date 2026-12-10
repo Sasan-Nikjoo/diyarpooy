@@ -7,7 +7,8 @@ This package contains a proposed implementation-level design plus all v0.5 sourc
 
 The handoff has been moved into a pnpm monorepo at the repository root. Only
 documentation, root configuration and directory placeholders exist; there is no
-application code, dependency lockfile, migration, test result or deployment yet.
+application code, migration, test result or deployment yet. Project commands use
+pnpm's managed Node 22.24.0 via `.npmrc`, leaving the system-wide Node untouched.
 See [project status](docs/00-project-status.md),
 [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) and the
 [dependency-ordered backlog](docs/09-delivery/backlog.md).
