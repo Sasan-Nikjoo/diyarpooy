@@ -51,7 +51,7 @@ Re-estimate after M0; do not treat the total as approved effort.
 | TDP-104 | Execute POC-01 locale/map spike and record actual evidence | TDP-103 | FR-03, FR-04, NFR-03, NFR-10 | TC-FR-03, TC-FR-04, TC-NFR-03, TC-NFR-10 | M | Open |
 | TDP-105 | Execute POC-02 trip/date/order spike with real PostgreSQL | TDP-103 | FR-07, FR-08, FR-09, BR-05–08 | TC-FR-07, TC-FR-08, TC-FR-09 | M | Open |
 | TDP-106 | Prepare five fully sourced bilingual content records | TDP-102 | BR-02, VAL-02 | Content review checklist | M | Open |
-| TDP-107 | Verify local PostgreSQL, private object storage, Mailpit and proxy | TDP-103 | NFR-08 | Infrastructure smoke | S | Open |
+| TDP-107 | Verify local PostgreSQL, private object storage, Mailpit and proxy | TDP-103 | NFR-08 | Infrastructure smoke | S | Done |
 
 M0 does not block reversible M1 scaffolding. External provider checks remain
 BLOCKED/NOT RUN rather than being silently marked passed.
@@ -65,7 +65,7 @@ is intentionally left unchanged.
 | ID | Issue | Depends | Requirements | Planned tests | Size | Status |
 |---|---|---|---|---|---|---|
 | TDP-110 | Create pnpm workspace packages and shared TS/ESLint config | TDP-101 | NFR-08 | Install/lint/typecheck | M | Open |
-| TDP-111 | Add local Docker Compose: PostgreSQL, MinIO, Mailpit, Caddy | TDP-103 | NFR-06, NFR-08 | Compose health/smoke | M | Open |
+| TDP-111 | Add local Docker Compose: PostgreSQL, MinIO, Mailpit, Caddy | TDP-103 | NFR-06, NFR-08 | Compose health/smoke | M | Done |
 | TDP-112 | Add initial Prisma schema and reviewed SQL migration | TDP-111 | Data model, NFR-06 | Fresh migration on test DB | M | Open |
 | TDP-113 | Add Nest platform module, config validation, request ID, health, errors | TDP-110, TDP-112 | NFR-01, NFR-08 | TC-NFR-01, health integration | M | Open |
 | TDP-114 | Add Next locale shell with `/fa` and `/en`, RTL/LTR and messages | TDP-110 | FR-04, BR-15 | TC-FR-04 smoke | M | Open |
@@ -76,6 +76,11 @@ is intentionally left unchanged.
 
 M1 exit is a demonstrable local slice, not a release. Fixtures must be clearly
 labeled and excluded from production seed.
+
+Local Compose uses registry mirrors where Docker Hub is blocked
+(`DOCKER_REGISTRY`, `MINIO_REGISTRY` in `.env`). Mailpit's host SMTP port is
+`3525` because ports `1025`/`1026` are occupied by ASUS software on the current
+machine; the container still listens on `1025`.
 
 ## M2 — Auth, admin content and publication
 

@@ -49,6 +49,7 @@ diyarpooy/
 - Required pnpm major: 10 (`packageManager`: pnpm 10.34.9).
 - `.npmrc` sets `use-node-version=22.24.0`, so pnpm downloads and uses Node 22.24.0 **for this project only**. Project scripts and `pnpm exec` run under Node 22; the system-wide `node` command remains untouched.
 - Docker Compose will provide PostgreSQL, private S3-compatible storage, Mailpit and the reverse proxy.
+- Local infrastructure is running: PostgreSQL 16, MinIO, Mailpit and Caddy. Docker Hub is blocked on the current network, so `.env` uses `docker.arvancloud.ir` and `docker.iranserver.com` mirrors; use `docker.io` in CI or on unrestricted networks.
 - Current machine: system Node 25.9 (not used by project commands), pnpm 10.34.9, Docker 29.8.2 and Compose 5.6.0. The Docker daemon has been started and verified.
 
 ## Open decisions and gates
