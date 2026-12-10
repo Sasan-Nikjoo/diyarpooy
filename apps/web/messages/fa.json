@@ -1,0 +1,58 @@
+{
+  "Nav": {
+    "brand": "دیارپوی",
+    "explore": "کاوش",
+    "destinations": "مقصدها",
+    "login": "ورود",
+    "language": "تغییر زبان"
+  },
+  "Home": {
+    "title": "ایران را به سبک خودت کشف کن.",
+    "subtitle": "دیدنی‌های ایران را ببین، مقصدها را بررسی کن و برای سفر بعدی‌ات الهام بگیر.",
+    "searchLabel": "جست‌وجوی مکان",
+    "searchPlaceholder": "نام یک مکان یا شهر...",
+    "search": "جست‌وجو",
+    "destinations": "مقصدهای منتخب",
+    "places": "مکان‌های منتخب",
+    "exploreAll": "همهٔ مکان‌ها",
+    "viewPlace": "مشاهدهٔ مکان",
+    "placesCount": "{count} مکان",
+    "plan": "برنامه‌ریزی سفر",
+    "fixture": "دادهٔ نمایشی",
+    "fixtureNotice": "این صفحه با دادهٔ نمایشی M1 اجرا می‌شود؛ محتوا برای انتشار عمومی بازبینی نشده است.",
+    "viewDestination": "مشاهدهٔ مقصد"
+  },
+  "Catalog": {
+    "placesCount": "{count} مکان",
+    "view": "مشاهده",
+    "back": "بازگشت",
+    "coordinates": "مختصات",
+    "sources": "منابع",
+    "noResults": "نتیجه‌ای پیدا نشد.",
+    "searchResults": "نتایج جست‌وجو",
+    "category": "دسته",
+    "destination": "مقصد",
+    "demoNotice": "این محتوا دادهٔ نمایشی M1 است و برای انتشار عمومی بازبینی نشده است.",
+    "filterDestination": "مقصد",
+    "filterCategory": "دسته",
+    "allDestinations": "همهٔ مقصدها",
+    "allCategories": "همهٔ دسته‌ها",
+    "applyFilters": "اعمال فیلترها",
+    "clearFilters": "پاک‌کردن فیلترها",
+    "next": "بعدی",
+    "previous": "قبلی",
+    "page": "صفحهٔ {page} از {pages}"
+  },
+  "Common": {
+    "loading": "در حال بارگذاری...",
+    "error": "خطایی رخ داد.",
+    "retry": "تلاش دوباره",
+    "notFound": "صفحه پیدا نشد."
+  },
+  "Footer": {
+    "about": "درباره",
+    "privacy": "حریم خصوصی",
+    "credits": "اعتبارها",
+    "note": "پروژهٔ نمونهٔ دیارپوی — بدون رزرو، پرداخت یا تبلیغات."
+  }
+}

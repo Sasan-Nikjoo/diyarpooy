@@ -1,0 +1,114 @@
+﻿name: CI
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+jobs:
+  quality:
+    name: Lint, typecheck, test and build
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: diyarpooy
+          POSTGRES_PASSWORD: diyarpooy_dev_password
+          POSTGRES_DB: diyarpooy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U diyarpooy -d diyarpooy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql://diyarpooy:diyarpooy_dev_password@localhost:5432/diyarpooy_test
+      TEST_DATABASE_URL: postgresql://diyarpooy:diyarpooy_dev_password@localhost:5432/diyarpooy_test
+      PUBLIC_ORIGIN: http://localhost:3002
+      API_INTERNAL_URL: http://localhost:3001
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Lint
+        run: pnpm lint
+
+      - name: Typecheck
+        run: pnpm typecheck
+
+      - name: Unit tests
+        run: pnpm test:unit
+
+      - name: Integration tests with PostgreSQL
+        run: pnpm test:integration
+
+      - name: Build
+        run: pnpm build
+
+  e2e:
+    name: Playwright fixture E2E
+    runs-on: ubuntu-latest
+    needs: quality
+    services:
+      postgres:
+        image: postgres:16-alpine
+        env:
+          POSTGRES_USER: diyarpooy
+          POSTGRES_PASSWORD: diyarpooy_dev_password
+          POSTGRES_DB: diyarpooy_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U diyarpooy -d diyarpooy_test"
+          --health-interval 5s
+          --health-timeout 5s
+          --health-retries 20
+
+    env:
+      DATABASE_URL: postgresql://diyarpooy:diyarpooy_dev_password@localhost:5432/diyarpooy_test
+      TEST_DATABASE_URL: postgresql://diyarpooy:diyarpooy_dev_password@localhost:5432/diyarpooy_test
+      PUBLIC_ORIGIN: http://localhost:3002
+      API_INTERNAL_URL: http://localhost:3001
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: pnpm/action-setup@v4
+        with:
+          version: 10.34.9
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: pnpm
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Apply migrations and seed fixture data
+        working-directory: apps/api
+        run: |
+          pnpm exec prisma migrate deploy
+          pnpm exec tsx prisma/seed.ts
+
+      - name: Install Playwright Chromium
+        run: pnpm exec playwright install --with-deps chromium
+
+      - name: Run E2E tests
+        run: pnpm test:e2e
+

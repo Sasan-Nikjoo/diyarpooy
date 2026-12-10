@@ -1,0 +1,58 @@
+{
+  "Nav": {
+    "brand": "Diyarpooy",
+    "explore": "Explore",
+    "destinations": "Destinations",
+    "login": "Sign in",
+    "language": "Switch language"
+  },
+  "Home": {
+    "title": "Discover Iran. Your Way.",
+    "subtitle": "Explore places across Iran, browse destinations and find inspiration for your next independent trip.",
+    "searchLabel": "Search places",
+    "searchPlaceholder": "A place or city name...",
+    "search": "Search",
+    "destinations": "Featured destinations",
+    "places": "Selected places",
+    "exploreAll": "All places",
+    "viewPlace": "View place",
+    "placesCount": "{count} places",
+    "plan": "Plan your trip",
+    "fixture": "Demo data",
+    "fixtureNotice": "This page uses M1 demo fixture data; content has not been reviewed for public publication.",
+    "viewDestination": "View destination"
+  },
+  "Catalog": {
+    "placesCount": "{count} places",
+    "view": "View",
+    "back": "Back",
+    "coordinates": "Coordinates",
+    "sources": "Sources",
+    "noResults": "No results found.",
+    "searchResults": "Search results",
+    "category": "Category",
+    "destination": "Destination",
+    "demoNotice": "This is M1 demo fixture content and has not been reviewed for public publication.",
+    "filterDestination": "Destination",
+    "filterCategory": "Category",
+    "allDestinations": "All destinations",
+    "allCategories": "All categories",
+    "applyFilters": "Apply filters",
+    "clearFilters": "Clear filters",
+    "next": "Next",
+    "previous": "Previous",
+    "page": "Page {page} of {pages}"
+  },
+  "Common": {
+    "loading": "Loading...",
+    "error": "Something went wrong.",
+    "retry": "Try again",
+    "notFound": "Page not found."
+  },
+  "Footer": {
+    "about": "About",
+    "privacy": "Privacy",
+    "credits": "Credits",
+    "note": "Diyarpooy portfolio project — no booking, payment or advertising."
+  }
+}

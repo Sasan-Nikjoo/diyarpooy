@@ -1,0 +1,55 @@
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+enum CatalogKind {
+  destination
+  category
+  place
+}
+
+model Catalog {
+  id                 String          @id @db.Uuid
+  kind               CatalogKind
+  slug               String          @db.VarChar(100)
+  destinationId      String?         @map("destination_id") @db.Uuid
+  categoryId         String?         @map("category_id") @db.Uuid
+  draftVersionId     String?         @unique @map("draft_version_id") @db.Uuid
+  publishedVersionId String?         @unique @map("published_version_id") @db.Uuid
+  revision           Int             @default(1)
+  createdAt          DateTime        @default(now()) @map("created_at") @db.Timestamptz(6)
+  updatedAt          DateTime        @updatedAt @map("updated_at") @db.Timestamptz(6)
+
+  destination      Catalog?         @relation("DestinationPlaces", fields: [destinationId], references: [id], onDelete: Restrict)
+  places           Catalog[]        @relation("DestinationPlaces")
+  category         Catalog?         @relation("CategoryPlaces", fields: [categoryId], references: [id], onDelete: Restrict)
+  categoryPlaces   Catalog[]        @relation("CategoryPlaces")
+  draftVersion     CatalogVersion?  @relation("DraftVersion", fields: [draftVersionId], references: [id], onDelete: SetNull)
+  publishedVersion CatalogVersion?  @relation("PublishedVersion", fields: [publishedVersionId], references: [id], onDelete: SetNull)
+  versions         CatalogVersion[] @relation("CatalogVersions")
+
+  @@unique([kind, slug])
+  @@index([kind, publishedVersionId])
+  @@index([destinationId])
+  @@index([categoryId])
+  @@map("catalog")
+}
+
+model CatalogVersion {
+  id        String   @id @db.Uuid
+  catalogId String   @map("catalog_id") @db.Uuid
+  content   Json
+  createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  catalog      Catalog  @relation("CatalogVersions", fields: [catalogId], references: [id], onDelete: Restrict)
+  draftFor     Catalog? @relation("DraftVersion")
+  publishedFor Catalog? @relation("PublishedVersion")
+
+  @@index([catalogId])
+  @@map("catalog_versions")
+}
