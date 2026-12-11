@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth local slices; admin content pending; not publicly released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth + admin API local slices; admin UI/content pending; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -14,18 +14,18 @@ review platform.
 
 ---
 
-## Current status - M1 complete, M2 auth complete; admin content pending
+## Current status - M1 + M2 auth complete; admin UI/content pending
 
 | Item | Status |
 |---|---|
-| Application version | `0.1.0` - M1 + M2 auth local slices; not a public release |
+| Application version | `0.1.0` - M1 + M2 auth + admin API; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, build, 4 E2E tests |
+| M1/M2 local gates | lint, typecheck, 6 unit tests, 20 PostgreSQL integration tests, build, 4 E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
-| M2 auth API + web | Local implementation complete; admin content/media pending |
+| M2 auth API + web | Local implementation complete |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
 | Public deployment | ❌ Not performed |
-| M2 remaining | Admin publication, media and admin UI |
+| M2 admin API | Draft/publish, media storage and Swagger complete; admin UI pending |
 
 M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
 Repository status: [docs/00-project-status.md](docs/00-project-status.md)
@@ -46,10 +46,11 @@ must not be published as reviewed travel content.
 - Published-only queries; a draft-only record is excluded from public results.
 - Auth API: registration, email verification, login/logout, password recovery, opaque sessions, CSRF/Origin checks and rate limits.
 - Auth web pages: login, register, email verification, forgot/reset password and auth-aware header.
+- Admin catalog/media API: private MinIO storage, sharp WebP transcode, draft/publish/unpublish, If-Match revisions and public media gating.
 - Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
 - Local PostgreSQL, MinIO, Mailpit and Caddy services via Docker Compose.
-- PostgreSQL integration tests, auth integration tests and Playwright public/auth E2E tests.
+- PostgreSQL integration tests for catalog, auth and admin/media, plus Playwright public/auth E2E.
 - GitHub Actions quality and E2E workflows.
 
 ### Implemented API routes
@@ -72,10 +73,23 @@ POST /api/v1/auth/forgot-password
 POST /api/v1/auth/reset-password
 POST /api/v1/auth/logout
 GET  /api/v1/me
+
+GET  /api/v1/media/:mediaId
+
+GET  /api/v1/admin/catalog
+POST /api/v1/admin/catalog
+GET  /api/v1/admin/catalog/:catalogId
+PATCH /api/v1/admin/catalog/:catalogId
+POST /api/v1/admin/catalog/:catalogId/publish
+POST /api/v1/admin/catalog/:catalogId/unpublish
+
+GET  /api/v1/admin/media
+POST /api/v1/admin/media
+GET  /api/v1/admin/media/:mediaId
 ```
 
-Auth web pages are implemented. Admin content publication and media are the
-remaining M2 work.
+Auth web pages are implemented. Admin content/media APIs are implemented; the
+admin UI and reviewed production content remain the next M2 work.
 
 Runtime Swagger UI: `http://localhost:3001/api/v1/docs`
 Runtime OpenAPI JSON: `http://localhost:3001/api/v1/docs-json`
@@ -258,6 +272,8 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | `@nestjs/platform-express` | 11.2.12 | Express HTTP adapter |
 | `@nestjs/swagger` | 11.4.8 | Runtime Swagger/OpenAPI documentation |
 | `@nestjs/config` | 4.0.4 | Environment validation/loading |
+| `@aws-sdk/client-s3` | 3.1189.0 | Private MinIO/S3-compatible media storage |
+| `sharp` | 0.35.6 | Image decode, metadata stripping and WebP transcode |
 | `@node-rs/argon2` | 2.2.2 | Argon2id password hashing |
 | `class-transformer` | 0.5.1 | Swagger peer/DTO transformation support |
 | `class-validator` | 0.15.1 | Swagger peer/DTO validation support |
@@ -275,6 +291,7 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | `supertest` | 7.3.2 | HTTP integration assertions |
 | `@types/supertest` | 6.0.3 | Supertest types |
 | `@types/express` | 5.0.6 | Express types |
+| `@types/multer` | 2.3.0 | Multipart upload types |
 | `@types/cookie-parser` | 1.4.10 | Cookie parser types |
 | `@types/nodemailer` | 7.0.12 | Nodemailer types |
 | `tsx` | 4.23.15 | Seed/test script execution |
@@ -284,7 +301,7 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | Component | Version / image | Role |
 |---|---|---|
 | PostgreSQL | `postgres:16-alpine` | Primary relational database |
-| Prisma migrations | 3 applied migrations | Catalog, SQL constraints and auth tables |
+| Prisma migrations | 5 applied migrations | Catalog, constraints, auth and media tables |
 | MinIO | `minio/minio:latest` | Local S3-compatible private object storage |
 | MinIO Client | `minio/mc:latest` | Bucket initialization |
 | Mailpit | `axllent/mailpit:latest` | Local SMTP catcher, auth email and UI |
@@ -412,7 +429,7 @@ Local commands that passed:
 pnpm typecheck          PASS
 pnpm lint               PASS
 pnpm test:unit          PASS - 6 tests
-pnpm test:integration   PASS - 16 tests against PostgreSQL (10 catalog + 6 auth)
+pnpm test:integration   PASS - 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin)
 pnpm build              PASS — Nest build + Next production build
 pnpm test:e2e           PASS - 4 E2E tests (1 auth + 3 public)
 ```
@@ -420,9 +437,9 @@ pnpm test:e2e           PASS - 4 E2E tests (1 auth + 3 public)
 GitHub Actions:
 
 ```text
-Merged PRs #1-#6  CI checks PASS
+Merged PRs #1-#7  CI checks PASS
 main-protection      Active; PR + required checks
-auth web branch    CI pending
+admin API branch   CI pending
 ```
 
 Implemented coverage is limited to the M1 catalog slice and M2 auth API. These are not full
@@ -461,7 +478,7 @@ The important groups are:
 | `VERIFICATION_TTL_HOURS` / `RESET_TTL_MINUTES` / `CSRF_TTL_MINUTES` | Token lifetimes |
 | `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASSWORD` / `MAIL_FROM` | Local Mailpit / future SMTP |
 | `MAILPIT_UI_PORT` / `MAILPIT_URL` | Mailpit web UI and local test API |
-| `S3_ENDPOINT` / `S3_REGION` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Private media storage |
+| `S3_ENDPOINT` / `S3_REGION` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` / `S3_FORCE_PATH_STYLE` | Private media storage |
 | `DELETION_LEDGER_*` | Separate deletion-ledger store (future) |
 | `NEXT_PUBLIC_TILE_MODE` / `NEXT_PUBLIC_TILE_URL` / `NEXT_PUBLIC_TILE_ATTRIBUTION` | Browser-safe map config |
 | `DOCKER_REGISTRY` / `MINIO_REGISTRY` | Local Docker image registry mirrors |
@@ -539,7 +556,7 @@ versions separate:
 
 | Axis | Current value |
 |---|---|
-| Application version | `0.1.0` - M1 + M2 auth local slices; not a public release |
+| Application version | `0.1.0` - M1 + M2 auth + admin API; not a public release |
 | Documentation handoff | `1.0` |
 | Requirements revision | `0.3` |
 
@@ -576,6 +593,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
 | [M2 auth report](docs/09-delivery/m2-auth-report.md) | Auth API evidence and limitations |
 | [M2 auth web report](docs/09-delivery/m2-auth-web-report.md) | Auth UI evidence and limitations |
+| [M2 admin API report](docs/09-delivery/m2-admin-api-report.md) | Admin catalog/media API evidence |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
@@ -610,8 +628,10 @@ Material changes require an ADR and owner review.
 
 ## Known limitations
 
-- Admin publication, media, favorites, trips and account deletion are not
-  implemented yet.
+- Admin UI, reviewed production content, favorites, trips and account deletion
+  are not implemented yet. Admin catalog/media APIs exist.
+- Media has one WebP derivative per upload; no responsive variants, delete or
+  cleanup job yet.
 - No map; detail pages show coordinates and text fallback only.
 - No reviewed production catalog; fixture data only.
 - No accessibility audit, performance measurement, load test, backup/restore
