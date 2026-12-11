@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth + admin local slices; reviewed content pending; not publicly released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth + admin local slices; content drafts imported; publication pending; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -14,18 +14,19 @@ review platform.
 
 ---
 
-## Current status - M1 + M2 auth and admin complete; reviewed content pending
+## Current status - M1 + M2 auth and admin complete; content in review
 
 | Item | Status |
 |---|---|
 | Application version | `0.1.0` - M1 + M2 auth + admin; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 6 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
+| M1/M2 local gates | lint, typecheck, 9 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
 | M2 auth API + web | Local implementation complete |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
 | Public deployment | ❌ Not performed |
 | M2 admin API + UI | Draft/publish, media storage, admin pages and admin E2E complete locally |
+| M2 content pack | 8 drafts imported (5 places, 2 destinations, 1 category); owner review and media pending |
 
 M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
 Repository status: [docs/00-project-status.md](docs/00-project-status.md)
@@ -48,6 +49,7 @@ must not be published as reviewed travel content.
 - Auth web pages: login, register, email verification, forgot/reset password and auth-aware header.
 - Admin catalog/media API: private MinIO storage, sharp WebP transcode, draft/publish/unpublish, If-Match revisions and public media gating.
 - Admin UI: bilingual catalog lists, draft creation, shared fa/en editor, source and media management, publish/unpublish and authenticated previews.
+- Content pack workflow: five sourced bilingual place drafts, review checklist, approval provenance and gated publication.
 - Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
 - Local PostgreSQL, MinIO, Mailpit and Caddy services via Docker Compose.
@@ -213,6 +215,24 @@ Sign in with that account and open `http://localhost:3000/fa/admin` or
 `http://localhost:3000/en/admin`. The admin area manages draft/published catalog
 versions and the private media library; it is not exposed to non-admin accounts.
 Bootstrap data is local-only and must not be reused as a production credential.
+
+### M2 content pack
+
+```text
+content/m2/catalog.json        # 5 places + 2 destinations + 1 category, fa/en
+content/m2/review-checklist.md # owner checks before approval
+content/m2/media/README.md     # media rights and upload rules
+```
+
+```powershell
+pnpm content:import
+pnpm content:status
+```
+
+The import only writes drafts. Publication requires the owner to verify every
+source, upload licensed media, run `pnpm content:approve -- --reviewer "Name"`
+and then `pnpm content:publish`. The publisher refuses unapproved content,
+non-ISO source dates and missing media.
 
 ### Stop
 
@@ -446,6 +466,10 @@ rate limits) is in [docs/06-architecture/data-model.md](docs/06-architecture/dat
 | `pnpm db:migrate:dev` | Create/apply a development migration |
 | `pnpm db:seed:demo` | Reset and seed demo fixture catalog data |
 | `pnpm admin:bootstrap` | Create/update an admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD` and revoke sessions |
+| `pnpm content:status` | Show draft, publication, media and source readiness |
+| `pnpm content:import` | Create/refresh M2 drafts from `content/m2/catalog.json`; never touches published versions |
+| `pnpm content:approve -- --reviewer "Name"` | Record human review and set source checked dates |
+| `pnpm content:publish` | Publish approved, media-complete records in dependency order |
 | `pnpm --filter @diyarpooy/api run db:generate` | CI-friendly Prisma generation |
 
 `pnpm smoke` is reserved for a future smoke script; it is not yet implemented.
@@ -459,7 +483,7 @@ Local commands that passed:
 ```text
 pnpm typecheck          PASS
 pnpm lint               PASS
-pnpm test:unit          PASS - 6 tests
+pnpm test:unit          PASS - 9 tests
 pnpm test:integration   PASS - 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin)
 pnpm build              PASS — Nest build + Next production build
 pnpm test:e2e           PASS - 5 E2E tests (1 admin + 1 auth + 3 public)
@@ -473,11 +497,11 @@ main-protection      Active; PR + required checks
 admin UI branch    CI pending
 ```
 
-Implemented coverage is limited to the M1 catalog slice and M2 auth/admin. These are not full
+Implemented coverage is limited to the M1 catalog slice and M2 auth/admin/content tooling. These are not full
 release acceptance results:
 
-- **NOT RUN**: reviewed content, media/upload browser flows, publish/unpublish
-  browser flows, trips, favorites, account deletion, backup/restore,
+- **NOT RUN**: source verification, translation review, media rights, publication
+  of the content pack, trips, favorites, account deletion, backup/restore,
   accessibility audit, performance/load, security review, real map connectivity,
   user research and legal/privacy review.
 - RTM and validation register statuses remain planned/not run until evidence is
@@ -627,6 +651,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [M2 auth web report](docs/09-delivery/m2-auth-web-report.md) | Auth UI evidence and limitations |
 | [M2 admin API report](docs/09-delivery/m2-admin-api-report.md) | Admin catalog/media API evidence and limitations |
 | [M2 admin web report](docs/09-delivery/m2-admin-web-report.md) | Admin UI evidence and limitations |
+| [M2 content report](docs/09-delivery/m2-content-report.md) | Content pack, review workflow and publication gates |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
@@ -661,8 +686,9 @@ Material changes require an ADR and owner review.
 
 ## Known limitations
 
-- Reviewed production content and admin browser coverage for media,
-  publish/unpublish and stale revisions are not implemented yet.
+- Reviewed production content is in review: eight drafts exist, but sources,
+  translations and licensed media are not yet owner-verified/published.
+- Admin browser coverage for media, publish/unpublish and stale revisions is not implemented yet.
 - Media has one WebP derivative per upload; no responsive variants, delete or
   cleanup job yet.
 - No map; detail pages show coordinates and text fallback only.
