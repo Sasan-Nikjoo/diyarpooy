@@ -17,6 +17,8 @@ export function LogoutButton() {
       await logout();
       router.push(`/${locale}`);
       router.refresh();
+    } catch {
+      return;
     } finally {
       setPending(false);
     }
