@@ -302,7 +302,7 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 |---|---|---|
 | PostgreSQL | `postgres:16-alpine` | Primary relational database |
 | Prisma migrations | 5 applied migrations | Catalog, constraints, auth and media tables |
-| MinIO | `minio/minio:latest` | Local S3-compatible private object storage |
+| MinIO | `quay.io/minio/minio:latest` (local via mirror) | Local S3-compatible private object storage |
 | MinIO Client | `minio/mc:latest` | Bucket initialization |
 | Mailpit | `axllent/mailpit:latest` | Local SMTP catcher, auth email and UI |
 | Caddy | `caddy:2-alpine` | Same-origin reverse proxy |
