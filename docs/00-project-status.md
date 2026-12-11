@@ -7,6 +7,7 @@ Owner: project owner | Repository: local Git repository with `origin` configured
 
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
 - The repository is a pnpm monorepo with a working M1 catalog vertical slice: NestJS API, Next.js fa/en pages, Prisma schema/migrations, fixture seed, PostgreSQL integration tests and Playwright E2E tests.
+- Application version is `0.1.0`; documentation handoff is `1.0`; requirements revision is `0.3`. Versioning rules are in [versioning-policy.md](09-delivery/versioning-policy.md).
 - Local gates pass: lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, production builds and 3 E2E tests.
 - GitHub Actions passed on PR #1 and on `main` (run #4, commit `3c1d211`, 2m 50s). The `main-protection` ruleset requires a pull request and both CI checks before merge.
 - The remote CI workflow is active. No deployment, paid resource, domain purchase or public release has been performed.

@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.0.0** (not released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (local M1 slice; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -18,6 +18,7 @@ review platform.
 
 | Item | Status |
 |---|---|
+| Application version | `0.1.0` — M1 local slice, not a public release |
 | M1 public catalog vertical slice | ✅ Local implementation complete |
 | M1 local gates | ✅ lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, build, 3 E2E tests |
 | GitHub Actions on PR | ✅ Both checks passed on PR #1 |
@@ -479,6 +480,25 @@ git push -u origin feat/m2-auth
 Open a pull request, wait for both checks, then merge. Use conventional commit
 prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
 
+### Versioning
+
+The app uses Semantic Versioning in the root `package.json`. Keep these three
+versions separate:
+
+| Axis | Current value |
+|---|---|
+| Application version | `0.1.0` |
+| Documentation handoff | `1.0` |
+| Requirements revision | `0.3` |
+
+Every PR updates `CHANGELOG.md` under `## [Unreleased]` when the change is
+user-visible, behavioral or operational. The app version is bumped at
+milestone/release boundaries, not on every commit. Release tags use annotated
+`vX.Y.Z` tags and are never moved. See
+[docs/09-delivery/versioning-policy.md](docs/09-delivery/versioning-policy.md).
+
+The M1 tag to create after the versioning baseline is merged is `v0.1.0`.
+
 ---
 
 ## Documentation map
@@ -503,6 +523,7 @@ prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
 | [Project status](docs/00-project-status.md) | Current repository state |
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
+| [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
 | [POC-01 reference](reference/README.md) | Disposable localization/map spike |
 
@@ -525,7 +546,7 @@ prefixes (`feat:`, `fix:`, `docs:`, `chore:`, `test:`).
 | [Use cases](docs/03-requirements/use-case-specifications.md) | Draft for review |
 | [Validation plan](docs/05-validation/validation-plan.md) | Planned; no results |
 | [Decision review](docs/05-validation/decision-review.md) | Q-01–10 open |
-| [Changelog](CHANGELOG.md) | Documentation revision history |
+| [Changelog](CHANGELOG.md) | Application changelog and documentation handoff history |
 
 Where older documents conflict with the implementation baseline, the baseline
 is the local implementation source of truth. Confirmed product scope still wins.
