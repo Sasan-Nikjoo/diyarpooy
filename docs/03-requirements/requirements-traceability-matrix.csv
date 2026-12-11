@@ -1,4 +1,4 @@
-﻿Product ID,Requirement ID,Use case,User story,Business rules,Acceptance ID,Test ID,Method,Priority,Status
+Product ID,Requirement ID,Use case,User story,Business rules,Acceptance ID,Test ID,Method,Priority,Status
 PR-01,FR-01,UC-01,US-01,"BR-01, BR-02",AC-01-01,TC-FR-01-01,Integration,Must,Planned
 PR-01,FR-01,UC-01,US-01,"BR-01, BR-02",AC-01-02,TC-FR-01-02,E2E,Must,Planned
 PR-02,FR-02,UC-02,US-02,BR-13,AC-02-01,TC-FR-02-01,Unit + integration,Must,Planned

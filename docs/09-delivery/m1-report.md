@@ -1,6 +1,6 @@
 # M1 implementation report
 
-Date: 2026-12-10 | Project: TDP-001 | Status: local vertical slice complete; remote CI green; no deployment.
+Date: 2026-12-10 | Project: TDP-001 | App version: 0.1.0 | Status: local vertical slice complete; remote CI green; no deployment.
 
 ## Scope completed
 

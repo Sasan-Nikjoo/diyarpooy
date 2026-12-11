@@ -1,4 +1,4 @@
-﻿name: diyarpooy-dev
+name: diyarpooy-dev
 
 services:
   postgres:
