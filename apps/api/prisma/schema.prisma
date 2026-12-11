@@ -46,12 +46,48 @@ model CatalogVersion {
   content   Json
   createdAt DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
 
-  catalog      Catalog  @relation("CatalogVersions", fields: [catalogId], references: [id], onDelete: Restrict)
-  draftFor     Catalog? @relation("DraftVersion")
-  publishedFor Catalog? @relation("PublishedVersion")
+  catalog      Catalog        @relation("CatalogVersions", fields: [catalogId], references: [id], onDelete: Restrict)
+  draftFor     Catalog?       @relation("DraftVersion")
+  publishedFor Catalog?       @relation("PublishedVersion")
+  media        VersionMedia[]
 
   @@index([catalogId])
   @@map("catalog_versions")
+}
+
+model Media {
+  id          String   @id @db.Uuid
+  objectKey   String   @unique @map("object_key") @db.Text
+  mime        String   @db.VarChar(50)
+  bytes       Int
+  width       Int
+  height      Int
+  checksum    String   @db.VarChar(64)
+  sourceUrl   String   @map("source_url") @db.VarChar(2048)
+  creator     String   @db.VarChar(200)
+  license     String   @db.VarChar(200)
+  attribution String   @db.VarChar(500)
+  createdAt   DateTime @default(now()) @map("created_at") @db.Timestamptz(6)
+
+  versionMedia VersionMedia[]
+
+  @@map("media")
+}
+
+model VersionMedia {
+  versionId String @map("version_id") @db.Uuid
+  mediaId   String @map("media_id") @db.Uuid
+  position  Int
+  altFa     String @map("alt_fa") @db.VarChar(300)
+  altEn     String @map("alt_en") @db.VarChar(300)
+
+  version CatalogVersion @relation(fields: [versionId], references: [id], onDelete: Cascade)
+  media   Media          @relation(fields: [mediaId], references: [id], onDelete: Restrict)
+
+  @@id([versionId, mediaId])
+  @@unique([versionId, position])
+  @@index([mediaId])
+  @@map("version_media")
 }
 
 enum UserRole {

@@ -16,7 +16,7 @@
     "strictPropertyInitialization": false,
     "sourceMap": true,
     "declaration": false,
-    "types": ["node"]
+    "types": ["node", "multer"]
   },
   "include": ["src/**/*.ts", "test/**/*.ts", "prisma/**/*.ts"],
   "exclude": ["node_modules", "dist"]

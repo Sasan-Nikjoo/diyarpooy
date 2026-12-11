@@ -51,6 +51,12 @@ jobs:
       SMTP_SECURE: "false"
       MAIL_FROM: "Diyarpooy <no-reply@localhost>"
       MAILPIT_URL: http://127.0.0.1:8025
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: diyarpooy-media
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +74,14 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
+
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio \
+            -p 9000:9000 \
+            -e MINIO_ROOT_USER=minioadmin \
+            -e MINIO_ROOT_PASSWORD=minioadmin \
+            minio/minio:latest server /data
 
       - name: Lint
         run: pnpm lint
@@ -121,6 +135,12 @@ jobs:
       SMTP_SECURE: "false"
       MAIL_FROM: "Diyarpooy <no-reply@localhost>"
       MAILPIT_URL: http://127.0.0.1:8025
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: diyarpooy-media
+      S3_ACCESS_KEY: minioadmin
+      S3_SECRET_KEY: minioadmin
+      S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
 
@@ -138,6 +158,14 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
+
+      - name: Start MinIO
+        run: |
+          docker run -d --name minio \
+            -p 9000:9000 \
+            -e MINIO_ROOT_USER=minioadmin \
+            -e MINIO_ROOT_PASSWORD=minioadmin \
+            minio/minio:latest server /data
 
       - name: Apply migrations and seed fixture data
         working-directory: apps/api

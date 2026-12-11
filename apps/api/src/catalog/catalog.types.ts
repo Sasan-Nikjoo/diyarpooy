@@ -81,6 +81,7 @@ export const catalogContentSchema = z.object({
     })
     .optional(),
   sources: z.array(catalogSourceSchema).max(20).optional(),
+  suggestedMinutes: z.number().int().min(1).max(1440).optional(),
 });
 
 export type CatalogContent = z.infer<typeof catalogContentSchema>;
