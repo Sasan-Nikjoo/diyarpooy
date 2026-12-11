@@ -60,38 +60,53 @@ Documentation-only changes do not bump the application version. They may update
 the documentation handoff history or requirement revision when they materially
 change the handoff.
 
-## Milestone/release procedure
+## Automated releases (semantic-release)
 
-1. All required CI checks pass on `main`.
-2. Move `## [Unreleased]` changes into a dated `## [X.Y.Z] — YYYY-MM-DD` section.
-3. Bump the root `package.json` version and mirror it in private workspace
-   packages.
-4. Run `pnpm install --frozen-lockfile`, then `pnpm lint`, `pnpm typecheck`,
-   `pnpm test:unit`, `pnpm test:integration`, `pnpm build` and `pnpm test:e2e`.
-5. Open and merge a release-preparation PR through the protected `main` branch.
-6. Create an annotated tag on the merged commit:
+Releases are automated by semantic-release through
+`.github/workflows/release.yml` and `.releaserc.json`.
 
-   ```powershell
-   git switch main
-   git pull --ff-only
-   git tag -a vX.Y.Z -m "Diyarpooy X.Y.Z"
-   git push origin vX.Y.Z
-   ```
+On every push to `main` (after a PR merge), the release workflow:
 
-7. Create a GitHub Release from the tag with the changelog section and the
-   commit SHA. A tag is immutable; do not move or reuse it.
-8. Record release evidence: commit SHA, CI run, test results, migration status,
-   known limitations and any deployment URL only if actually deployed.
-9. Public release still requires the owner gates in
-   `docs/08-delivery/quality-release.md`; a tag does not authorize deployment.
+1. analyzes conventional commits since the last tag,
+2. computes the next SemVer version,
+3. updates `CHANGELOG.md` and synchronizes package versions through
+   `scripts/sync-version.mjs`,
+4. commits the release metadata as
+   `chore(release): X.Y.Z [skip ci]`,
+5. creates the annotated `vX.Y.Z` tag and a GitHub Release,
+6. leaves code changes to the already-tested PR commits.
+
+Bump rules:
+
+| Commit type | Example | Release |
+|---|---|---|
+| `fix:` | `fix(api): handle expired token` | patch |
+| `feat:` | `feat(web): add login form` | minor |
+| `feat!:` / `BREAKING CHANGE:` | incompatible change | major |
+| `docs:` / `chore:` / `test:` | documentation/tooling | no app release by default |
+
+No one types a version number for normal releases. The release workflow owns
+`package.json`, `CHANGELOG.md`, the tag and the GitHub Release.
+
+### Branch protection exception
+
+The release workflow pushes only a release-metadata commit to `main`. The
+`main-protection` ruleset must therefore include **GitHub Actions** in its
+bypass list. This exception does not allow direct human pushes and does not
+bypass CI for code PRs.
+
+### Manual fallback
+
+If the release workflow is unavailable, an owner may create the same annotated
+tag manually after the release PR/metadata is ready. Manual tags are an
+emergency fallback, not the normal process. A tag is immutable; never move or
+reuse it.
 
 ## Hotfixes
 
-- Branch from the tagged release or current `main`, depending on the supported
-  line.
-- Bump `PATCH`.
-- Add a `### Fixed` changelog entry.
-- Merge through the protected branch and tag the new patch version.
+- Branch from `main` (or the supported release line), use a `fix:` commit and
+  merge through the protected branch.
+- semantic-release creates the next patch tag automatically.
 - Never force-push or move an existing release tag.
 
 ## Git tags and CI
@@ -103,19 +118,18 @@ The CI workflow runs for:
 - pushes of `v*` tags,
 - manual `workflow_dispatch`.
 
-Tag builds use the same quality and E2E jobs. A tag is evidence of a tested
-commit, not proof of a public deployment.
+The release workflow runs on pushes to `main` and manual dispatch. Tag builds
+use the same quality and E2E jobs. A tag is evidence of a tested commit, not
+proof of a public deployment.
 
 ## Current action
 
-After this policy is merged, create the first application tag:
+The baseline tag `v0.1.0` already exists on `main`. After the semantic-release
+setup is merged:
 
-```powershell
-git switch main
-git pull --ff-only
-git tag -a v0.1.0 -m "Diyarpooy 0.1.0 - M1 local catalog vertical slice"
-git push origin v0.1.0
-```
-
-Then create a GitHub Release for `v0.1.0`. The M1 report is the release evidence;
-the app is still local-only and not publicly deployed.
+1. Add **GitHub Actions** to the ruleset bypass list.
+2. Merge the first `feat:` or `fix:` PR.
+3. Confirm the Release workflow updated the version/changelog, pushed the
+   release commit and created the next tag/release.
+4. Keep public release behind the owner gates in
+   `docs/08-delivery/quality-release.md`; a tag does not authorize deployment.

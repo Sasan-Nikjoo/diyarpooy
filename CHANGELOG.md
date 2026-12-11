@@ -12,6 +12,12 @@ separately and are not application releases. See
 ### Added
 
 - M2 auth/admin work in progress on feature branches.
+- semantic-release automation for version bumps, changelog, tags and GitHub Releases.
+
+### Changed
+
+- Release versions are derived from conventional commits on `main`; application
+  package versions are synchronized automatically.
 
 ## [0.1.0] — 2026-12-11
 
