@@ -30,7 +30,9 @@ pnpm content:publish
 ```
 
 `content:import` keeps media that was attached to an existing draft through the
-admin UI. Media is never defined in `catalog.json`.
+admin UI. Media is never defined in `catalog.json`. Text, sources and coordinates
+are owned by `catalog.json`: if you plan to re-import, edit the file rather than
+the admin editor, or your editor changes will be replaced by the file.
 
 `content:publish` refuses to run while:
 
