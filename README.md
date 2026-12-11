@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (local M1 slice; not publicly released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 slice; M2 auth API in progress; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -14,18 +14,18 @@ review platform.
 
 ---
 
-## Current status — M1 complete, CI green
+## Current status - M1 complete, M2 auth API in progress
 
 | Item | Status |
 |---|---|
-| Application version | `0.1.0` — M1 local slice, not a public release |
-| M1 public catalog vertical slice | ✅ Local implementation complete |
-| M1 local gates | ✅ lint, typecheck, 2 unit tests, 9 PostgreSQL integration tests, build, 3 E2E tests |
-| GitHub Actions on PR | ✅ Both checks passed on PR #1 |
-| GitHub Actions on `main` | ✅ Run #4 succeeded (`3c1d211`, 2m 50s) |
+| Application version | `0.1.0` - M1 slice, M2 auth API in progress; not a public release |
+| M1 public catalog vertical slice | Local implementation complete |
+| M1/M2 local gates | lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, build, 3 public E2E tests |
+| GitHub Actions | Checks passed on merged PRs; `main-protection` active |
+| M2 auth API foundation | Local implementation complete; auth web UI pending |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
 | Public deployment | ❌ Not performed |
-| M2 | Next: auth, sessions, admin, publication, media |
+| M2 remaining | Auth web UI, admin publication, media and auth E2E |
 
 M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
 Repository status: [docs/00-project-status.md](docs/00-project-status.md)
@@ -44,22 +44,43 @@ must not be published as reviewed travel content.
 - Home, destinations list, destination detail, explore/search, place detail.
 - Basic search, destination/category filters and pagination.
 - Published-only queries; a draft-only record is excluded from public results.
+- Auth API: registration, email verification, login/logout, password recovery, opaque sessions, CSRF/Origin checks and rate limits.
+- Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
 - Local PostgreSQL, MinIO, Mailpit and Caddy services via Docker Compose.
-- PostgreSQL integration tests and Playwright E2E tests.
+- PostgreSQL integration tests, auth integration tests and Playwright public E2E tests.
 - GitHub Actions quality and E2E workflows.
 
 ### Implemented API routes
 
 ```text
-GET /api/v1/health/live
-GET /api/v1/health/ready
-GET /api/v1/destinations
-GET /api/v1/destinations/:slug
-GET /api/v1/places
-GET /api/v1/places/:slug
-GET /api/v1/categories
+GET  /api/v1/health/live
+GET  /api/v1/health/ready
+GET  /api/v1/destinations
+GET  /api/v1/destinations/:slug
+GET  /api/v1/places
+GET  /api/v1/places/:slug
+GET  /api/v1/categories
+
+GET  /api/v1/auth/csrf
+POST /api/v1/auth/register
+POST /api/v1/auth/resend-verification
+POST /api/v1/auth/verify-email
+POST /api/v1/auth/login
+POST /api/v1/auth/forgot-password
+POST /api/v1/auth/reset-password
+POST /api/v1/auth/logout
+GET  /api/v1/me
 ```
+
+Auth web pages are not implemented yet; they are the next M2 branch.
+
+Runtime Swagger UI: `http://localhost:3001/api/v1/docs`
+Runtime OpenAPI JSON: `http://localhost:3001/api/v1/docs-json`
+
+The canonical target contract remains
+[docs/06-architecture/openapi.json](docs/06-architecture/openapi.json); runtime
+Swagger describes only implemented routes.
 
 ### Implemented web routes
 
@@ -220,11 +241,17 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | `@nestjs/core` | 11.2.12 | Nest application core |
 | `@nestjs/common` | 11.2.12 | Controllers, guards, filters, DI |
 | `@nestjs/platform-express` | 11.2.12 | Express HTTP adapter |
+| `@nestjs/swagger` | 11.4.8 | Runtime Swagger/OpenAPI documentation |
 | `@nestjs/config` | 4.0.4 | Environment validation/loading |
+| `@node-rs/argon2` | 2.2.2 | Argon2id password hashing |
+| `class-transformer` | 0.5.1 | Swagger peer/DTO transformation support |
+| `class-validator` | 0.15.1 | Swagger peer/DTO validation support |
 | `@prisma/client` | 6.19.3 | Generated database client |
 | `prisma` | 6.19.3 | Schema, migrations and client generation |
 | `zod` | 4.6.7 | Environment/content validation |
 | `helmet` | 8.3.1 | HTTP security headers |
+| `cookie-parser` | 1.4.7 | Session/CSRF cookie parsing |
+| `nodemailer` | 7.0.13 | Verification/reset SMTP delivery |
 | `reflect-metadata` | 0.2.2 | Decorator metadata runtime |
 | `rxjs` | 7.8.2 | Nest observable support |
 | `@nestjs/cli` | 11.0.24 | Build/dev CLI |
@@ -233,6 +260,8 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | `supertest` | 7.3.2 | HTTP integration assertions |
 | `@types/supertest` | 6.0.3 | Supertest types |
 | `@types/express` | 5.0.6 | Express types |
+| `@types/cookie-parser` | 1.4.10 | Cookie parser types |
+| `@types/nodemailer` | 7.0.12 | Nodemailer types |
 | `tsx` | 4.23.15 | Seed/test script execution |
 
 ### Data and infrastructure
@@ -240,15 +269,15 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | Component | Version / image | Role |
 |---|---|---|
 | PostgreSQL | `postgres:16-alpine` | Primary relational database |
-| Prisma migrations | 2 applied migrations | Catalog schema + SQL constraints |
+| Prisma migrations | 3 applied migrations | Catalog, SQL constraints and auth tables |
 | MinIO | `minio/minio:latest` | Local S3-compatible private object storage |
 | MinIO Client | `minio/mc:latest` | Bucket initialization |
-| Mailpit | `axllent/mailpit:latest` | Local SMTP catcher and UI |
+| Mailpit | `axllent/mailpit:latest` | Local SMTP catcher, auth email and UI |
 | Caddy | `caddy:2-alpine` | Same-origin reverse proxy |
 | Docker Compose | 5.6.0 local | Local service orchestration |
 
-MinIO and Mailpit use `latest` tags during M1. Pin exact release tags or digests
-before release.
+MinIO and Mailpit use `latest` tags during M1/M2. Pin exact release tags or
+digests before release.
 
 ### CI
 
@@ -258,6 +287,7 @@ GitHub Actions workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - `pnpm/action-setup@v4`
 - `actions/setup-node@v4` with Node 22
 - PostgreSQL 16 service container
+- Mailpit service container for auth integration tests
 - Prisma client generation, migrations and fixture seed
 - Playwright Chromium on the runner
 
@@ -352,6 +382,7 @@ rate limits) is in [docs/06-architecture/data-model.md](docs/06-architecture/dat
 | `pnpm db:migrate` | Apply existing Prisma migrations |
 | `pnpm db:migrate:dev` | Create/apply a development migration |
 | `pnpm db:seed:demo` | Reset and seed demo fixture catalog data |
+| `pnpm admin:bootstrap` | Create/update an admin from `ADMIN_EMAIL`/`ADMIN_PASSWORD` and revoke sessions |
 | `pnpm --filter @diyarpooy/api run db:generate` | CI-friendly Prisma generation |
 
 `pnpm smoke` is reserved for a future smoke script; it is not yet implemented.
@@ -365,27 +396,26 @@ Local commands that passed:
 ```text
 pnpm typecheck          PASS
 pnpm lint               PASS
-pnpm test:unit          PASS — 2 tests
-pnpm test:integration   PASS — 9 tests against PostgreSQL
+pnpm test:unit          PASS - 6 tests
+pnpm test:integration   PASS - 16 tests against PostgreSQL (10 catalog + 6 auth)
 pnpm build              PASS — Nest build + Next production build
-pnpm test:e2e           PASS — 3 tests
+pnpm test:e2e           PASS - 3 public E2E tests
 ```
 
 GitHub Actions:
 
 ```text
-PR #1  Lint, typecheck, test and build   PASS
-PR #1  Playwright fixture E2E            PASS
-main   CI run #4                         PASS — 2m 50s
+Merged PRs #1-#5  CI checks PASS
+main-protection      Active; PR + required checks
+M2 auth API branch  CI pending
 ```
 
-Implemented coverage is limited to the M1 catalog slice. These are not full
+Implemented coverage is limited to the M1 catalog slice and M2 auth API. These are not full
 release acceptance results:
 
-- **NOT RUN**: authentication, CSRF, admin publication, media, trips, favorites,
-  account deletion, backup/restore, accessibility audit, performance/load,
-  security review, real map connectivity, user research and legal/privacy
-  review.
+- **NOT RUN**: auth web UI, admin publication, media, trips, favorites, account
+  deletion, backup/restore, accessibility audit, performance/load, security
+  review, real map connectivity, user research and legal/privacy review.
 - RTM and validation register statuses remain planned/not run until evidence is
   recorded.
 
@@ -404,18 +434,25 @@ The important groups are:
 |---|---|
 | `NODE_ENV` | Runtime mode |
 | `WEB_PORT` / `WEB_DEV_PORT` / `API_PORT` | Caddy, Next.js and API ports |
-| `PUBLIC_ORIGIN` | Trusted browser origin for URLs and future CSRF |
+| `PUBLIC_ORIGIN` | Trusted browser origin for URLs and CSRF |
+| `TRUSTED_ORIGINS` | Comma-separated local trusted origins |
 | `API_INTERNAL_URL` | Server-side Next.js → API origin |
 | `DATABASE_URL` | PostgreSQL connection string |
 | `POSTGRES_USER` / `POSTGRES_PASSWORD` / `POSTGRES_DB` | Local PostgreSQL container |
-| `SMTP_HOST` / `SMTP_PORT` / `SMTP_USER` / `SMTP_PASSWORD` / `MAIL_FROM` | Local Mailpit / future SMTP |
-| `MAILPIT_UI_PORT` | Mailpit web UI port |
+| `SESSION_HMAC_SECRET` / `CSRF_SECRET` / `RATE_LIMIT_SECRET` | Independent secrets; required |
+| `SESSION_COOKIE_NAME` / `CSRF_COOKIE_NAME` | Cookie names |
+| `SESSION_IDLE_HOURS` / `SESSION_ABSOLUTE_DAYS` | User session lifetimes |
+| `ADMIN_SESSION_IDLE_MINUTES` / `ADMIN_SESSION_ABSOLUTE_HOURS` | Admin session lifetimes |
+| `VERIFICATION_TTL_HOURS` / `RESET_TTL_MINUTES` / `CSRF_TTL_MINUTES` | Token lifetimes |
+| `SMTP_HOST` / `SMTP_PORT` / `SMTP_SECURE` / `SMTP_USER` / `SMTP_PASSWORD` / `MAIL_FROM` | Local Mailpit / future SMTP |
+| `MAILPIT_UI_PORT` / `MAILPIT_URL` | Mailpit web UI and local test API |
 | `S3_ENDPOINT` / `S3_REGION` / `S3_BUCKET` / `S3_ACCESS_KEY` / `S3_SECRET_KEY` | Private media storage |
 | `DELETION_LEDGER_*` | Separate deletion-ledger store (future) |
 | `NEXT_PUBLIC_TILE_MODE` / `NEXT_PUBLIC_TILE_URL` / `NEXT_PUBLIC_TILE_ATTRIBUTION` | Browser-safe map config |
 | `DOCKER_REGISTRY` / `MINIO_REGISTRY` | Local Docker image registry mirrors |
 | `LOG_LEVEL` / `LOG_RETENTION_DAYS` | Logging policy |
 | `BACKUP_TARGET` / `BACKUP_ENCRYPTION_KEY` | Future backup job |
+| `ADMIN_EMAIL` / `ADMIN_PASSWORD` / `ADMIN_DISPLAY_NAME` / `ADMIN_LOCALE` | One-time admin bootstrap only |
 
 Local defaults contain development-only credentials. No production secrets are
 in the repository. Production configuration must fail closed on missing
@@ -487,7 +524,7 @@ versions separate:
 
 | Axis | Current value |
 |---|---|
-| Application version | `0.1.0` |
+| Application version | `0.1.0` - M1 slice, M2 auth API in progress; not a public release |
 | Documentation handoff | `1.0` |
 | Requirements revision | `0.3` |
 
@@ -522,6 +559,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [Content seeding](docs/08-delivery/content-seeding.md) | Sourcing, translation and publication |
 | [Project status](docs/00-project-status.md) | Current repository state |
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
+| [M2 auth report](docs/09-delivery/m2-auth-report.md) | Auth API evidence and limitations |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
@@ -556,7 +594,8 @@ Material changes require an ADR and owner review.
 
 ## Known limitations
 
-- No authentication, admin publication, media, favorites, trips or deletion yet.
+- Auth API exists, but auth web pages, admin publication, media, favorites,
+  trips and account deletion are not implemented yet.
 - No map; detail pages show coordinates and text fallback only.
 - No reviewed production catalog; fixture data only.
 - No accessibility audit, performance measurement, load test, backup/restore

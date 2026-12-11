@@ -1,4 +1,5 @@
 import { BadRequestException, Controller, Get, Inject, Param, Query } from '@nestjs/common';
+import { ApiOperation, ApiQuery, ApiTags } from '@nestjs/swagger';
 import type { Locale } from './catalog.types';
 import { CatalogService } from './catalog.service';
 
@@ -55,11 +56,16 @@ function parseQuery(value: string | undefined): string | undefined {
   return query.length > 0 ? query : undefined;
 }
 
+@ApiTags('catalog')
 @Controller()
 export class CatalogController {
   constructor(@Inject(CatalogService) private readonly catalog: CatalogService) {}
 
   @Get('destinations')
+  @ApiOperation({ summary: 'List published destinations' })
+  @ApiQuery({ name: 'locale', required: false, enum: ['fa', 'en'] })
+  @ApiQuery({ name: 'page', required: false, type: Number })
+  @ApiQuery({ name: 'pageSize', required: false, type: Number, description: '1-50' })
   listDestinations(
     @Query('locale') localeRaw?: string,
     @Query('page') pageRaw?: string,
@@ -73,11 +79,20 @@ export class CatalogController {
   }
 
   @Get('destinations/:slug')
+  @ApiOperation({ summary: 'Get a published destination and its places' })
+  @ApiQuery({ name: 'locale', required: false, enum: ['fa', 'en'] })
   getDestination(@Param('slug') slug: string, @Query('locale') localeRaw?: string) {
     return this.catalog.getDestinationBySlug(slug, parseLocale(localeRaw));
   }
 
   @Get('places')
+  @ApiOperation({ summary: 'List and search published places' })
+  @ApiQuery({ name: 'locale', required: false, enum: ['fa', 'en'] })
+  @ApiQuery({ name: 'q', required: false, description: 'Search name, max 100 chars' })
+  @ApiQuery({ name: 'destinationSlug', required: false })
+  @ApiQuery({ name: 'categorySlug', required: false })
+  @ApiQuery({ name: 'page', required: false, type: Number })
+  @ApiQuery({ name: 'pageSize', required: false, type: Number, description: '1-50' })
   listPlaces(
     @Query('locale') localeRaw?: string,
     @Query('q') qRaw?: string,
@@ -99,11 +114,17 @@ export class CatalogController {
   }
 
   @Get('places/:slug')
+  @ApiOperation({ summary: 'Get a published place detail' })
+  @ApiQuery({ name: 'locale', required: false, enum: ['fa', 'en'] })
   getPlace(@Param('slug') slug: string, @Query('locale') localeRaw?: string) {
     return this.catalog.getPlaceBySlug(slug, parseLocale(localeRaw));
   }
 
   @Get('categories')
+  @ApiOperation({ summary: 'List published categories' })
+  @ApiQuery({ name: 'locale', required: false, enum: ['fa', 'en'] })
+  @ApiQuery({ name: 'page', required: false, type: Number })
+  @ApiQuery({ name: 'pageSize', required: false, type: Number, description: '1-50' })
   listCategories(
     @Query('locale') localeRaw?: string,
     @Query('page') pageRaw?: string,
