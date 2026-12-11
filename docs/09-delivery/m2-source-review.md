@@ -4,7 +4,9 @@ Date: 2026-12-12 | Project: TDP-001
 Scope: source and coordinate review of the eight M2 records in
 `content/m2/catalog.json`.
 
-Status: review completed with fixes; formal approval/publish not recorded yet.
+Status: review completed with fixes; owner accepted the two unopened source
+families, approved the content as Sasan on 2026-12-12, and all eight records were
+published.
 
 ## Method
 
@@ -72,8 +74,8 @@ modified.
 
 ## Conclusion
 
-No blocking factual errors remain in the reviewed text after the fixes. The
-content is ready for formal approval and publication, with the caveat that the
-English Wikipedia and Britannica links were not directly opened from this
-environment. Approval must be recorded with a named reviewer; publishing has not
-been performed.
+No blocking factual errors remain in the reviewed text after the fixes. The owner
+accepted the caveat that the English Wikipedia and Britannica links could not be
+opened from this environment, approved the content as Sasan on 2026-12-12, and
+published all eight records. Public catalog and media checks passed; the two
+source families remain candidates for a later spot-check.

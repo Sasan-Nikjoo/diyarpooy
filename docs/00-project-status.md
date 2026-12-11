@@ -1,17 +1,17 @@
 # Diyarpooy — repository status
 
-Status date: 2026-12-11 | Project: TDP-001 | Target: v1.0 MVP
+Status date: 2026-12-12 | Project: TDP-001 | Target: v1.0 MVP
 Owner: project owner | Repository: local Git repository with `origin` configured; no deployment
 
 ## Current state
 
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
-- The repository is a pnpm monorepo with M1 catalog, complete local M2 auth flow, an M2 admin catalog/media API and admin UI, plus an M2 content pack imported as drafts: NestJS APIs, Swagger, private MinIO media, Prisma migrations, Mailpit email, PostgreSQL integration tests and Playwright E2E.
-- Application version is `0.1.0`; documentation handoff is `1.0`; requirements revision is `0.3`. Versioning is manual; see [versioning-policy.md](09-delivery/versioning-policy.md).
-- Local gates pass: lint, typecheck, 10 unit tests, 20 PostgreSQL integration tests, production builds and 5 E2E tests. The admin UI exists and eight M2 content drafts are imported; publication, reviewed content, trips, favorites and deletion are not complete yet.
+- The repository is a pnpm monorepo with M1 catalog and a locally complete M2: auth, admin catalog/media, bilingual publication flow and eight reviewed/published content records with licensed media.
+- Application version is `0.2.0`; documentation handoff is `1.0`; requirements revision is `0.3`. Versioning is manual; see [versioning-policy.md](09-delivery/versioning-policy.md).
+- Local gates pass: lint, typecheck, 10 unit tests, 20 PostgreSQL integration tests, production builds and 5 E2E tests. Five places, two destinations and one category are published; trips, favorites and deletion are not implemented yet.
 - GitHub Actions passed on the merged PRs; the `main-protection` ruleset requires a pull request and CI checks before merge.
 - No deployment, paid resource, domain purchase or public release has been performed.
-- Validation register and RTM statuses remain NOT RUN / PLANNED; evidence is recorded in [m1-report.md](09-delivery/m1-report.md), [m2-auth-report.md](09-delivery/m2-auth-report.md), [m2-auth-web-report.md](09-delivery/m2-auth-web-report.md), [m2-admin-api-report.md](09-delivery/m2-admin-api-report.md), [m2-admin-web-report.md](09-delivery/m2-admin-web-report.md) and [m2-content-report.md](09-delivery/m2-content-report.md).
+- Validation register and RTM statuses remain NOT RUN / PLANNED; evidence is recorded in [m1-report.md](09-delivery/m1-report.md), [m2-auth-report.md](09-delivery/m2-auth-report.md), [m2-auth-web-report.md](09-delivery/m2-auth-web-report.md), [m2-admin-api-report.md](09-delivery/m2-admin-api-report.md), [m2-admin-web-report.md](09-delivery/m2-admin-web-report.md), [m2-content-report.md](09-delivery/m2-content-report.md), [m2-source-review.md](09-delivery/m2-source-review.md) and [m2-completion-report.md](09-delivery/m2-completion-report.md).
 
 ## Authority when documents differ
 
@@ -64,11 +64,11 @@ diyarpooy/
 
 ## Next actions
 
-1. Review the [M2 source review](09-delivery/m2-source-review.md), open the English Wikipedia/Britannica links that were not directly reachable, and record named approval.
-2. Run `pnpm content:approve -- --reviewer "<name>"` and `pnpm content:publish`; verify both locales and public media.
+1. Merge the M2 release PR after CI passes; then create the manual `v0.2.0` tag.
+2. Start M3 public discovery (TDP-130–134), including public media rendering, search and SEO.
 3. Add browser coverage for media upload, publish/unpublish and stale revisions.
-4. Run accessibility and responsive checks, complete M2 evidence and then manually bump the app version to 0.2.0.
-5. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
+4. Plan the reviewed catalog target (TDP-160) and keep fixtures out of production seed.
+5. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists.
 
 ## Reporting rule
 

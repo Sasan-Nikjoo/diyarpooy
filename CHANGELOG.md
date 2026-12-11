@@ -7,7 +7,7 @@ The documentation handoff version and requirements revisions are tracked
 separately and are not application releases. See
 [docs/09-delivery/versioning-policy.md](docs/09-delivery/versioning-policy.md).
 
-## [Unreleased]
+## [0.2.0] — 2026-12-12
 
 ### Added
 
@@ -25,8 +25,9 @@ separately and are not application releases. See
 - M2 admin UI: bilingual catalog lists, draft creation, shared fa/en editor with
   sources and coordinates, media library/upload/picker, publish/unpublish with
   revision and publication-error feedback, and admin E2E.
-- M2 content pack: five sourced bilingual place drafts with destinations,
-  category, review checklist and gated import/approve/publish commands.
+- M2 content pack: five sourced bilingual places, two destinations and one
+  category with licensed media, review checklist and gated
+  import/approve/publish commands; all eight records published locally.
 - Ravagh Pro variable typeface, self-hosted from an owner-licensed WOFF2 that is
   excluded from the public repository; fallback stack retained.
 
@@ -34,6 +35,12 @@ separately and are not application releases. See
 
 - Application versioning stays manual in the README and `package.json`; no
   automated release workflow is configured.
+
+### Fixed
+
+- M2 source review corrected Shiraz and Vakil Bazaar coordinates, Persepolis
+  wording/coordinates, Golestan wording/coordinates and Tehran's population
+  wording.
 
 ## [0.1.0] — 2026-12-11
 

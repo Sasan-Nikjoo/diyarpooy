@@ -2,11 +2,11 @@
   "version": 1,
   "project": "TDP-001",
   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "approvedAt": null,
-    "sourcesVerifiedAt": null,
-    "notes": "Prepared offline. Sources were recorded but could not be opened from the preparation environment; owner review is required before approval."
+    "status": "approved",
+    "reviewer": "Sasan",
+    "approvedAt": "2026-12-12",
+    "sourcesVerifiedAt": "2026-12-12",
+    "notes": "Approved by Sasan on 2026-12-12."
   },
   "records": [
     {
@@ -28,12 +28,12 @@
           {
             "url": "https://whc.unesco.org/en/list/",
             "title": "UNESCO World Heritage List",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/World_Heritage_Site",
             "title": "World Heritage Site (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -62,12 +62,12 @@
           {
             "url": "https://www.britannica.com/place/Shiraz",
             "title": "Shiraz (Encyclopaedia Britannica)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Shiraz",
             "title": "Shiraz (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -96,12 +96,12 @@
           {
             "url": "https://www.britannica.com/place/Tehran",
             "title": "Tehran (Encyclopaedia Britannica)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Tehran",
             "title": "Tehran (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -135,12 +135,12 @@
           {
             "url": "https://whc.unesco.org/en/list/114",
             "title": "Persepolis (UNESCO World Heritage Centre)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Persepolis",
             "title": "Persepolis (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -174,12 +174,12 @@
           {
             "url": "https://en.wikipedia.org/wiki/Nasir_al-Mulk_Mosque",
             "title": "Nasir al-Mulk Mosque (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D9%86%D8%B5%DB%8C%D8%B1%D8%A7%D9%84%D9%85%D9%84%DA%A9",
             "title": "مسجد نصیرالملک (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -213,12 +213,12 @@
           {
             "url": "https://en.wikipedia.org/wiki/Vakil_Bazaar",
             "title": "Vakil Bazaar (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1_%D9%88%DA%A9%DB%8C%D9%84",
             "title": "بازار وکیل (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -252,12 +252,12 @@
           {
             "url": "https://whc.unesco.org/en/list/1422",
             "title": "Golestan Palace (UNESCO World Heritage Centre)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Golestan_Palace",
             "title": "Golestan Palace (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -291,12 +291,12 @@
           {
             "url": "https://en.wikipedia.org/wiki/Azadi_Tower",
             "title": "Azadi Tower (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%A2%D8%B2%D8%A7%D8%AF%DB%8C",
             "title": "برج آزادی (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []

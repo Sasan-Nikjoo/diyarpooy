@@ -298,6 +298,12 @@ async function runStatus(prisma: PrismaService): Promise<void> {
   }
 }
 
+function todayLocal(): string {
+  const now = new Date();
+  const local = new Date(now.getTime() - now.getTimezoneOffset() * 60_000);
+  return local.toISOString().slice(0, 10);
+}
+
 async function runApprove(): Promise<void> {
   const reviewer = arg('reviewer')?.trim();
   if (!reviewer) {
@@ -305,7 +311,7 @@ async function runApprove(): Promise<void> {
   }
   const note = arg('note')?.trim();
   const content = readContent();
-  const today = new Date().toISOString().slice(0, 10);
+  const today = todayLocal();
 
   for (const record of content.records) {
     for (const source of record.draft.sources) {
