@@ -1,6 +1,7 @@
 import { MiddlewareConsumer, Module, NestModule } from '@nestjs/common';
 import { ConfigModule } from '@nestjs/config';
 import { APP_FILTER } from '@nestjs/core';
+import { AuthModule } from './auth/auth.module';
 import { CatalogModule } from './catalog/catalog.module';
 import { validateEnv } from './platform/config/env';
 import { AllExceptionsFilter } from './platform/http/http-exception.filter';
@@ -19,6 +20,7 @@ import { PrismaModule } from './platform/prisma/prisma.module';
     PrismaModule,
     HealthModule,
     CatalogModule,
+    AuthModule,
   ],
   providers: [
     {

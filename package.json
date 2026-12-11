@@ -24,6 +24,7 @@
     "db:migrate": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec prisma migrate deploy",
     "db:migrate:dev": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec prisma migrate dev",
     "db:seed:demo": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/seed.ts",
+    "admin:bootstrap": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/bootstrap-admin.ts",
     "smoke": "pnpm -r --if-present run smoke"
   },
   "devDependencies": {
