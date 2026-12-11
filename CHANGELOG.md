@@ -11,7 +11,10 @@ separately and are not application releases. See
 
 ### Added
 
-- M2 auth/admin work in progress on feature branches.
+- M2 auth API foundation: Argon2id passwords, email verification, login/logout,
+  password recovery, opaque DB sessions, CSRF/Origin checks and rate limits.
+- Admin bootstrap CLI and admin role guard.
+- Nodemailer delivery through local Mailpit and auth integration tests.
 
 ### Changed
 
