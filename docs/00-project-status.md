@@ -64,8 +64,8 @@ diyarpooy/
 
 ## Next actions
 
-1. Review the [M2 content report](09-delivery/m2-content-report.md) and the pack checklist; open every source and correct text or coordinates.
-2. Download and upload the recommended media from `content/m2/media/candidates.md`, attach it to the seven drafts, then approve and publish them.
+1. Review the [M2 source review](09-delivery/m2-source-review.md), open the English Wikipedia/Britannica links that were not directly reachable, and record named approval.
+2. Run `pnpm content:approve -- --reviewer "<name>"` and `pnpm content:publish`; verify both locales and public media.
 3. Add browser coverage for media upload, publish/unpublish and stale revisions.
 4. Run accessibility and responsive checks, complete M2 evidence and then manually bump the app version to 0.2.0.
 5. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.

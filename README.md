@@ -696,6 +696,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [M2 admin API report](docs/09-delivery/m2-admin-api-report.md) | Admin catalog/media API evidence and limitations |
 | [M2 admin web report](docs/09-delivery/m2-admin-web-report.md) | Admin UI evidence and limitations |
 | [M2 content report](docs/09-delivery/m2-content-report.md) | Content pack, review workflow and publication gates |
+| [M2 source review](docs/09-delivery/m2-source-review.md) | Source/coordinate review findings and fixes |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |

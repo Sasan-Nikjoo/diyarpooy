@@ -31,13 +31,16 @@ and supplies licensed media.
 | Kind | Slug | Media | Publication |
 |---|---|---|---|
 | category | `heritage` | not required | draft only |
-| destination | `shiraz` | missing | blocked |
-| destination | `tehran` | missing | blocked |
-| place | `persepolis` | missing | blocked |
-| place | `nasir-al-mulk-mosque` | missing | blocked |
-| place | `vakil-bazaar` | missing | blocked |
-| place | `golestan-palace` | missing | blocked |
-| place | `azadi-tower` | missing | blocked |
+| destination | `shiraz` | attached (1) | draft only; approval pending |
+| destination | `tehran` | attached (1) | draft only; approval pending |
+| place | `persepolis` | attached (1) | draft only; approval pending |
+| place | `nasir-al-mulk-mosque` | attached (1) | draft only; approval pending |
+| place | `vakil-bazaar` | attached (1) | draft only; approval pending |
+| place | `golestan-palace` | attached (1) | draft only; approval pending |
+| place | `azadi-tower` | attached (1) | draft only; approval pending |
+
+Source and coordinate review completed on 2026-12-12; five records were corrected
+and re-imported. See [m2-source-review.md](m2-source-review.md).
 
 ## Requirements represented
 
@@ -113,12 +116,11 @@ The test approval was reverted; the committed pack remains `draft` with
 
 ## Limitations / open risks
 
-- No source page was opened by a human during preparation. Facts come from general
-  reference knowledge and must be checked before approval.
-- No media exists in the repository. Commons candidates were identified and
-  visually checked, but not downloaded, licence-reviewed by a human, or uploaded.
-- English Wikipedia hosts were unreachable from the browser at times; the Commons
-  API worked through the paired Chrome session.
+- UNESCO and Persian Wikipedia sources were opened during the review; English
+  Wikipedia URLs returned transport errors and Britannica returned HTTP 403, so
+  those links still need a human check. A named owner sign-off is still required.
+- No media file is committed. The seven images were uploaded manually and attached
+  to the drafts; media rights remain the owner's responsibility.
 - Transliteration and Persian wording need a native review for tone and
   consistency.
 - `content:approve` trusts the reviewer; it cannot verify that a human opened the
@@ -128,10 +130,9 @@ The test approval was reverted; the committed pack remains `draft` with
 
 ## Next tasks
 
-1. Owner opens every source in `content/m2/review-checklist.md`, fixes wording
-   and coordinates if needed.
-2. Upload and attach licensed images for seven destination/place records.
-3. Run `pnpm content:approve -- --reviewer "<name>"`, then
+1. Owner opens the English Wikipedia and Britannica links that could not be
+   fetched during the review, then records approval with a name.
+2. Run `pnpm content:approve -- --reviewer "<name>"`, then
    `pnpm content:publish`.
-4. Verify both locales and public media, then complete M2 evidence and bump the
+3. Verify both locales and public media, then complete M2 evidence and bump the
    app version to 0.2.0.

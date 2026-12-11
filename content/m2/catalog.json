@@ -55,8 +55,8 @@
           }
         },
         "coordinates": {
-          "lat": 29.5918,
-          "lng": 52.5837
+          "lat": 29.6167,
+          "lng": 52.5333
         },
         "sources": [
           {
@@ -81,11 +81,11 @@
         "translations": {
           "fa": {
             "name": "تهران",
-            "description": "تهران پایتخت ایران و بزرگ‌ترین شهر کشور است. کاخ گلستان، برج آزادی و موزه‌های ملی در این شهر قرار دارند."
+            "description": "تهران پایتخت و پرجمعیت‌ترین شهر ایران است. کاخ گلستان، برج آزادی و موزه‌های ملی در این شهر قرار دارند."
           },
           "en": {
             "name": "Tehran",
-            "description": "Tehran is the capital and largest city of Iran. Golestan Palace, Azadi Tower and the national museums are located here."
+            "description": "Tehran is the capital and most populous city of Iran. Golestan Palace, Azadi Tower and the national museums are located here."
           }
         },
         "coordinates": {
@@ -117,18 +117,18 @@
         "translations": {
           "fa": {
             "name": "تخت جمشید",
-            "description": "تخت جمشید در شمال شیراز، پایتخت تشریفاتی هخامنشیان بود. کتیبه‌ها و نقش‌برجسته‌های آن بیشتر از دورهٔ داریوش یکم و جانشینان او هستند و این محوطه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "description": "تخت جمشید در شمال شرقی شیراز، پایتخت تشریفاتی هخامنشیان بود. کتیبه‌ها و نقش‌برجسته‌های آن بیشتر از دورهٔ داریوش یکم و جانشینان او هستند و این محوطه در فهرست میراث جهانی یونسکو ثبت شده است.",
             "address": "مرودشت، استان فارس"
           },
           "en": {
             "name": "Persepolis",
-            "description": "Persepolis, north of Shiraz, was the ceremonial capital of the Achaemenid Empire. Its inscriptions and reliefs date mainly from the reign of Darius I and his successors, and the site is inscribed on the UNESCO World Heritage List.",
+            "description": "Persepolis, northeast of Shiraz, was the ceremonial capital of the Achaemenid Empire. Its inscriptions and reliefs date mainly from the reign of Darius I and his successors, and the site is inscribed on the UNESCO World Heritage List.",
             "address": "Marvdasht, Fars Province"
           }
         },
         "coordinates": {
-          "lat": 29.9354,
-          "lng": 52.8916
+          "lat": 29.9344,
+          "lng": 52.8903
         },
         "suggestedMinutes": 120,
         "sources": [
@@ -205,8 +205,8 @@
           }
         },
         "coordinates": {
-          "lat": 29.6147,
-          "lng": 52.5432
+          "lat": 29.615,
+          "lng": 52.5468
         },
         "suggestedMinutes": 60,
         "sources": [
@@ -234,18 +234,18 @@
         "translations": {
           "fa": {
             "name": "کاخ گلستان",
-            "description": "کاخ گلستان در مرکز تهران، مجموعه‌ای از بناها و باغ‌های دورهٔ قاجار است. این مجموعه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "description": "کاخ گلستان در مرکز تهران، مجموعه‌ای از بناها و باغ دورهٔ قاجار است. این مجموعه در فهرست میراث جهانی یونسکو ثبت شده است.",
             "address": "خیابان پانزده خرداد، تهران"
           },
           "en": {
             "name": "Golestan Palace",
-            "description": "Golestan Palace in central Tehran is a complex of Qajar-era buildings and gardens, inscribed on the UNESCO World Heritage List.",
+            "description": "Golestan Palace in central Tehran is a complex of Qajar-era buildings and a garden, inscribed on the UNESCO World Heritage List.",
             "address": "Panzdah-e Khordad Street, Tehran"
           }
         },
         "coordinates": {
-          "lat": 35.6797,
-          "lng": 51.4203
+          "lat": 35.6804,
+          "lng": 51.4205
         },
         "suggestedMinutes": 90,
         "sources": [

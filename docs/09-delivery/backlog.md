@@ -96,9 +96,11 @@ machine; the container still listens on `1025`.
 | TDP-126 | Import/review five bilingual records and publish through the real flow | TDP-106, TDP-125 | BR-02, VAL-02 | Content/publication review | M | In review |
 
 M2 content pack: eight drafts (five places, two destinations, one category) were
-imported on 2026-12-11 with sources, coordinates and fa/en text. Publication is
-blocked until the owner verifies every source, uploads licensed media and runs
-the approval command. See [m2-content-report.md](m2-content-report.md) and
+imported on 2026-12-11 with sources, coordinates and fa/en text. All seven
+destination/place drafts now have licensed media. A source/coordinate review on
+2026-12-12 corrected five records; publication is blocked only on named approval.
+See [m2-content-report.md](m2-content-report.md),
+[m2-source-review.md](m2-source-review.md) and
 `content/m2/review-checklist.md`.
 
 ## M3 — Public discovery
