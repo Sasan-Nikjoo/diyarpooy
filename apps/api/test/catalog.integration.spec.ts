@@ -29,6 +29,16 @@ describe('public catalog integration', () => {
     expect(response.body).toEqual({ status: 'ready' });
   });
 
+  it('serves runtime Swagger documentation for implemented routes', async () => {
+    const json = await request(app.getHttpServer()).get('/api/v1/docs-json').expect(200);
+    expect(json.body.info.title).toBe('Diyarpooy API');
+    expect(json.body.paths['/api/v1/auth/login']).toBeDefined();
+    expect(json.body.paths['/api/v1/places/{slug}']).toBeDefined();
+
+    const ui = await request(app.getHttpServer()).get('/api/v1/docs').expect(200);
+    expect(ui.text).toContain('Swagger UI');
+  });
+
   it('lists only published destinations with a published place count', async () => {
     const response = await request(app.getHttpServer())
       .get('/api/v1/destinations?locale=fa')

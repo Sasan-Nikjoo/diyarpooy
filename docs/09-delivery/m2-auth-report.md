@@ -14,6 +14,8 @@ implemented yet. Remote CI for this branch not run yet.
 - Prisma users/sessions/auth_tokens/rate_limits models and reviewed migration.
 - Nodemailer SMTP delivery through local Mailpit.
 - Argon2id password hashing.
+- Runtime Swagger UI/JSON generated from implemented controllers at
+  `/api/v1/docs` and `/api/v1/docs-json`.
 
 ## Requirements represented
 
@@ -78,7 +80,7 @@ Local Mailpit was used at `127.0.0.1:3525` (SMTP) and
 | Check | Result | Evidence |
 |---|---|---|
 | Unit tests | PASS | 6 tests: catalog normalization + CSRF token/password-ish helpers |
-| Integration tests | PASS | 15 tests: 9 catalog + 6 auth against real PostgreSQL |
+| Integration tests | PASS | 16 tests: 10 catalog (including Swagger) + 6 auth against real PostgreSQL |
 | Typecheck | PASS | API and web |
 | Lint | PASS | Repository lint |
 | Production build | PASS | Nest build + Next build |
@@ -103,6 +105,8 @@ Those remain NOT RUN.
   setup.
 - No external email provider, real domain, legal/privacy review or security
   audit.
+- Swagger describes implemented routes only; it is not the full target OpenAPI
+  contract.
 - The full M2 acceptance gate and RTM remain Planned/NOT RUN.
 
 ## Next tasks

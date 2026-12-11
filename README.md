@@ -20,7 +20,7 @@ review platform.
 |---|---|
 | Application version | `0.1.0` - M1 slice, M2 auth API in progress; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 6 unit tests, 15 PostgreSQL integration tests, build, 3 public E2E tests |
+| M1/M2 local gates | lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, build, 3 public E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
 | M2 auth API foundation | Local implementation complete; auth web UI pending |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
@@ -74,6 +74,13 @@ GET  /api/v1/me
 ```
 
 Auth web pages are not implemented yet; they are the next M2 branch.
+
+Runtime Swagger UI: `http://localhost:3001/api/v1/docs`
+Runtime OpenAPI JSON: `http://localhost:3001/api/v1/docs-json`
+
+The canonical target contract remains
+[docs/06-architecture/openapi.json](docs/06-architecture/openapi.json); runtime
+Swagger describes only implemented routes.
 
 ### Implemented web routes
 
@@ -234,8 +241,11 @@ catalog data. Browser queries use same-origin `/api/v1`; server-side fetches use
 | `@nestjs/core` | 11.2.12 | Nest application core |
 | `@nestjs/common` | 11.2.12 | Controllers, guards, filters, DI |
 | `@nestjs/platform-express` | 11.2.12 | Express HTTP adapter |
+| `@nestjs/swagger` | 11.4.8 | Runtime Swagger/OpenAPI documentation |
 | `@nestjs/config` | 4.0.4 | Environment validation/loading |
 | `@node-rs/argon2` | 2.2.2 | Argon2id password hashing |
+| `class-transformer` | 0.5.1 | Swagger peer/DTO transformation support |
+| `class-validator` | 0.15.1 | Swagger peer/DTO validation support |
 | `@prisma/client` | 6.19.3 | Generated database client |
 | `prisma` | 6.19.3 | Schema, migrations and client generation |
 | `zod` | 4.6.7 | Environment/content validation |
@@ -387,7 +397,7 @@ Local commands that passed:
 pnpm typecheck          PASS
 pnpm lint               PASS
 pnpm test:unit          PASS - 6 tests
-pnpm test:integration   PASS - 15 tests against PostgreSQL (9 catalog + 6 auth)
+pnpm test:integration   PASS - 16 tests against PostgreSQL (10 catalog + 6 auth)
 pnpm build              PASS — Nest build + Next production build
 pnpm test:e2e           PASS - 3 public E2E tests
 ```

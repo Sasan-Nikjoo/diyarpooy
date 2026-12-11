@@ -15,6 +15,7 @@ separately and are not application releases. See
   password recovery, opaque DB sessions, CSRF/Origin checks and rate limits.
 - Admin bootstrap CLI and admin role guard.
 - Nodemailer delivery through local Mailpit and auth integration tests.
+- Runtime Swagger UI/JSON for implemented catalog and auth routes.
 
 ### Changed
 

@@ -8,7 +8,7 @@ Owner: project owner | Repository: local Git repository with `origin` configured
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
 - The repository is a pnpm monorepo with a working M1 catalog vertical slice and an M2 auth API foundation: NestJS API, Next.js fa/en public pages, Prisma schema/migrations, fixture seed, Argon2id auth, sessions/CSRF and PostgreSQL integration tests.
 - Application version is `0.1.0`; documentation handoff is `1.0`; requirements revision is `0.3`. Versioning is manual; see [versioning-policy.md](09-delivery/versioning-policy.md).
-- Local gates pass: lint, typecheck, 6 unit tests, 15 PostgreSQL integration tests, production builds and 3 public E2E tests. M2 auth web UI/admin content are not implemented yet.
+- Local gates pass: lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, production builds and 3 public E2E tests. M2 auth web UI/admin content are not implemented yet.
 - GitHub Actions passed on the merged PRs; the `main-protection` ruleset requires a pull request and CI checks before merge.
 - No deployment, paid resource, domain purchase or public release has been performed.
 - Validation register and RTM statuses remain NOT RUN / PLANNED; evidence is recorded in [m1-report.md](09-delivery/m1-report.md) and [m2-auth-report.md](09-delivery/m2-auth-report.md).
