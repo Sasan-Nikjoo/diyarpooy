@@ -30,6 +30,14 @@ export async function AuthStatus({ locale }: { locale: string }) {
 
   return (
     <div className="flex items-center gap-2">
+      {me.role === 'admin' ? (
+        <Link
+          href={`/${locale}/admin`}
+          className="rounded-lg px-3 py-2 text-sm font-medium text-teal underline"
+        >
+          {t('admin')}
+        </Link>
+      ) : null}
       <span className="max-w-40 truncate rounded-lg bg-sand/60 px-3 py-2 text-sm font-medium text-brand">
         <bdi>{me.displayName}</bdi>
       </span>
