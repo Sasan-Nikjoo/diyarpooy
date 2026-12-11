@@ -6,12 +6,12 @@ Owner: project owner | Repository: local Git repository with `origin` configured
 ## Current state
 
 - Handoff v1.0 documentation was moved from `diyarpooy-agent-handoff-v1.0/` to the repository root.
-- The repository is a pnpm monorepo with a working M1 catalog vertical slice and complete local M2 auth flow: NestJS auth API, fa/en auth pages, Swagger, Prisma migrations, Mailpit email delivery, PostgreSQL integration tests and Playwright E2E.
+- The repository is a pnpm monorepo with M1 catalog, complete local M2 auth flow and an M2 admin catalog/media API foundation: NestJS APIs, Swagger, private MinIO media, Prisma migrations, Mailpit email, PostgreSQL integration tests and Playwright E2E.
 - Application version is `0.1.0`; documentation handoff is `1.0`; requirements revision is `0.3`. Versioning is manual; see [versioning-policy.md](09-delivery/versioning-policy.md).
-- Local gates pass: lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, production builds and 4 E2E tests. Admin content publication, media, trips, favorites and deletion are not implemented yet.
+- Local gates pass: lint, typecheck, 6 unit tests, 20 PostgreSQL integration tests, production builds and 4 E2E tests. Admin UI, reviewed content, trips, favorites and deletion are not implemented yet.
 - GitHub Actions passed on the merged PRs; the `main-protection` ruleset requires a pull request and CI checks before merge.
 - No deployment, paid resource, domain purchase or public release has been performed.
-- Validation register and RTM statuses remain NOT RUN / PLANNED; evidence is recorded in [m1-report.md](09-delivery/m1-report.md), [m2-auth-report.md](09-delivery/m2-auth-report.md) and [m2-auth-web-report.md](09-delivery/m2-auth-web-report.md).
+- Validation register and RTM statuses remain NOT RUN / PLANNED; evidence is recorded in [m1-report.md](09-delivery/m1-report.md), [m2-auth-report.md](09-delivery/m2-auth-report.md), [m2-auth-web-report.md](09-delivery/m2-auth-web-report.md) and [m2-admin-api-report.md](09-delivery/m2-admin-api-report.md).
 
 ## Authority when documents differ
 
@@ -64,10 +64,11 @@ diyarpooy/
 
 ## Next actions
 
-1. Review the [M2 auth web report](09-delivery/m2-auth-web-report.md) and merge the auth web PR.
-2. Build admin draft/publish, media and admin UI.
-3. Add Persian auth E2E and accessibility checks.
-4. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
+1. Review the [M2 admin API report](09-delivery/m2-admin-api-report.md) and merge the admin API PR.
+2. Build the admin UI: catalog table, bilingual editor, media picker, publish/unpublish and preview.
+3. Add admin/media E2E and accessibility checks.
+4. Prepare reviewed bilingual content and complete M2 evidence; then manually bump the app version to 0.2.0.
+5. Keep `docs/05-validation/validation-register.csv` at NOT RUN until evidence exists and keep fixture content out of production seed.
 
 ## Reporting rule
 

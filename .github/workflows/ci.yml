@@ -51,6 +51,12 @@ jobs:
       SMTP_SECURE: "false"
       MAIL_FROM: "Diyarpooy <no-reply@localhost>"
       MAILPIT_URL: http://127.0.0.1:8025
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: diyarpooy-media
+      S3_ACCESS_KEY: foo
+      S3_SECRET_KEY: bar
+      S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
 
@@ -68,6 +74,12 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
+
+      - name: Start S3Mock
+        run: |
+          docker run -d --name s3mock \
+            -p 9000:9090 \
+            adobe/s3mock:latest
 
       - name: Lint
         run: pnpm lint
@@ -121,6 +133,12 @@ jobs:
       SMTP_SECURE: "false"
       MAIL_FROM: "Diyarpooy <no-reply@localhost>"
       MAILPIT_URL: http://127.0.0.1:8025
+      S3_ENDPOINT: http://127.0.0.1:9000
+      S3_REGION: us-east-1
+      S3_BUCKET: diyarpooy-media
+      S3_ACCESS_KEY: foo
+      S3_SECRET_KEY: bar
+      S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
 
@@ -138,6 +156,12 @@ jobs:
 
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
+
+      - name: Start S3Mock
+        run: |
+          docker run -d --name s3mock \
+            -p 9000:9090 \
+            adobe/s3mock:latest
 
       - name: Apply migrations and seed fixture data
         working-directory: apps/api

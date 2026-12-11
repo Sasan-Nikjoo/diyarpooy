@@ -19,6 +19,9 @@ separately and are not application releases. See
 - fa/en auth pages: login, register, email verification, password recovery,
   auth-aware header and draft privacy notice.
 - Playwright auth E2E through Mailpit.
+- Admin catalog/media API foundation: draft/publish/unpublish, private MinIO
+  storage, sharp WebP transcoding, media gating and If-Match revision checks.
+- Admin/media Swagger tags and integration tests.
 
 ### Changed
 

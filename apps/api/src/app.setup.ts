@@ -21,6 +21,9 @@ export function configureApp(app: INestApplication): void {
     .addTag('catalog')
     .addTag('auth')
     .addTag('me')
+    .addTag('media')
+    .addTag('admin-catalog')
+    .addTag('admin-media')
     .build();
 
   const document = SwaggerModule.createDocument(app, swaggerConfig);

@@ -26,6 +26,12 @@ export default defineConfig({
       SMTP_SECURE: 'false',
       MAIL_FROM: 'Diyarpooy <no-reply@localhost>',
       MAILPIT_URL: process.env.MAILPIT_URL ?? 'http://localhost:8025',
+      S3_ENDPOINT: 'http://127.0.0.1:9000',
+      S3_REGION: 'us-east-1',
+      S3_BUCKET: 'diyarpooy-media',
+      S3_ACCESS_KEY: process.env.S3_ACCESS_KEY ?? 'minioadmin',
+      S3_SECRET_KEY: process.env.S3_SECRET_KEY ?? 'minioadmin',
+      S3_FORCE_PATH_STYLE: 'true',
     },
   },
 });
