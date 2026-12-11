@@ -25,6 +25,8 @@ separately and are not application releases. See
 - M2 admin UI: bilingual catalog lists, draft creation, shared fa/en editor with
   sources and coordinates, media library/upload/picker, publish/unpublish with
   revision and publication-error feedback, and admin E2E.
+- M2 content pack: five sourced bilingual place drafts with destinations,
+  category, review checklist and gated import/approve/publish commands.
 
 ### Changed
 

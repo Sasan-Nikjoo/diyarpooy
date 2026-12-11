@@ -1,0 +1,306 @@
+{
+  "version": 1,
+  "project": "TDP-001",
+  "review": {
+    "status": "draft",
+    "reviewer": null,
+    "approvedAt": null,
+    "sourcesVerifiedAt": null,
+    "notes": "Prepared offline. Sources were recorded but could not be opened from the preparation environment; owner review is required before approval."
+  },
+  "records": [
+    {
+      "id": "20000000-0000-4000-8000-000000000001",
+      "kind": "category",
+      "slug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "میراث فرهنگی",
+            "description": "میراث فرهنگی به بناها، محوطه‌ها و مجموعه‌هایی اشاره دارد که ارزش تاریخی، معماری یا باستان‌شناختی دارند و برای نسل‌های آینده نگه داشته می‌شوند."
+          },
+          "en": {
+            "name": "Cultural Heritage",
+            "description": "Cultural heritage covers buildings, sites and ensembles with historical, architectural or archaeological value that are kept for future generations."
+          }
+        },
+        "sources": [
+          {
+            "url": "https://whc.unesco.org/en/list/",
+            "title": "UNESCO World Heritage List",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/World_Heritage_Site",
+            "title": "World Heritage Site (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000101",
+      "kind": "destination",
+      "slug": "shiraz",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "شیراز",
+            "description": "شیراز، مرکز استان فارس، از شهرهای تاریخی ایران است و بناهایی از دوره‌های زندیه و قاجار و محله‌های قدیمی را در خود دارد. این شهر نقطهٔ آغاز بازدید از تخت جمشید و نقش رستم نیز هست."
+          },
+          "en": {
+            "name": "Shiraz",
+            "description": "Shiraz, the capital of Fars Province, is one of Iran's historic cities, with Zand- and Qajar-era buildings and old neighbourhoods. It is also the usual base for visiting Persepolis and Naqsh-e Rostam."
+          }
+        },
+        "coordinates": {
+          "lat": 29.5918,
+          "lng": 52.5837
+        },
+        "sources": [
+          {
+            "url": "https://www.britannica.com/place/Shiraz",
+            "title": "Shiraz (Encyclopaedia Britannica)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Shiraz",
+            "title": "Shiraz (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000102",
+      "kind": "destination",
+      "slug": "tehran",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "تهران",
+            "description": "تهران پایتخت ایران و بزرگ‌ترین شهر کشور است. کاخ گلستان، برج آزادی و موزه‌های ملی در این شهر قرار دارند."
+          },
+          "en": {
+            "name": "Tehran",
+            "description": "Tehran is the capital and largest city of Iran. Golestan Palace, Azadi Tower and the national museums are located here."
+          }
+        },
+        "coordinates": {
+          "lat": 35.6892,
+          "lng": 51.389
+        },
+        "sources": [
+          {
+            "url": "https://www.britannica.com/place/Tehran",
+            "title": "Tehran (Encyclopaedia Britannica)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Tehran",
+            "title": "Tehran (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000111",
+      "kind": "place",
+      "slug": "persepolis",
+      "destinationSlug": "shiraz",
+      "categorySlug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "تخت جمشید",
+            "description": "تخت جمشید در شمال شیراز، پایتخت تشریفاتی هخامنشیان بود. کتیبه‌ها و نقش‌برجسته‌های آن بیشتر از دورهٔ داریوش یکم و جانشینان او هستند و این محوطه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "address": "مرودشت، استان فارس"
+          },
+          "en": {
+            "name": "Persepolis",
+            "description": "Persepolis, north of Shiraz, was the ceremonial capital of the Achaemenid Empire. Its inscriptions and reliefs date mainly from the reign of Darius I and his successors, and the site is inscribed on the UNESCO World Heritage List.",
+            "address": "Marvdasht, Fars Province"
+          }
+        },
+        "coordinates": {
+          "lat": 29.9354,
+          "lng": 52.8916
+        },
+        "suggestedMinutes": 120,
+        "sources": [
+          {
+            "url": "https://whc.unesco.org/en/list/114",
+            "title": "Persepolis (UNESCO World Heritage Centre)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Persepolis",
+            "title": "Persepolis (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000112",
+      "kind": "place",
+      "slug": "nasir-al-mulk-mosque",
+      "destinationSlug": "shiraz",
+      "categorySlug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "مسجد نصیرالملک",
+            "description": "مسجد نصیرالملک در محلهٔ گود عربان شیراز قرار دارد و به‌خاطر شیشه‌های رنگی، کاشی‌های صورتی و حیاط مرکزی‌اش شناخته می‌شود. ساخت این مسجد در دورهٔ قاجار انجام شد.",
+            "address": "محلهٔ گود عربان، شیراز"
+          },
+          "en": {
+            "name": "Nasir al-Mulk Mosque",
+            "description": "Nasir al-Mulk Mosque stands in the Gowd-e Araban quarter of Shiraz and is known for its stained glass, pink tilework and central courtyard. It was built during the Qajar period.",
+            "address": "Gowd-e Araban, Shiraz"
+          }
+        },
+        "coordinates": {
+          "lat": 29.6086,
+          "lng": 52.5486
+        },
+        "suggestedMinutes": 45,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Nasir_al-Mulk_Mosque",
+            "title": "Nasir al-Mulk Mosque (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D9%86%D8%B5%DB%8C%D8%B1%D8%A7%D9%84%D9%85%D9%84%DA%A9",
+            "title": "مسجد نصیرالملک (ویکی‌پدیا)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000113",
+      "kind": "place",
+      "slug": "vakil-bazaar",
+      "destinationSlug": "shiraz",
+      "categorySlug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "بازار وکیل",
+            "description": "بازار وکیل در مرکز تاریخی شیراز، مجموعه‌ای از راهروهای سرپوشیده، حیاط‌ها و کاروانسراهاست که در دورهٔ زندیه ساخته شد.",
+            "address": "مرکز تاریخی شیراز"
+          },
+          "en": {
+            "name": "Vakil Bazaar",
+            "description": "Vakil Bazaar, in the historic centre of Shiraz, is a complex of covered passages, courtyards and caravanserais built in the Zand period.",
+            "address": "Historic centre, Shiraz"
+          }
+        },
+        "coordinates": {
+          "lat": 29.6147,
+          "lng": 52.5432
+        },
+        "suggestedMinutes": 60,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Vakil_Bazaar",
+            "title": "Vakil Bazaar (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1_%D9%88%DA%A9%DB%8C%D9%84",
+            "title": "بازار وکیل (ویکی‌پدیا)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000114",
+      "kind": "place",
+      "slug": "golestan-palace",
+      "destinationSlug": "tehran",
+      "categorySlug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "کاخ گلستان",
+            "description": "کاخ گلستان در مرکز تهران، مجموعه‌ای از بناها و باغ‌های دورهٔ قاجار است. این مجموعه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "address": "خیابان پانزده خرداد، تهران"
+          },
+          "en": {
+            "name": "Golestan Palace",
+            "description": "Golestan Palace in central Tehran is a complex of Qajar-era buildings and gardens, inscribed on the UNESCO World Heritage List.",
+            "address": "Panzdah-e Khordad Street, Tehran"
+          }
+        },
+        "coordinates": {
+          "lat": 35.6797,
+          "lng": 51.4203
+        },
+        "suggestedMinutes": 90,
+        "sources": [
+          {
+            "url": "https://whc.unesco.org/en/list/1422",
+            "title": "Golestan Palace (UNESCO World Heritage Centre)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://en.wikipedia.org/wiki/Golestan_Palace",
+            "title": "Golestan Palace (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    },
+    {
+      "id": "20000000-0000-4000-8000-000000000115",
+      "kind": "place",
+      "slug": "azadi-tower",
+      "destinationSlug": "tehran",
+      "categorySlug": "heritage",
+      "draft": {
+        "translations": {
+          "fa": {
+            "name": "برج آزادی",
+            "description": "برج آزادی در غرب تهران، نماد شهری مدرن ایران است و در سال ۱۳۵۰ خورشیدی گشایش یافت.",
+            "address": "میدان آزادی، تهران"
+          },
+          "en": {
+            "name": "Azadi Tower",
+            "description": "Azadi Tower, in western Tehran, is a modern landmark of the city, inaugurated in 1971.",
+            "address": "Azadi Square, Tehran"
+          }
+        },
+        "coordinates": {
+          "lat": 35.6995,
+          "lng": 51.338
+        },
+        "suggestedMinutes": 30,
+        "sources": [
+          {
+            "url": "https://en.wikipedia.org/wiki/Azadi_Tower",
+            "title": "Azadi Tower (Wikipedia)",
+            "checkedAt": "owner-review-pending"
+          },
+          {
+            "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%A2%D8%B2%D8%A7%D8%AF%DB%8C",
+            "title": "برج آزادی (ویکی‌پدیا)",
+            "checkedAt": "owner-review-pending"
+          }
+        ],
+        "media": []
+      }
+    }
+  ]
+}
