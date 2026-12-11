@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Suspense } from 'react';
 import { getTranslations } from 'next-intl/server';
+import { AuthStatus } from './auth-status';
 import { LocaleSwitcher } from './locale-switcher';
 
 export async function Header({ locale }: { locale: string }) {
@@ -28,6 +29,7 @@ export async function Header({ locale }: { locale: string }) {
           <Suspense fallback={null}>
             <LocaleSwitcher />
           </Suspense>
+          <AuthStatus locale={locale} />
         </nav>
       </div>
     </header>
