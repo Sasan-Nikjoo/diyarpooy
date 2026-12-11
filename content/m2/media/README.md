@@ -2,6 +2,11 @@
 
 This folder intentionally contains no photographs.
 
+Candidate Commons files with licences, designers and download links are in
+[candidates.md](candidates.md) and [candidates.json](candidates.json). They are
+not uploaded automatically; download and upload them manually after checking the
+source page.
+
 `content:import` creates drafts without images. A destination or place cannot be
 published until at least one licensed image is uploaded in the admin media
 library and attached to its draft.

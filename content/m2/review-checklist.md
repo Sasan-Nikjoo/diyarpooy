@@ -51,6 +51,10 @@ For each destination and place:
 - [ ] No watermark, logo, personal data or identifiable person without consent.
 - [ ] Persian and English alt text describe the image, not the place in general.
 
+Recommended Commons files for all seven records, with creator/licence/attribution
+and download links, are in `content/m2/media/candidates.md`. Check the source page
+before uploading; the recommendation is not a licence review.
+
 Upload and attach media in the admin UI:
 `/{locale}/admin/media`, then `/{locale}/admin/places/{id}`.
 

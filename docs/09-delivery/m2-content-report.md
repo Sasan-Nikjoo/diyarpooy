@@ -21,6 +21,10 @@ and supplies licensed media.
   verification.
 - Unit tests for content shape, uniqueness, source rules and fixture isolation.
 - Review checklist and media-rights instructions.
+- Commons media candidates for all seven records: recommended file, creator,
+  licence, licence URL, 1920px download link, source page and copy-paste alt text.
+  Candidates were visually checked in a contact sheet but not downloaded or
+  uploaded; the owner uploads manually.
 
 ## Records imported as drafts
 
@@ -46,6 +50,15 @@ and supplies licensed media.
 | NFR-02 alt text | Media checklist requires fa/en alt text | Workflow only; no media yet |
 | BR-01 published-only visibility | Imports only write draft versions | Verified by design and local status output |
 
+## Changed files (high level)
+
+- `apps/api/prisma/content.ts` — import/status/approve/publish CLI.
+- `apps/api/src/content/` — content schema and unit tests.
+- `content/m2/catalog.json`, `README.md`, `review-checklist.md`.
+- `content/m2/media/README.md`, `candidates.md`, `candidates.json`.
+- `docs/08-delivery/local-admin-access.md` — bootstrap, password and session runbook.
+- `README.md`, `.env.example` — admin access and content workflow documentation.
+
 ## Commands actually run
 
 ```powershell
@@ -58,7 +71,7 @@ pnpm content:publish           # correctly refused: review not approved
 pnpm content:approve -- --reviewer "Test Reviewer"   # disposable gate test, reverted
 pnpm content:publish -- --dry-run                     # correctly refused: media missing
 pnpm content:import                                    # restored pending review state
-pnpm test:unit                 # 9 tests
+pnpm test:unit                 # 10 tests
 pnpm test:integration          # 20 tests
 pnpm test:e2e                  # 5 tests
 pnpm lint
@@ -86,7 +99,8 @@ The test approval was reverted; the committed pack remains `draft` with
 
 | Check | Result | Evidence |
 |---|---|---|
-| Content schema and rules | PASS | 3 unit tests; 9 unit tests total |
+| Content schema and rules | PASS | 4 unit tests; 10 unit tests total |
+| Media candidate coverage | PASS | 7 records have creator, licence, 1920px link, attribution and alt text |
 | Lint / typecheck / build | PASS | Repository lint, API+web typecheck, Nest+Next build |
 | Integration suite | PASS | 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin) |
 | E2E | PASS | 5 tests (1 admin + 1 auth + 3 public) |
@@ -99,10 +113,12 @@ The test approval was reverted; the committed pack remains `draft` with
 
 ## Limitations / open risks
 
-- No source URL was opened during preparation because outbound network access was
-  blocked. Facts come from general reference knowledge and must be checked.
-- No media exists in the repository. CC-licensed candidates could not be
-  downloaded for the same reason.
+- No source page was opened by a human during preparation. Facts come from general
+  reference knowledge and must be checked before approval.
+- No media exists in the repository. Commons candidates were identified and
+  visually checked, but not downloaded, licence-reviewed by a human, or uploaded.
+- English Wikipedia hosts were unreachable from the browser at times; the Commons
+  API worked through the paired Chrome session.
 - Transliteration and Persian wording need a native review for tone and
   consistency.
 - `content:approve` trusts the reviewer; it cannot verify that a human opened the

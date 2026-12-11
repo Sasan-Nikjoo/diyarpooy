@@ -1,0 +1,166 @@
+{
+  "version": 1,
+  "project": "TDP-001",
+  "retrievedAt": "2026-12-11",
+  "source": "Wikimedia Commons API",
+  "status": "manual-upload-pending",
+  "note": "Recommended files are 1920px JPEG renditions under the 5 MiB upload limit. Licence and attribution were read from the Commons file metadata; the owner must still open each source page before publishing.",
+  "records": [
+    {
+      "record": "destination/shiraz",
+      "recommended": {
+        "title": "File:Quran Gate Shiraz (13) (28632314925).jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Quran_Gate_Shiraz_(13)_(28632314925).jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9c/Quran_Gate_Shiraz_%2813%29_%2828632314925%29.jpg/1920px-Quran_Gate_Shiraz_%2813%29_%2828632314925%29.jpg",
+        "thumb": { "width": 1920, "height": 1440, "bytes": 558453 },
+        "original": { "width": 2592, "height": 1944 },
+        "creator": "Sasha India",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "Sasha India / Wikimedia Commons / CC BY 2.0 / https://creativecommons.org/licenses/by/2.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "دروازهٔ قرآن شیراز با کاشی‌کاری و کوهستان در پس‌زمینه",
+        "altEn": "Quran Gate in Shiraz with tilework and the hillside behind it"
+      },
+      "alternate": {
+        "title": "File:Quran gate. Shiraz-Iran.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Quran_gate._Shiraz-Iran.jpg",
+        "creator": "Arosha-photo (Reza Sobhani)",
+        "license": "CC BY-SA 4.0",
+        "note": "Wide panorama of the gate and boulevard; crops heavily in card layouts."
+      }
+    },
+    {
+      "record": "destination/tehran",
+      "recommended": {
+        "title": "File:Northern Tehran skyline.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Northern_Tehran_skyline.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/d/de/Northern_Tehran_skyline.jpg/1920px-Northern_Tehran_skyline.jpg",
+        "thumb": { "width": 1920, "height": 1086, "bytes": 703444 },
+        "original": { "width": 5615, "height": 3176 },
+        "creator": "ninara",
+        "license": "CC BY 2.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by/2.0/",
+        "attribution": "ninara / Wikimedia Commons / CC BY 2.0 / https://creativecommons.org/licenses/by/2.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "خط آسمان شمال تهران با رشته‌کوه البرز در پس‌زمینه",
+        "altEn": "Northern Tehran skyline with the Alborz Mountains in the background"
+      },
+      "alternate": {
+        "title": "File:Tehran Skyline and Alborz Mountains.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Tehran_Skyline_and_Alborz_Mountains.jpg",
+        "creator": "Julia Maudlin",
+        "license": "CC BY 2.0"
+      }
+    },
+    {
+      "record": "place/persepolis",
+      "recommended": {
+        "title": "File:Persepolis, Iran 15.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Persepolis,_Iran_15.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/9/9a/Persepolis%2C_Iran_15.jpg/1920px-Persepolis%2C_Iran_15.jpg",
+        "thumb": { "width": 1920, "height": 1280, "bytes": 665933 },
+        "original": { "width": 4574, "height": 3050 },
+        "creator": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Bernard Gagnon / Wikimedia Commons / CC BY-SA 4.0 / https://creativecommons.org/licenses/by-sa/4.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "نمای محوطهٔ تخت جمشید از دور",
+        "altEn": "General view of the Persepolis archaeological site"
+      },
+      "alternate": {
+        "title": "File:Persépolis, Irán, 2016-09-24, DD 56.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Pers%C3%A9polis,_Ir%C3%A1n,_2016-09-24,_DD_56.jpg",
+        "creator": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "note": "Close-up of Achaemenid reliefs; strong detail but less context."
+      }
+    },
+    {
+      "record": "place/nasir-al-mulk-mosque",
+      "recommended": {
+        "title": "File:Nasir-al molk -1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Nasir-al_molk_-1.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/8/80/Nasir-al_molk_-1.jpg/1920px-Nasir-al_molk_-1.jpg",
+        "thumb": { "width": 1920, "height": 1486, "bytes": 710836 },
+        "original": { "width": 4538, "height": 3513 },
+        "creator": "Ayyoubsabawiki",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Ayyoubsabawiki / Wikimedia Commons / CC BY-SA 4.0 / https://creativecommons.org/licenses/by-sa/4.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "نور رنگی شیشه‌های مسجد نصیرالملک روی فرش و ستون‌ها",
+        "altEn": "Coloured light from stained glass on the carpet and columns of Nasir al-Mulk Mosque"
+      },
+      "alternate": {
+        "title": "File:Nasir al-Mulk Mosque Darafsh (1).JPG",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Nasir_al-Mulk_Mosque_Darafsh_(1).JPG",
+        "creator": "درفش کاویانی",
+        "license": "CC BY-SA 3.0"
+      }
+    },
+    {
+      "record": "place/vakil-bazaar",
+      "recommended": {
+        "title": "File:Bazaar de Vakil, Shiraz, Irán, 2016-09-24, DD 48.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Bazaar_de_Vakil,_Shiraz,_Ir%C3%A1n,_2016-09-24,_DD_48.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/e/e4/Bazaar_de_Vakil%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_48.jpg/1920px-Bazaar_de_Vakil%2C_Shiraz%2C_Ir%C3%A1n%2C_2016-09-24%2C_DD_48.jpg",
+        "thumb": { "width": 1920, "height": 1280, "bytes": 954701 },
+        "original": { "width": 6680, "height": 4453 },
+        "creator": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Diego Delso / Wikimedia Commons / CC BY-SA 4.0 / https://creativecommons.org/licenses/by-sa/4.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "راهروی سرپوشیده و راستهٔ بازار وکیل شیراز",
+        "altEn": "Covered passage inside Vakil Bazaar in Shiraz"
+      },
+      "alternate": {
+        "title": "File:Vakil Bazaar, Shiraz, province of Fars, Iran, 2016.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Vakil_Bazaar,_Shiraz,_province_of_Fars,_Iran,_2016.jpg",
+        "creator": "Emakarimi",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "record": "place/golestan-palace",
+      "recommended": {
+        "title": "File:Palacio de Golestán, Teherán, Irán, 2016-09-17, DD 07.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Palacio_de_Golest%C3%A1n,_Teher%C3%A1n,_Ir%C3%A1n,_2016-09-17,_DD_07.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/31/Palacio_de_Golest%C3%A1n%2C_Teher%C3%A1n%2C_Ir%C3%A1n%2C_2016-09-17%2C_DD_07.jpg/1920px-Palacio_de_Golest%C3%A1n%2C_Teher%C3%A1n%2C_Ir%C3%A1n%2C_2016-09-17%2C_DD_07.jpg",
+        "thumb": { "width": 1920, "height": 1639, "bytes": 1259870 },
+        "original": { "width": 5915, "height": 5049 },
+        "creator": "Diego Delso",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Diego Delso / Wikimedia Commons / CC BY-SA 4.0 / https://creativecommons.org/licenses/by-sa/4.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "نمای کاشی‌های رنگارنگ بنای کاخ گلستان",
+        "altEn": "Colourful tilework on a Golestan Palace building"
+      },
+      "alternate": {
+        "title": "File:Golestan Palace06.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Golestan_Palace06.jpg",
+        "creator": "Maziar Abidian",
+        "license": "CC BY-SA 4.0"
+      }
+    },
+    {
+      "record": "place/azadi-tower",
+      "recommended": {
+        "title": "File:Azadi Tower, Tehran.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Azadi_Tower,_Tehran.jpg",
+        "downloadUrl": "https://thumb.wikimedia.org/wikipedia/commons/thumb/3/3e/Azadi_Tower%2C_Tehran.jpg/1920px-Azadi_Tower%2C_Tehran.jpg",
+        "thumb": { "width": 1920, "height": 1280, "bytes": 407039 },
+        "original": { "width": 4828, "height": 3219 },
+        "creator": "Bernard Gagnon",
+        "license": "CC BY-SA 4.0",
+        "licenseUrl": "https://creativecommons.org/licenses/by-sa/4.0/",
+        "attribution": "Bernard Gagnon / Wikimedia Commons / CC BY-SA 4.0 / https://creativecommons.org/licenses/by-sa/4.0/ — resized and converted to WebP by Diyarpooy",
+        "altFa": "برج آزادی در میدان آزادی تهران",
+        "altEn": "Azadi Tower in Azadi Square, Tehran"
+      },
+      "alternate": {
+        "title": "File:Azadi Tower by Amir Mehnati 1.jpg",
+        "sourcePage": "https://commons.wikimedia.org/wiki/File:Azadi_Tower_by_Amir_Mehnati_1.jpg",
+        "creator": "Amir mehnati",
+        "license": "CC BY-SA 4.0"
+      }
+    }
+  ]
+}

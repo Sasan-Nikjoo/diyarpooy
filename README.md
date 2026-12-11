@@ -20,7 +20,7 @@ review platform.
 |---|---|
 | Application version | `0.1.0` - M1 + M2 auth + admin; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 9 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
+| M1/M2 local gates | lint, typecheck, 10 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
 | M2 auth API + web | Local implementation complete |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
@@ -204,17 +204,39 @@ directly; Next rewrites `/api/v1/*` to the API for local development.
 
 ### Admin access
 
-Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME` and `ADMIN_LOCALE` in
-`.env`, then create the bootstrap administrator:
+Add a local bootstrap administrator to `.env`:
+
+```dotenv
+ADMIN_EMAIL=you@example.test
+ADMIN_PASSWORD=change-this-local-password
+ADMIN_DISPLAY_NAME=Diyarpooy Admin
+ADMIN_LOCALE=fa
+```
+
+`ADMIN_PASSWORD` must be 12–128 characters. Then run:
 
 ```powershell
 pnpm admin:bootstrap
 ```
 
-Sign in with that account and open `http://localhost:3000/fa/admin` or
-`http://localhost:3000/en/admin`. The admin area manages draft/published catalog
-versions and the private media library; it is not exposed to non-admin accounts.
-Bootstrap data is local-only and must not be reused as a production credential.
+The command creates or updates that account, marks it verified and revokes its
+old sessions. Sign in and open `http://localhost:3000/fa/admin` or
+`http://localhost:3000/en/admin`.
+
+- **Change password:** edit `ADMIN_PASSWORD`, run `pnpm admin:bootstrap`, sign in
+  again.
+- **Add another admin:** change `ADMIN_EMAIL`/`ADMIN_PASSWORD` and run the command
+  again; repeat per account.
+- **Session limits:** `ADMIN_SESSION_IDLE_MINUTES` and
+  `ADMIN_SESSION_ABSOLUTE_HOURS`.
+
+There is no default administrator and no admin management UI. `.env` is
+gitignored; never commit it or reuse local credentials in staging/production.
+Full instructions and troubleshooting:
+[docs/08-delivery/local-admin-access.md](docs/08-delivery/local-admin-access.md).
+
+The admin area manages draft/published catalog versions and the private media
+library; it is not exposed to non-admin accounts.
 
 ### M2 content pack
 
@@ -222,6 +244,7 @@ Bootstrap data is local-only and must not be reused as a production credential.
 content/m2/catalog.json        # 5 places + 2 destinations + 1 category, fa/en
 content/m2/review-checklist.md # owner checks before approval
 content/m2/media/README.md     # media rights and upload rules
+content/m2/media/candidates.md # recommended Commons files, licences, alt text
 ```
 
 ```powershell
@@ -233,6 +256,10 @@ The import only writes drafts. Publication requires the owner to verify every
 source, upload licensed media, run `pnpm content:approve -- --reviewer "Name"`
 and then `pnpm content:publish`. The publisher refuses unapproved content,
 non-ISO source dates and missing media.
+
+Commons media candidates for all seven records are listed in
+`content/m2/media/candidates.md`. They are suggestions only; download, licence
+check and upload remain manual.
 
 ### Stop
 
@@ -483,7 +510,7 @@ Local commands that passed:
 ```text
 pnpm typecheck          PASS
 pnpm lint               PASS
-pnpm test:unit          PASS - 9 tests
+pnpm test:unit          PASS - 10 tests
 pnpm test:integration   PASS - 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin)
 pnpm build              PASS — Nest build + Next production build
 pnpm test:e2e           PASS - 5 E2E tests (1 admin + 1 auth + 3 public)
@@ -644,6 +671,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [Execution guide](docs/08-delivery/execution-guide.md) | Repo structure, milestones, CI |
 | [Quality and release](docs/08-delivery/quality-release.md) | Test strategy and release gates |
 | [Deployment runbook](docs/08-delivery/deployment-runbook.md) | Infrastructure, environment and recovery |
+| [Local admin runbook](docs/08-delivery/local-admin-access.md) | Admin bootstrap, password changes and sessions |
 | [Content seeding](docs/08-delivery/content-seeding.md) | Sourcing, translation and publication |
 | [Project status](docs/00-project-status.md) | Current repository state |
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
