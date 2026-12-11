@@ -1,4 +1,4 @@
-﻿ID,Experiment,Decision IDs,Owner,Status,Evidence,Result,Next action
+ID,Experiment,Decision IDs,Owner,Status,Evidence,Result,Next action
 VAL-01,User observations,Q-01 Q-02 Q-03 Q-09,Project owner,Not run,,,Execute plan; record evidence
 VAL-02,Bilingual content,Q-01 Q-06,Project owner,Not run,,,Execute plan; record evidence
 VAL-03,Locale and map,Q-03 Q-05,Project owner,Source prepared / Not run,poc-01-execution-record.md,Syntax-only check passed; registry DNS unavailable,"Install, build, run E2E and manual provider checks; capture evidence"
