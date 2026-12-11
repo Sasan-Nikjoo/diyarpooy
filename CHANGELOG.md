@@ -22,6 +22,9 @@ separately and are not application releases. See
 - Admin catalog/media API foundation: draft/publish/unpublish, private MinIO
   storage, sharp WebP transcoding, media gating and If-Match revision checks.
 - Admin/media Swagger tags and integration tests.
+- M2 admin UI: bilingual catalog lists, draft creation, shared fa/en editor with
+  sources and coordinates, media library/upload/picker, publish/unpublish with
+  revision and publication-error feedback, and admin E2E.
 
 ### Changed
 
