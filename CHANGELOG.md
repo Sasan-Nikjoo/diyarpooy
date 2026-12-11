@@ -27,6 +27,8 @@ separately and are not application releases. See
   revision and publication-error feedback, and admin E2E.
 - M2 content pack: five sourced bilingual place drafts with destinations,
   category, review checklist and gated import/approve/publish commands.
+- Ravagh Pro variable typeface, self-hosted from an owner-licensed WOFF2 that is
+  excluded from the public repository; fallback stack retained.
 
 ### Changed
 

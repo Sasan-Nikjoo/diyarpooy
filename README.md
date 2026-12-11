@@ -49,6 +49,7 @@ must not be published as reviewed travel content.
 - Auth web pages: login, register, email verification, forgot/reset password and auth-aware header.
 - Admin catalog/media API: private MinIO storage, sharp WebP transcode, draft/publish/unpublish, If-Match revisions and public media gating.
 - Admin UI: bilingual catalog lists, draft creation, shared fa/en editor, source and media management, publish/unpublish and authenticated previews.
+- Ravagh Pro variable typeface (owner-licensed, self-hosted from an untracked WOFF2; fallback stack keeps builds working without it).
 - Content pack workflow: five sourced bilingual place drafts, review checklist, approval provenance and gated publication.
 - Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
@@ -260,6 +261,21 @@ non-ISO source dates and missing media.
 Commons media candidates for all seven records are listed in
 `content/m2/media/candidates.md`. They are suggestions only; download, licence
 check and upload remain manual.
+
+### Typography
+
+The web app uses **Ravagh Pro** (commercial, purchased by the owner from
+fontiran.com). Place the licensed variable font at:
+
+```text
+apps/web/public/fonts/ravagh/RavaghVF.woff2
+```
+
+The file and licence PDFs are gitignored: the repository is public and the font
+licence forbids redistribution. Without the file the app falls back to Inter /
+Vazirmatn / system fonts and still builds. See
+[apps/web/public/fonts/ravagh/README.md](apps/web/public/fonts/ravagh/README.md)
+for installation, deployment and licence limits.
 
 ### Stop
 
