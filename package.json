@@ -25,6 +25,10 @@
     "db:migrate:dev": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec prisma migrate dev",
     "db:seed:demo": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/seed.ts",
     "admin:bootstrap": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/bootstrap-admin.ts",
+    "content:status": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/content.ts status",
+    "content:import": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/content.ts import",
+    "content:approve": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/content.ts approve",
+    "content:publish": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/content.ts publish",
     "smoke": "pnpm -r --if-present run smoke"
   },
   "devDependencies": {
