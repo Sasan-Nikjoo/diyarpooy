@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 slice; M2 auth API in progress; not publicly released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth local slices; admin content pending; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -14,18 +14,18 @@ review platform.
 
 ---
 
-## Current status - M1 complete, M2 auth API in progress
+## Current status - M1 complete, M2 auth complete; admin content pending
 
 | Item | Status |
 |---|---|
-| Application version | `0.1.0` - M1 slice, M2 auth API in progress; not a public release |
+| Application version | `0.1.0` - M1 + M2 auth local slices; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, build, 3 public E2E tests |
+| M1/M2 local gates | lint, typecheck, 6 unit tests, 16 PostgreSQL integration tests, build, 4 E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
-| M2 auth API foundation | Local implementation complete; auth web UI pending |
+| M2 auth API + web | Local implementation complete; admin content/media pending |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
 | Public deployment | ❌ Not performed |
-| M2 remaining | Auth web UI, admin publication, media and auth E2E |
+| M2 remaining | Admin publication, media and admin UI |
 
 M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
 Repository status: [docs/00-project-status.md](docs/00-project-status.md)
@@ -45,10 +45,11 @@ must not be published as reviewed travel content.
 - Basic search, destination/category filters and pagination.
 - Published-only queries; a draft-only record is excluded from public results.
 - Auth API: registration, email verification, login/logout, password recovery, opaque sessions, CSRF/Origin checks and rate limits.
+- Auth web pages: login, register, email verification, forgot/reset password and auth-aware header.
 - Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
 - Local PostgreSQL, MinIO, Mailpit and Caddy services via Docker Compose.
-- PostgreSQL integration tests, auth integration tests and Playwright public E2E tests.
+- PostgreSQL integration tests, auth integration tests and Playwright public/auth E2E tests.
 - GitHub Actions quality and E2E workflows.
 
 ### Implemented API routes
@@ -73,7 +74,8 @@ POST /api/v1/auth/logout
 GET  /api/v1/me
 ```
 
-Auth web pages are not implemented yet; they are the next M2 branch.
+Auth web pages are implemented. Admin content publication and media are the
+remaining M2 work.
 
 Runtime Swagger UI: `http://localhost:3001/api/v1/docs`
 Runtime OpenAPI JSON: `http://localhost:3001/api/v1/docs-json`
@@ -95,6 +97,19 @@ Swagger describes only implemented routes.
 /en/destinations/:slug
 /fa/places/:slug
 /en/places/:slug
+
+/fa/login
+/en/login
+/fa/register
+/en/register
+/fa/verify-email
+/en/verify-email
+/fa/forgot-password
+/en/forgot-password
+/fa/reset-password
+/en/reset-password
+/fa/privacy
+/en/privacy
 ```
 
 ---
@@ -399,15 +414,15 @@ pnpm lint               PASS
 pnpm test:unit          PASS - 6 tests
 pnpm test:integration   PASS - 16 tests against PostgreSQL (10 catalog + 6 auth)
 pnpm build              PASS — Nest build + Next production build
-pnpm test:e2e           PASS - 3 public E2E tests
+pnpm test:e2e           PASS - 4 E2E tests (1 auth + 3 public)
 ```
 
 GitHub Actions:
 
 ```text
-Merged PRs #1-#5  CI checks PASS
+Merged PRs #1-#6  CI checks PASS
 main-protection      Active; PR + required checks
-M2 auth API branch  CI pending
+auth web branch    CI pending
 ```
 
 Implemented coverage is limited to the M1 catalog slice and M2 auth API. These are not full
@@ -524,7 +539,7 @@ versions separate:
 
 | Axis | Current value |
 |---|---|
-| Application version | `0.1.0` - M1 slice, M2 auth API in progress; not a public release |
+| Application version | `0.1.0` - M1 + M2 auth local slices; not a public release |
 | Documentation handoff | `1.0` |
 | Requirements revision | `0.3` |
 
@@ -560,6 +575,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [Project status](docs/00-project-status.md) | Current repository state |
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
 | [M2 auth report](docs/09-delivery/m2-auth-report.md) | Auth API evidence and limitations |
+| [M2 auth web report](docs/09-delivery/m2-auth-web-report.md) | Auth UI evidence and limitations |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
@@ -594,8 +610,8 @@ Material changes require an ADR and owner review.
 
 ## Known limitations
 
-- Auth API exists, but auth web pages, admin publication, media, favorites,
-  trips and account deletion are not implemented yet.
+- Admin publication, media, favorites, trips and account deletion are not
+  implemented yet.
 - No map; detail pages show coordinates and text fallback only.
 - No reviewed production catalog; fixture data only.
 - No accessibility audit, performance measurement, load test, backup/restore

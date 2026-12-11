@@ -16,6 +16,9 @@ separately and are not application releases. See
 - Admin bootstrap CLI and admin role guard.
 - Nodemailer delivery through local Mailpit and auth integration tests.
 - Runtime Swagger UI/JSON for implemented catalog and auth routes.
+- fa/en auth pages: login, register, email verification, password recovery,
+  auth-aware header and draft privacy notice.
+- Playwright auth E2E through Mailpit.
 
 ### Changed
 
