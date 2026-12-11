@@ -2,7 +2,7 @@
   "name": "diyarpooy",
   "version": "0.1.0",
   "private": true,
-  "description": "Diyarpooy â€” bilingual Iran travel discovery and private itinerary planner",
+  "description": "Diyarpooy — bilingual Iran travel discovery and private itinerary planner",
   "repository": {
     "type": "git",
     "url": "https://github.com/Sasan-Nikjoo/diyarpooy.git"
@@ -24,29 +24,17 @@
     "db:migrate": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec prisma migrate deploy",
     "db:migrate:dev": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec prisma migrate dev",
     "db:seed:demo": "dotenv -e .env -- pnpm --filter @diyarpooy/api exec tsx prisma/seed.ts",
-    "release": "semantic-release",
-    "release:dry": "semantic-release --dry-run --no-ci",
     "smoke": "pnpm -r --if-present run smoke"
   },
   "devDependencies": {
     "@eslint/js": "9.39.5",
     "@playwright/test": "1.65.2",
-    "@semantic-release/changelog": "7.0.0",
-    "@semantic-release/commit-analyzer": "13.0.1",
-    "@semantic-release/exec": "7.1.0",
-    "@semantic-release/git": "11.0.1",
-    "@semantic-release/github": "12.0.11",
-    "@semantic-release/npm": "13.2.0",
-    "@semantic-release/release-notes-generator": "14.1.1",
     "@types/node": "22.20.7",
     "dotenv-cli": "11.1.0",
     "eslint": "9.39.5",
     "globals": "16.5.0",
     "prettier": "3.10.2",
-    "semantic-release": "25.0.9",
     "typescript": "5.9.3",
     "typescript-eslint": "8.75.0"
   }
 }
-
-
