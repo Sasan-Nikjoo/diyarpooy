@@ -54,8 +54,8 @@ jobs:
       S3_ENDPOINT: http://127.0.0.1:9000
       S3_REGION: us-east-1
       S3_BUCKET: diyarpooy-media
-      S3_ACCESS_KEY: minioadmin
-      S3_SECRET_KEY: minioadmin
+      S3_ACCESS_KEY: foo
+      S3_SECRET_KEY: bar
       S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
@@ -75,13 +75,11 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
 
-      - name: Start MinIO
+      - name: Start S3Mock
         run: |
-          docker run -d --name minio \
-            -p 9000:9000 \
-            -e MINIO_ROOT_USER=minioadmin \
-            -e MINIO_ROOT_PASSWORD=minioadmin \
-            quay.io/minio/minio:latest server /data
+          docker run -d --name s3mock \
+            -p 9000:9090 \
+            adobe/s3mock:latest
 
       - name: Lint
         run: pnpm lint
@@ -138,8 +136,8 @@ jobs:
       S3_ENDPOINT: http://127.0.0.1:9000
       S3_REGION: us-east-1
       S3_BUCKET: diyarpooy-media
-      S3_ACCESS_KEY: minioadmin
-      S3_SECRET_KEY: minioadmin
+      S3_ACCESS_KEY: foo
+      S3_SECRET_KEY: bar
       S3_FORCE_PATH_STYLE: "true"
     steps:
       - uses: actions/checkout@v4
@@ -159,13 +157,11 @@ jobs:
       - name: Generate Prisma client
         run: pnpm --filter @diyarpooy/api run db:generate
 
-      - name: Start MinIO
+      - name: Start S3Mock
         run: |
-          docker run -d --name minio \
-            -p 9000:9000 \
-            -e MINIO_ROOT_USER=minioadmin \
-            -e MINIO_ROOT_PASSWORD=minioadmin \
-            quay.io/minio/minio:latest server /data
+          docker run -d --name s3mock \
+            -p 9000:9090 \
+            adobe/s3mock:latest
 
       - name: Apply migrations and seed fixture data
         working-directory: apps/api

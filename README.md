@@ -320,6 +320,7 @@ GitHub Actions workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 - `actions/setup-node@v4` with Node 22
 - PostgreSQL 16 service container
 - Mailpit service container for auth integration tests
+- S3Mock container for private media integration tests
 - Prisma client generation, migrations and fixture seed
 - Playwright Chromium on the runner
 
