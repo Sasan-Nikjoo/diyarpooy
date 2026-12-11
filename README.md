@@ -194,23 +194,6 @@ committed to keep the working tree clean.
 | `@types/node` | 22.20.7 | Node types |
 | `@playwright/test` | 1.65.2 | Browser E2E tests |
 
-### Release automation
-
-| Package | Version | Role |
-|---|---|---|
-| `semantic-release` | 25.0.9 | Automated SemVer, tags and GitHub Releases |
-| `@semantic-release/commit-analyzer` | 13.0.1 | Chooses patch/minor/major from commits |
-| `@semantic-release/release-notes-generator` | 14.1.1 | Generates release notes |
-| `@semantic-release/changelog` | 7.0.0 | Updates `CHANGELOG.md` |
-| `@semantic-release/npm` | 13.2.0 | Updates package metadata; npm publishing disabled |
-| `@semantic-release/exec` | 7.1.0 | Runs version synchronization script |
-| `@semantic-release/git` | 11.0.1 | Commits release metadata with `[skip ci]` |
-| `@semantic-release/github` | 12.0.11 | Creates the GitHub Release |
-
-Release commands: `pnpm release` and `pnpm release:dry`. The workflow is
-[`.github/workflows/release.yml`](.github/workflows/release.yml); version sync
-is [`scripts/sync-version.mjs`](scripts/sync-version.mjs).
-
 ### Web application (`apps/web`)
 
 | Package | Version | Role |
@@ -271,11 +254,6 @@ before release.
 
 GitHub Actions workflow: [`.github/workflows/ci.yml`](.github/workflows/ci.yml)
 
-Release workflow: [`.github/workflows/release.yml`](.github/workflows/release.yml)
-runs semantic-release on `main` pushes and manual dispatch. It requires
-**GitHub Actions** in the ruleset bypass list to push the release-metadata
-commit.
-
 - `actions/checkout@v4`
 - `pnpm/action-setup@v4`
 - `actions/setup-node@v4` with Node 22
@@ -293,7 +271,7 @@ tooling warning, not a project failure. Upgrade them separately.
 - M2: admin draft/publish and media upload/transcode.
 - M3: Leaflet map adapter and graceful tile fallback.
 - Later: TanStack Query for private interactive queries, backup/restore scripts,
-  monitoring and release automation.
+  monitoring and deployment planning.
 
 No paid provider, map tile service, domain or cloud resource is configured.
 
@@ -513,17 +491,12 @@ versions separate:
 | Documentation handoff | `1.0` |
 | Requirements revision | `0.3` |
 
-Releases are automated by semantic-release on merge to `main`. Conventional
-commit types decide the bump: `fix:` → patch, `feat:` → minor, and
-`feat!:`/`BREAKING CHANGE:` → major. `docs:`/`chore:`/`test:` do not create an
-application release by default.
+The application version is tracked manually in the root `package.json` and in
+this README. Update it at milestone/release boundaries, not on every commit or
+PR. Add user-visible changes to `CHANGELOG.md` under `## [Unreleased]`.
 
-The release workflow updates `package.json`, synchronizes workspace package
-versions, updates `CHANGELOG.md`, creates the annotated `vX.Y.Z` tag and
-publishes the GitHub Release. No one types a version number for a normal
-release. The `v0.1.0` baseline tag already exists on `main`; future releases are
-automatic. The ruleset must include **GitHub Actions** in its bypass list so the
-release-metadata commit can be pushed; code PRs still require CI. See
+There is **no automated release workflow**. Tags are optional milestone
+markers; the current baseline tag is `v0.1.0`. See
 [docs/09-delivery/versioning-policy.md](docs/09-delivery/versioning-policy.md).
 
 ---

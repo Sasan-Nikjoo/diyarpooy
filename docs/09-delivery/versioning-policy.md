@@ -1,6 +1,6 @@
 # Versioning policy
 
-Status: adopted for the local implementation | Date: 2026-12-11
+Status: manual milestone versioning | Date: 2026-12-11
 Scope: application versions, documentation handoff versions and requirements
 revisions.
 
@@ -8,13 +8,12 @@ revisions.
 
 | Axis | Current value | Where it lives | Meaning |
 |---|---|---|---|
-| Application version | `0.1.0` | root `package.json`; mirrored in private workspace packages | SemVer version of the app slice |
+| Application version | `0.1.0` | root `package.json` and README | SemVer version of the app slice |
 | Documentation handoff | `1.0` | README, handoff docs | Version of the engineering handoff package |
 | Requirements revision | `0.3` | PRD, SRS, FR/NFR/BR, RTM | Revision of the draft requirements set |
 
-These are deliberately different. The execution guide says to keep the
-documentation version distinct from the application semver. A documentation
-handoff version is not an application release.
+These are deliberately different. A documentation handoff version is not an
+application release.
 
 ## Application semantic versioning
 
@@ -27,8 +26,9 @@ Use `MAJOR.MINOR.PATCH`:
 - Pre-1.0 releases use `0.x.y`; the public MVP release is `1.0.0`.
 - Pre-release identifiers may use `-rc.N` when needed.
 
-The root `package.json` is authoritative. Private workspace packages mirror the
-version for convenience; they are not independently published.
+Versioning is manual. There is no automatic release workflow. The root
+`package.json` and the README are the authoritative places where the current
+application version is shown.
 
 ## Current milestone map
 
@@ -60,53 +60,39 @@ Documentation-only changes do not bump the application version. They may update
 the documentation handoff history or requirement revision when they materially
 change the handoff.
 
-## Automated releases (semantic-release)
+## Milestone/release procedure (manual)
 
-Releases are automated by semantic-release through
-`.github/workflows/release.yml` and `.releaserc.json`.
+1. Confirm the required CI checks pass on `main`.
+2. Move `## [Unreleased]` changes in `CHANGELOG.md` into a dated
+   `## [X.Y.Z] — YYYY-MM-DD` section.
+3. Update the application version in:
+   - root `package.json`,
+   - the README status/version line,
+   - private workspace packages if they mirror the app version.
+4. Run `pnpm install --frozen-lockfile`, `pnpm lint`, `pnpm typecheck`,
+   `pnpm test:unit`, `pnpm test:integration`, `pnpm build` and `pnpm test:e2e`.
+5. Open and merge a release-preparation PR through the protected `main` branch.
+6. Optionally create an annotated milestone tag:
 
-On every push to `main` (after a PR merge), the release workflow:
+   ```powershell
+   git switch main
+   git pull --ff-only
+   git tag -a vX.Y.Z -m "Diyarpooy X.Y.Z"
+   git push origin vX.Y.Z
+   ```
 
-1. analyzes conventional commits since the last tag,
-2. computes the next SemVer version,
-3. updates `CHANGELOG.md` and synchronizes package versions through
-   `scripts/sync-version.mjs`,
-4. commits the release metadata as
-   `chore(release): X.Y.Z [skip ci]`,
-5. creates the annotated `vX.Y.Z` tag and a GitHub Release,
-6. leaves code changes to the already-tested PR commits.
-
-Bump rules:
-
-| Commit type | Example | Release |
-|---|---|---|
-| `fix:` | `fix(api): handle expired token` | patch |
-| `feat:` | `feat(web): add login form` | minor |
-| `feat!:` / `BREAKING CHANGE:` | incompatible change | major |
-| `docs:` / `chore:` / `test:` | documentation/tooling | no app release by default |
-
-No one types a version number for normal releases. The release workflow owns
-`package.json`, `CHANGELOG.md`, the tag and the GitHub Release.
-
-### Branch protection exception
-
-The release workflow pushes only a release-metadata commit to `main`. The
-`main-protection` ruleset must therefore include **GitHub Actions** in its
-bypass list. This exception does not allow direct human pushes and does not
-bypass CI for code PRs.
-
-### Manual fallback
-
-If the release workflow is unavailable, an owner may create the same annotated
-tag manually after the release PR/metadata is ready. Manual tags are an
-emergency fallback, not the normal process. A tag is immutable; never move or
-reuse it.
+7. Optionally create a GitHub Release from the tag. A tag is immutable; do not
+   move or reuse it.
+8. Record release evidence: commit SHA, CI run, test results, migration status,
+   known limitations and any deployment URL only if actually deployed.
+9. Public release still requires the owner gates in
+   `docs/08-delivery/quality-release.md`; a tag does not authorize deployment.
 
 ## Hotfixes
 
 - Branch from `main` (or the supported release line), use a `fix:` commit and
   merge through the protected branch.
-- semantic-release creates the next patch tag automatically.
+- Bump `PATCH` manually and add a `### Fixed` changelog entry.
 - Never force-push or move an existing release tag.
 
 ## Git tags and CI
@@ -118,18 +104,12 @@ The CI workflow runs for:
 - pushes of `v*` tags,
 - manual `workflow_dispatch`.
 
-The release workflow runs on pushes to `main` and manual dispatch. Tag builds
-use the same quality and E2E jobs. A tag is evidence of a tested commit, not
-proof of a public deployment.
+Tag builds use the same quality and E2E jobs. A tag is evidence of a tested
+commit, not proof of a public deployment.
 
 ## Current action
 
-The baseline tag `v0.1.0` already exists on `main`. After the semantic-release
-setup is merged:
-
-1. Add **GitHub Actions** to the ruleset bypass list.
-2. Merge the first `feat:` or `fix:` PR.
-3. Confirm the Release workflow updated the version/changelog, pushed the
-   release commit and created the next tag/release.
-4. Keep public release behind the owner gates in
-   `docs/08-delivery/quality-release.md`; a tag does not authorize deployment.
+The baseline tag `v0.1.0` already exists on `main`. The current application
+version is `0.1.0`. For M2, manually update the README/package version to
+`0.2.0` when the milestone is complete, update the changelog, and open the normal
+release-preparation PR.
