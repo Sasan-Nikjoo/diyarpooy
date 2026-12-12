@@ -2,7 +2,7 @@
 
 Bilingual Iran travel discovery and private itinerary planning platform.
 
-Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.1.0** (M1 + M2 auth + admin local slices; content drafts imported; publication pending; not publicly released)
+Project: **TDP-001** | Target: **v1.0 MVP** | Documentation handoff: **1.0** | App version: **0.2.0** (M1 + M2 complete; content published locally; not publicly released)
 
 Diyarpooy is a portfolio/learning project: a public Persian/English catalog of
 reviewed places in Iran, paired with a private personal trip planner and a
@@ -14,19 +14,19 @@ review platform.
 
 ---
 
-## Current status - M1 + M2 auth and admin complete; content in review
+## Current status - M1 + M2 complete; content published locally
 
 | Item | Status |
 |---|---|
-| Application version | `0.1.0` - M1 + M2 auth + admin; not a public release |
+| Application version | `0.2.0` - M1 + M2 complete; not a public release |
 | M1 public catalog vertical slice | Local implementation complete |
-| M1/M2 local gates | lint, typecheck, 9 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
+| M1/M2 local gates | lint, typecheck, 10 unit tests, 20 PostgreSQL integration tests, build, 5 E2E tests |
 | GitHub Actions | Checks passed on merged PRs; `main-protection` active |
 | M2 auth API + web | Local implementation complete |
 | `main` ruleset | ✅ Active: PR required, status checks required, force-push blocked, deletion restricted |
 | Public deployment | ❌ Not performed |
 | M2 admin API + UI | Draft/publish, media storage, admin pages and admin E2E complete locally |
-| M2 content pack | 8 drafts imported (5 places, 2 destinations, 1 category); owner review and media pending |
+| M2 content pack | Published locally: 5 places, 2 destinations, 1 category; 7 licensed images attached |
 
 M1 evidence: [docs/09-delivery/m1-report.md](docs/09-delivery/m1-report.md)
 Repository status: [docs/00-project-status.md](docs/00-project-status.md)
@@ -49,6 +49,7 @@ must not be published as reviewed travel content.
 - Auth web pages: login, register, email verification, forgot/reset password and auth-aware header.
 - Admin catalog/media API: private MinIO storage, sharp WebP transcode, draft/publish/unpublish, If-Match revisions and public media gating.
 - Admin UI: bilingual catalog lists, draft creation, shared fa/en editor, source and media management, publish/unpublish and authenticated previews.
+- Ravagh Pro variable typeface (owner-licensed, self-hosted from an untracked WOFF2; fallback stack keeps builds working without it).
 - Content pack workflow: five sourced bilingual place drafts, review checklist, approval provenance and gated publication.
 - Argon2id password hashing; admin bootstrap CLI and admin role guard.
 - Health endpoints for process and database readiness.
@@ -204,17 +205,39 @@ directly; Next rewrites `/api/v1/*` to the API for local development.
 
 ### Admin access
 
-Set `ADMIN_EMAIL`, `ADMIN_PASSWORD`, `ADMIN_DISPLAY_NAME` and `ADMIN_LOCALE` in
-`.env`, then create the bootstrap administrator:
+Add a local bootstrap administrator to `.env`:
+
+```dotenv
+ADMIN_EMAIL=you@example.test
+ADMIN_PASSWORD=change-this-local-password
+ADMIN_DISPLAY_NAME=Diyarpooy Admin
+ADMIN_LOCALE=fa
+```
+
+`ADMIN_PASSWORD` must be 12–128 characters. Then run:
 
 ```powershell
 pnpm admin:bootstrap
 ```
 
-Sign in with that account and open `http://localhost:3000/fa/admin` or
-`http://localhost:3000/en/admin`. The admin area manages draft/published catalog
-versions and the private media library; it is not exposed to non-admin accounts.
-Bootstrap data is local-only and must not be reused as a production credential.
+The command creates or updates that account, marks it verified and revokes its
+old sessions. Sign in and open `http://localhost:3000/fa/admin` or
+`http://localhost:3000/en/admin`.
+
+- **Change password:** edit `ADMIN_PASSWORD`, run `pnpm admin:bootstrap`, sign in
+  again.
+- **Add another admin:** change `ADMIN_EMAIL`/`ADMIN_PASSWORD` and run the command
+  again; repeat per account.
+- **Session limits:** `ADMIN_SESSION_IDLE_MINUTES` and
+  `ADMIN_SESSION_ABSOLUTE_HOURS`.
+
+There is no default administrator and no admin management UI. `.env` is
+gitignored; never commit it or reuse local credentials in staging/production.
+Full instructions and troubleshooting:
+[docs/08-delivery/local-admin-access.md](docs/08-delivery/local-admin-access.md).
+
+The admin area manages draft/published catalog versions and the private media
+library; it is not exposed to non-admin accounts.
 
 ### M2 content pack
 
@@ -222,6 +245,7 @@ Bootstrap data is local-only and must not be reused as a production credential.
 content/m2/catalog.json        # 5 places + 2 destinations + 1 category, fa/en
 content/m2/review-checklist.md # owner checks before approval
 content/m2/media/README.md     # media rights and upload rules
+content/m2/media/candidates.md # recommended Commons files, licences, alt text
 ```
 
 ```powershell
@@ -229,10 +253,31 @@ pnpm content:import
 pnpm content:status
 ```
 
-The import only writes drafts. Publication requires the owner to verify every
-source, upload licensed media, run `pnpm content:approve -- --reviewer "Name"`
-and then `pnpm content:publish`. The publisher refuses unapproved content,
-non-ISO source dates and missing media.
+The pack is approved and published locally as of 2026-12-12. The import only
+writes drafts; publication requires the owner to verify every source, upload
+licensed media, run `pnpm content:approve -- --reviewer "Name"` and then
+`pnpm content:publish`. The publisher refuses unapproved content, non-ISO source
+dates and missing media. Evidence:
+[docs/09-delivery/m2-completion-report.md](docs/09-delivery/m2-completion-report.md).
+
+Commons media candidates for all seven records are listed in
+`content/m2/media/candidates.md`. They are suggestions only; download, licence
+check and upload remain manual.
+
+### Typography
+
+The web app uses **Ravagh Pro** (commercial, purchased by the owner from
+fontiran.com). Place the licensed variable font at:
+
+```text
+apps/web/public/fonts/ravagh/RavaghVF.woff2
+```
+
+The file and licence PDFs are gitignored: the repository is public and the font
+licence forbids redistribution. Without the file the app falls back to Inter /
+Vazirmatn / system fonts and still builds. See
+[apps/web/public/fonts/ravagh/README.md](apps/web/public/fonts/ravagh/README.md)
+for installation, deployment and licence limits.
 
 ### Stop
 
@@ -483,7 +528,7 @@ Local commands that passed:
 ```text
 pnpm typecheck          PASS
 pnpm lint               PASS
-pnpm test:unit          PASS - 9 tests
+pnpm test:unit          PASS - 10 tests
 pnpm test:integration   PASS - 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin)
 pnpm build              PASS — Nest build + Next production build
 pnpm test:e2e           PASS - 5 E2E tests (1 admin + 1 auth + 3 public)
@@ -612,7 +657,7 @@ versions separate:
 
 | Axis | Current value |
 |---|---|
-| Application version | `0.1.0` - M1 + M2 auth + admin; not a public release |
+| Application version | `0.2.0` - M1 + M2 complete; not a public release |
 | Documentation handoff | `1.0` |
 | Requirements revision | `0.3` |
 
@@ -621,7 +666,8 @@ this README. Update it at milestone/release boundaries, not on every commit or
 PR. Add user-visible changes to `CHANGELOG.md` under `## [Unreleased]`.
 
 There is **no automated release workflow**. Tags are optional milestone
-markers; the current baseline tag is `v0.1.0`. See
+markers; the current baseline tag is `v0.1.0`. The `v0.2.0` version is prepared
+in this branch and should be tagged only after the release PR merges. See
 [docs/09-delivery/versioning-policy.md](docs/09-delivery/versioning-policy.md).
 
 ---
@@ -644,6 +690,7 @@ markers; the current baseline tag is `v0.1.0`. See
 | [Execution guide](docs/08-delivery/execution-guide.md) | Repo structure, milestones, CI |
 | [Quality and release](docs/08-delivery/quality-release.md) | Test strategy and release gates |
 | [Deployment runbook](docs/08-delivery/deployment-runbook.md) | Infrastructure, environment and recovery |
+| [Local admin runbook](docs/08-delivery/local-admin-access.md) | Admin bootstrap, password changes and sessions |
 | [Content seeding](docs/08-delivery/content-seeding.md) | Sourcing, translation and publication |
 | [Project status](docs/00-project-status.md) | Current repository state |
 | [M1 report](docs/09-delivery/m1-report.md) | M1 evidence and limitations |
@@ -652,6 +699,8 @@ markers; the current baseline tag is `v0.1.0`. See
 | [M2 admin API report](docs/09-delivery/m2-admin-api-report.md) | Admin catalog/media API evidence and limitations |
 | [M2 admin web report](docs/09-delivery/m2-admin-web-report.md) | Admin UI evidence and limitations |
 | [M2 content report](docs/09-delivery/m2-content-report.md) | Content pack, review workflow and publication gates |
+| [M2 source review](docs/09-delivery/m2-source-review.md) | Source/coordinate review findings and fixes |
+| [M2 completion report](docs/09-delivery/m2-completion-report.md) | M2 exit evidence and remaining release steps |
 | [Backlog](docs/09-delivery/backlog.md) | Dependency-ordered issues |
 | [Versioning policy](docs/09-delivery/versioning-policy.md) | App semver, docs version, tags and releases |
 | [ADR-000](docs/06-architecture/adr/ADR-000-working-baseline.md) | Working-baseline decision |
@@ -686,13 +735,14 @@ Material changes require an ADR and owner review.
 
 ## Known limitations
 
-- Reviewed production content is in review: eight drafts exist, but sources,
-  translations and licensed media are not yet owner-verified/published.
+- Five reviewed records are published locally; the full catalog target (TDP-160)
+  and public image rendering (M3) remain.
 - Admin browser coverage for media, publish/unpublish and stale revisions is not implemented yet.
 - Media has one WebP derivative per upload; no responsive variants, delete or
   cleanup job yet.
 - No map; detail pages show coordinates and text fallback only.
-- No reviewed production catalog; fixture data only.
+- M1 demo fixtures remain in the local catalog alongside the five reviewed
+  records; they must stay out of production seed.
 - No accessibility audit, performance measurement, load test, backup/restore
   rehearsal or security audit.
 - No domain, provider, email, map or cloud account selected.

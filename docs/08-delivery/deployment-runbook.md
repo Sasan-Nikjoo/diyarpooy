@@ -18,6 +18,23 @@ Target: single Iranian Linux VPS, reverse proxy Caddy/Nginx (choose Caddy unless
 
 Production config must fail startup on missing mandatory secrets, fixture mode, unsafe origin or insecure cookie setting; if map not configured use explicitly unavailable mode until release gate, not fake tiles. No credentials in build args, client bundles or logs. Validate env on startup. Build map public config per environment or serve trusted runtime config; no secret NEXT_PUBLIC_.
 
+## Commercial font asset
+
+The web UI uses the owner-licensed Ravagh Pro variable font. It is **not** in the
+repository and must not be published as a CI artifact because the licence forbids
+redistribution. Before building the production web image, inject the licensed file
+from private storage:
+
+```text
+apps/web/public/fonts/ravagh/RavaghVF.woff2
+```
+
+Confirm that the licence covers the production domain and commercial level. The
+`@font-face` rule falls back to Inter/Vazirmatn/system fonts if the file is
+missing, so a build without it succeeds but is not brand-correct. Never put the
+font in a public bucket, public repo or public package. Keep the licence PDF and
+order reference with the project records, not in the public repository.
+
 ## Release procedure
 1. Owner approves provider/price/account/domain; record actual quotes, connectivity from both regions, terms, backup retention and email. Verify capacity and TLS. No payment by agent unless explicitly authorized.
 2. Provision isolated staging via authorized workflow, install supported Docker and proxy, set secrets out of repo, test health/DB/storage/mail. Build tagged images in CI, deploy same tested image digest, configure environment. If public map config differs, use runtime config; do not silently rebuild untested release.

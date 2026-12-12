@@ -50,7 +50,7 @@ Re-estimate after M0; do not treat the total as approved effort.
 | TDP-103 | Configure project-local Node 22 and pnpm 10; start Docker daemon | TDP-101 | NFR-08 | Version commands | S | Done |
 | TDP-104 | Execute POC-01 locale/map spike and record actual evidence | TDP-103 | FR-03, FR-04, NFR-03, NFR-10 | TC-FR-03, TC-FR-04, TC-NFR-03, TC-NFR-10 | M | Open |
 | TDP-105 | Execute POC-02 trip/date/order spike with real PostgreSQL | TDP-103 | FR-07, FR-08, FR-09, BR-05–08 | TC-FR-07, TC-FR-08, TC-FR-09 | M | Open |
-| TDP-106 | Prepare five fully sourced bilingual content records | TDP-102 | BR-02, VAL-02 | Content review checklist | M | In review |
+| TDP-106 | Prepare five fully sourced bilingual content records | TDP-102 | BR-02, VAL-02 | Content review checklist | M | Done |
 | TDP-107 | Verify local PostgreSQL, private object storage, Mailpit and proxy | TDP-103 | NFR-08 | Infrastructure smoke | S | Done |
 
 M0 does not block reversible M1 scaffolding. External provider checks remain
@@ -93,12 +93,12 @@ machine; the container still listens on `1025`.
 | TDP-123 | Implement catalog drafts, atomic publish/unpublish and parent rules | TDP-122 | FR-10, FR-11, BR-01/02/09 | TC-FR-10, TC-FR-11 | L | Done |
 | TDP-124 | Implement private media upload, validation, transcode and public gating | TDP-113 | FR-10, NFR-01, BR-02 | Upload/media negative tests | L | Done |
 | TDP-125 | Build admin content list/editor with fa/en required fields and preview | TDP-123, TDP-124 | FR-10, FR-11, NFR-02 | Admin E2E | L | Done |
-| TDP-126 | Import/review five bilingual records and publish through the real flow | TDP-106, TDP-125 | BR-02, VAL-02 | Content/publication review | M | In review |
+| TDP-126 | Import/review five bilingual records and publish through the real flow | TDP-106, TDP-125 | BR-02, VAL-02 | Content/publication review | M | Done |
 
-M2 content pack: eight drafts (five places, two destinations, one category) were
-imported on 2026-12-11 with sources, coordinates and fa/en text. Publication is
-blocked until the owner verifies every source, uploads licensed media and runs
-the approval command. See [m2-content-report.md](m2-content-report.md) and
+M2 is complete locally on 2026-12-12. Eight records (five places, two
+destinations, one category) were reviewed, approved and published with seven
+licensed images. See [m2-content-report.md](m2-content-report.md),
+[m2-source-review.md](m2-source-review.md) and
 `content/m2/review-checklist.md`.
 
 ## M3 — Public discovery

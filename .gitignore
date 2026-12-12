@@ -41,6 +41,12 @@ uploads/
 tmp/
 temp/
 
+# Commercial font files and licence documents (not redistributable)
+licenses/
+apps/web/public/fonts/ravagh/*.woff2
+apps/web/public/fonts/ravagh/*.woff
+apps/web/public/fonts/ravagh/*.ttf
+
 # Prisma local artifacts
 apps/api/prisma/*.db
 apps/api/prisma/*.db-journal

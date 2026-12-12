@@ -1,9 +1,9 @@
-# M2 content preparation report
+# M2 content and publication report
 
-Date: 2026-12-11 | Project: TDP-001 | App version: 0.1.0 (manual versioning)
-Status: content pack and review workflow ready; eight drafts imported locally.
-Publication is intentionally blocked until the owner reviews sources/translations
-and supplies licensed media.
+Date: 2026-12-12 | Project: TDP-001 | App version: 0.2.0 (manual versioning)
+Status: complete locally. Eight records (five places, two destinations, one
+category) were approved by Sasan and published on 2026-12-12 with seven licensed
+images. Public API and media checks passed.
 
 ## Scope completed
 
@@ -21,19 +21,26 @@ and supplies licensed media.
   verification.
 - Unit tests for content shape, uniqueness, source rules and fixture isolation.
 - Review checklist and media-rights instructions.
+- Commons media candidates for all seven records: recommended file, creator,
+  licence, licence URL, 1920px download link, source page and copy-paste alt text.
+  Candidates were visually checked in a contact sheet but not downloaded or
+  uploaded; the owner uploads manually.
 
 ## Records imported as drafts
 
 | Kind | Slug | Media | Publication |
 |---|---|---|---|
-| category | `heritage` | not required | draft only |
-| destination | `shiraz` | missing | blocked |
-| destination | `tehran` | missing | blocked |
-| place | `persepolis` | missing | blocked |
-| place | `nasir-al-mulk-mosque` | missing | blocked |
-| place | `vakil-bazaar` | missing | blocked |
-| place | `golestan-palace` | missing | blocked |
-| place | `azadi-tower` | missing | blocked |
+| category | `heritage` | not required | published |
+| destination | `shiraz` | attached (1) | published |
+| destination | `tehran` | attached (1) | published |
+| place | `persepolis` | attached (1) | published |
+| place | `nasir-al-mulk-mosque` | attached (1) | published |
+| place | `vakil-bazaar` | attached (1) | published |
+| place | `golestan-palace` | attached (1) | published |
+| place | `azadi-tower` | attached (1) | published |
+
+Source and coordinate review completed on 2026-12-12; five records were corrected
+and re-imported. See [m2-source-review.md](m2-source-review.md).
 
 ## Requirements represented
 
@@ -45,6 +52,15 @@ and supplies licensed media.
 | VAL-02 content verification | Source list, checklist and approval provenance | NOT RUN (no source opened yet) |
 | NFR-02 alt text | Media checklist requires fa/en alt text | Workflow only; no media yet |
 | BR-01 published-only visibility | Imports only write draft versions | Verified by design and local status output |
+
+## Changed files (high level)
+
+- `apps/api/prisma/content.ts` — import/status/approve/publish CLI.
+- `apps/api/src/content/` — content schema and unit tests.
+- `content/m2/catalog.json`, `README.md`, `review-checklist.md`.
+- `content/m2/media/README.md`, `candidates.md`, `candidates.json`.
+- `docs/08-delivery/local-admin-access.md` — bootstrap, password and session runbook.
+- `README.md`, `.env.example` — admin access and content workflow documentation.
 
 ## Commands actually run
 
@@ -58,7 +74,7 @@ pnpm content:publish           # correctly refused: review not approved
 pnpm content:approve -- --reviewer "Test Reviewer"   # disposable gate test, reverted
 pnpm content:publish -- --dry-run                     # correctly refused: media missing
 pnpm content:import                                    # restored pending review state
-pnpm test:unit                 # 9 tests
+pnpm test:unit                 # 10 tests
 pnpm test:integration          # 20 tests
 pnpm test:e2e                  # 5 tests
 pnpm lint
@@ -79,14 +95,15 @@ category/heritage              would publish
 destination/shiraz needs licensed media. Upload it in the admin UI and attach it to the draft.
 ```
 
-The test approval was reverted; the committed pack remains `draft` with
-`owner-review-pending` sources.
+Approval was recorded for Sasan on 2026-12-12 and all eight records were
+published. The earlier disposable approval test is superseded.
 
 ## Test evidence
 
 | Check | Result | Evidence |
 |---|---|---|
-| Content schema and rules | PASS | 3 unit tests; 9 unit tests total |
+| Content schema and rules | PASS | 4 unit tests; 10 unit tests total |
+| Media candidate coverage | PASS | 7 records have creator, licence, 1920px link, attribution and alt text |
 | Lint / typecheck / build | PASS | Repository lint, API+web typecheck, Nest+Next build |
 | Integration suite | PASS | 20 tests against PostgreSQL (10 catalog + 6 auth + 4 admin) |
 | E2E | PASS | 5 tests (1 admin + 1 auth + 3 public) |
@@ -94,28 +111,31 @@ The test approval was reverted; the committed pack remains `draft` with
 | Import | PASS | 8 created; second run 8 unchanged |
 | Draft-only import | PASS | all records report `draft only`; no published version changed |
 | Publish gate | PASS | refused while review status is `draft` |
-| Approval + sync | PASS | disposable approval set dates and updated 8 drafts; reverted |
-| Media gate | PASS | approved dry-run stopped at `destination/shiraz` missing media |
+| Approval + sync | PASS | approved by Sasan on 2026-12-12; 8 drafts updated |
+| Media gate | PASS | approved dry-run no longer blocked; all records have media |
+| Publish | PASS | 8 records published in dependency order |
+| Public catalog | PASS | `/destinations` and `/places` expose the eight records |
+| Public media | PASS | all 7 attached media IDs return `200 image/webp` |
 
 ## Limitations / open risks
 
-- No source URL was opened during preparation because outbound network access was
-  blocked. Facts come from general reference knowledge and must be checked.
-- No media exists in the repository. CC-licensed candidates could not be
-  downloaded for the same reason.
+- UNESCO and Persian Wikipedia sources were opened during the review; English
+  Wikipedia URLs returned transport errors and Britannica returned HTTP 403. The
+  owner accepted this limitation and approved the content on 2026-12-12.
+- No media file is committed. The seven images were uploaded manually and attached
+  to the published drafts; media rights remain the owner's responsibility.
 - Transliteration and Persian wording need a native review for tone and
   consistency.
-- `content:approve` trusts the reviewer; it cannot verify that a human opened the
-  links.
+- Public pages currently render text and coordinates; image galleries/cards are M3
+  work even though media is published and available.
+- The two unopened English Wikipedia/Britannica sources should be spot-checked
+  during the next content pass.
 - The publisher is a local CLI; there is no scheduled content pipeline.
 - Full M2 acceptance, RTM and validation register remain Planned / NOT RUN.
 
 ## Next tasks
 
-1. Owner opens every source in `content/m2/review-checklist.md`, fixes wording
-   and coordinates if needed.
-2. Upload and attach licensed images for seven destination/place records.
-3. Run `pnpm content:approve -- --reviewer "<name>"`, then
-   `pnpm content:publish`.
-4. Verify both locales and public media, then complete M2 evidence and bump the
-   app version to 0.2.0.
+1. Merge the M2 release PR after CI passes and tag `v0.2.0`.
+2. Build M3 public discovery, including rendering the published media.
+3. Add browser coverage for media upload, publish/unpublish and stale revisions.
+4. Grow the reviewed catalog toward the TDP-160 target.

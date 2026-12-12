@@ -2,11 +2,11 @@
   "version": 1,
   "project": "TDP-001",
   "review": {
-    "status": "draft",
-    "reviewer": null,
-    "approvedAt": null,
-    "sourcesVerifiedAt": null,
-    "notes": "Prepared offline. Sources were recorded but could not be opened from the preparation environment; owner review is required before approval."
+    "status": "approved",
+    "reviewer": "Sasan",
+    "approvedAt": "2026-12-12",
+    "sourcesVerifiedAt": "2026-12-12",
+    "notes": "Approved by Sasan on 2026-12-12."
   },
   "records": [
     {
@@ -28,12 +28,12 @@
           {
             "url": "https://whc.unesco.org/en/list/",
             "title": "UNESCO World Heritage List",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/World_Heritage_Site",
             "title": "World Heritage Site (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -55,19 +55,19 @@
           }
         },
         "coordinates": {
-          "lat": 29.5918,
-          "lng": 52.5837
+          "lat": 29.6167,
+          "lng": 52.5333
         },
         "sources": [
           {
             "url": "https://www.britannica.com/place/Shiraz",
             "title": "Shiraz (Encyclopaedia Britannica)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Shiraz",
             "title": "Shiraz (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -81,11 +81,11 @@
         "translations": {
           "fa": {
             "name": "تهران",
-            "description": "تهران پایتخت ایران و بزرگ‌ترین شهر کشور است. کاخ گلستان، برج آزادی و موزه‌های ملی در این شهر قرار دارند."
+            "description": "تهران پایتخت و پرجمعیت‌ترین شهر ایران است. کاخ گلستان، برج آزادی و موزه‌های ملی در این شهر قرار دارند."
           },
           "en": {
             "name": "Tehran",
-            "description": "Tehran is the capital and largest city of Iran. Golestan Palace, Azadi Tower and the national museums are located here."
+            "description": "Tehran is the capital and most populous city of Iran. Golestan Palace, Azadi Tower and the national museums are located here."
           }
         },
         "coordinates": {
@@ -96,12 +96,12 @@
           {
             "url": "https://www.britannica.com/place/Tehran",
             "title": "Tehran (Encyclopaedia Britannica)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Tehran",
             "title": "Tehran (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -117,30 +117,30 @@
         "translations": {
           "fa": {
             "name": "تخت جمشید",
-            "description": "تخت جمشید در شمال شیراز، پایتخت تشریفاتی هخامنشیان بود. کتیبه‌ها و نقش‌برجسته‌های آن بیشتر از دورهٔ داریوش یکم و جانشینان او هستند و این محوطه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "description": "تخت جمشید در شمال شرقی شیراز، پایتخت تشریفاتی هخامنشیان بود. کتیبه‌ها و نقش‌برجسته‌های آن بیشتر از دورهٔ داریوش یکم و جانشینان او هستند و این محوطه در فهرست میراث جهانی یونسکو ثبت شده است.",
             "address": "مرودشت، استان فارس"
           },
           "en": {
             "name": "Persepolis",
-            "description": "Persepolis, north of Shiraz, was the ceremonial capital of the Achaemenid Empire. Its inscriptions and reliefs date mainly from the reign of Darius I and his successors, and the site is inscribed on the UNESCO World Heritage List.",
+            "description": "Persepolis, northeast of Shiraz, was the ceremonial capital of the Achaemenid Empire. Its inscriptions and reliefs date mainly from the reign of Darius I and his successors, and the site is inscribed on the UNESCO World Heritage List.",
             "address": "Marvdasht, Fars Province"
           }
         },
         "coordinates": {
-          "lat": 29.9354,
-          "lng": 52.8916
+          "lat": 29.9344,
+          "lng": 52.8903
         },
         "suggestedMinutes": 120,
         "sources": [
           {
             "url": "https://whc.unesco.org/en/list/114",
             "title": "Persepolis (UNESCO World Heritage Centre)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Persepolis",
             "title": "Persepolis (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -174,12 +174,12 @@
           {
             "url": "https://en.wikipedia.org/wiki/Nasir_al-Mulk_Mosque",
             "title": "Nasir al-Mulk Mosque (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D9%85%D8%B3%D8%AC%D8%AF_%D9%86%D8%B5%DB%8C%D8%B1%D8%A7%D9%84%D9%85%D9%84%DA%A9",
             "title": "مسجد نصیرالملک (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -205,20 +205,20 @@
           }
         },
         "coordinates": {
-          "lat": 29.6147,
-          "lng": 52.5432
+          "lat": 29.615,
+          "lng": 52.5468
         },
         "suggestedMinutes": 60,
         "sources": [
           {
             "url": "https://en.wikipedia.org/wiki/Vakil_Bazaar",
             "title": "Vakil Bazaar (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%A7%D8%B2%D8%A7%D8%B1_%D9%88%DA%A9%DB%8C%D9%84",
             "title": "بازار وکیل (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -234,30 +234,30 @@
         "translations": {
           "fa": {
             "name": "کاخ گلستان",
-            "description": "کاخ گلستان در مرکز تهران، مجموعه‌ای از بناها و باغ‌های دورهٔ قاجار است. این مجموعه در فهرست میراث جهانی یونسکو ثبت شده است.",
+            "description": "کاخ گلستان در مرکز تهران، مجموعه‌ای از بناها و باغ دورهٔ قاجار است. این مجموعه در فهرست میراث جهانی یونسکو ثبت شده است.",
             "address": "خیابان پانزده خرداد، تهران"
           },
           "en": {
             "name": "Golestan Palace",
-            "description": "Golestan Palace in central Tehran is a complex of Qajar-era buildings and gardens, inscribed on the UNESCO World Heritage List.",
+            "description": "Golestan Palace in central Tehran is a complex of Qajar-era buildings and a garden, inscribed on the UNESCO World Heritage List.",
             "address": "Panzdah-e Khordad Street, Tehran"
           }
         },
         "coordinates": {
-          "lat": 35.6797,
-          "lng": 51.4203
+          "lat": 35.6804,
+          "lng": 51.4205
         },
         "suggestedMinutes": 90,
         "sources": [
           {
             "url": "https://whc.unesco.org/en/list/1422",
             "title": "Golestan Palace (UNESCO World Heritage Centre)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://en.wikipedia.org/wiki/Golestan_Palace",
             "title": "Golestan Palace (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []
@@ -291,12 +291,12 @@
           {
             "url": "https://en.wikipedia.org/wiki/Azadi_Tower",
             "title": "Azadi Tower (Wikipedia)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           },
           {
             "url": "https://fa.wikipedia.org/wiki/%D8%A8%D8%B1%D8%AC_%D8%A2%D8%B2%D8%A7%D8%AF%DB%8C",
             "title": "برج آزادی (ویکی‌پدیا)",
-            "checkedAt": "owner-review-pending"
+            "checkedAt": "2026-12-12"
           }
         ],
         "media": []

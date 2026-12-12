@@ -1,5 +1,13 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: "Ravagh Pro";
+  src: url("/fonts/ravagh/RavaghVF.woff2") format("woff2");
+  font-weight: 100 900;
+  font-style: normal;
+  font-display: swap;
+}
+
 @theme {
   --color-brand: #153d35;
   --color-teal: #377d71;
@@ -11,7 +19,7 @@
   --color-muted: #52635d;
   --color-border: #c9d0c9;
   --color-error: #a52a24;
-  --font-sans: Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-sans: "Ravagh Pro", Inter, system-ui, -apple-system, "Segoe UI", sans-serif;
 }
 
 :root {
@@ -31,7 +39,7 @@ body {
 }
 
 [dir="rtl"] body {
-  font-family: Vazirmatn, Tahoma, "Segoe UI", sans-serif;
+  font-family: "Ravagh Pro", Vazirmatn, Tahoma, "Segoe UI", sans-serif;
   line-height: 1.8;
 }
 

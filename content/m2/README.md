@@ -11,6 +11,8 @@ published version.
 | `catalog.json` | Records, fa/en text, coordinates, sources and review provenance |
 | `review-checklist.md` | What the owner must verify before approval |
 | `media/README.md` | Media rights and upload requirements |
+| `media/candidates.md` | Recommended Commons files, licences and copy-paste fields |
+| `media/candidates.json` | Machine-readable version of the same candidates |
 
 ## Lifecycle
 
